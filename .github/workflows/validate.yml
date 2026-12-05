@@ -12,10 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Run Visual Prompt Engine Python validator
+      - name: Run Visual Prompt Engine Python validator and linter
         run: |
           python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py validate
           python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py info
+          python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-catalog --out /tmp/catalog-check.json
 
       - name: Check JSON manifests and versions
         run: |

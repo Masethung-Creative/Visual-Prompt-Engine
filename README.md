@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🎬 Visual Prompt Engine (v2.0)
+# 🎬 Visual Prompt Engine (v2.1)
 
 **Universal, taxonomy-driven visual prompt engine for cinema, commercial advertising, UI/UX digital design, 3D/CGI, and AI video — as an Agent Skill & Plugin.**
 
 Zero-custom universal core that works across **all** generative AI tools:
 Imagen · Veo · Flux · Sora · Kling · Midjourney · Runway · GPT-Image · Ideogram · Stable Diffusion / SDXL / ComfyUI · Luma · Pika
 
-![Version: 2.0.0](https://img.shields.io/badge/version-2.0.0-brightgreen.svg)
+![Version: 2.1.0](https://img.shields.io/badge/version-2.1.0-brightgreen.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
 ![Agent Skills](https://img.shields.io/badge/format-SKILL.md-orange)
@@ -35,7 +35,9 @@ Imagen · Veo · Flux · Sora · Kling · Midjourney · Runway · GPT-Image · I
   10. **Multi-Shot Storyboard** *(3–10 Locked Consistent Shots)*
 * **30-Entry Emotion & Intent-to-Telemetry Dictionary**, **6-Group Compatibility Matrix**, and **Zero-Custom Universal Adapter** (+ optional Midjourney, SDXL/ComfyUI, Flux, Veo, Kling adapters).
 * **Living Library & Safe Updates:** Run `--update` / `-Update` to pull new terms anytime—any personal Term Cards inside `custom/` are automatically preserved.
-* **Built-in Python CLI (`scripts/vpe.py`):** Instant search, taxonomy listing, version info, and automated CI validation.
+* **10 Gold-Standard Worked Examples (`examples/`):** Before → After benchmarks for every single Mode.
+* **Built-in Python CLI (`scripts/vpe.py`):** Validation, instant search, **automated prompt conflict linter (`lint`)**, **live GitHub update checker (`check-update`)**, and **`build-catalog`**.
+* **Interactive Taxonomy Study Explorer (`docs/`):** Zero-backend GitHub Pages web app to visually browse all 15 pillars, copy prompt terms in 1 click, and lint prompts live in the browser *(enable GitHub Pages from `/docs` on `main`)*.
 
 ---
 
@@ -87,6 +89,13 @@ python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py v
 # Search any visual term across all pillars, modes, rules, and custom/
 python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py search "choker"
 python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py search "bento"
+
+# Score any prompt and catch buzzwords, optical/lighting conflicts & missing slots
+python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py lint "epic 14mm flattering beauty portrait, T1.4 bokeh everything sharp, 8k"
+
+# Check for newer releases on GitHub & rebuild the GitHub Pages Explorer catalog
+python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py check-update
+python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-catalog
 
 # List the entire taxonomy & mode map or show version info
 python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py list

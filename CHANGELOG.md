@@ -3,6 +3,17 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic Versioning](https://semver.org)
 
+## [2.1.0] — 2026-12-05
+
+### Added
+- **Deepened Modern Pillars:** Expanded `07-motion-video` (`transitions-and-beats.md`), `12-ui-ux-digital` (`web-heroes-and-bento.md`, `mobile-icons-mockups.md`), `13-ad-domains` (`luxury-beauty-fashion.md`, `food-tech-auto-social.md`), and `14-creative-problem-solving` (`ux-and-ad-frameworks.md`) to match the recursive depth of the cinema pillars (`29` pillar files total).
+- **10 Gold-Standard Worked Examples (`examples/`):** Calibrated Before → After benchmarks covering all 10 Modes (`examples/image-and-ui-examples.md` and `examples/video-and-storyboard-examples.md`).
+- **Upgraded Engine CLI (`scripts/vpe.py`):**
+  - `vpe.py lint "<prompt>"` — automated prompt scorer (0–100) detecting buzzword spam, optical/tonal/geometric conflicts, banned joint cuts, competing video camera moves, and missing visual slots.
+  - `vpe.py check-update` — checks local version against GitHub and prints exact update commands.
+  - `vpe.py build-catalog` — generates `docs/catalog.json` automatically from the live library.
+- **Interactive Taxonomy Study Explorer (`docs/index.html`):** Zero-backend GitHub Pages web app to browse all 15 pillars, 10 modes, 30-entry dictionary, 10 worked examples, copy prompt terms in 1 click, and run the live browser prompt linter.
+
 ## [2.0.0] — 2026-12-05
 
 ### Added

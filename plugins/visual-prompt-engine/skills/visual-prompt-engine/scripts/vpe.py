@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Visual Prompt Engine (v2.0) — Zero-dependency CLI for search, listing, info, and validation."""
+"""Visual Prompt Engine (v2.1) — Zero-dependency CLI for validation, linting, search, updates, and catalog generation."""
 
 from __future__ import annotations
 
@@ -7,9 +7,13 @@ import argparse
 import json
 import re
 import sys
+import urllib.error
+import urllib.request
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = SKILL_ROOT.parent.parent.parent.parent
+
 EXPECTED_PILLARS = [
     "01-shots",
     "02-angles",
@@ -44,11 +48,126 @@ REQUIRED_FILES = [
     "version.json",
     "TERM_SCHEMA.md",
     "library/INDEX.md",
+    "examples/README.md",
+    "examples/image-and-ui-examples.md",
+    "examples/video-and-storyboard-examples.md",
     "rules/compatibility.md",
     "rules/prompt-grammar.md",
     "rules/optical-translation-dict.md",
     "adapters/universal.md",
     "adapters/platform-adapters.md",
+]
+
+PILLAR_META = {
+    "01-shots": ("Shot Scale & Framing", "Zone A — Cinema & Motion Core"),
+    "02-angles": ("Camera Angles & Geometry", "Zone A — Cinema & Motion Core"),
+    "03-camera-lens": ("Cameras, Lenses & Optics", "Zone A — Cinema & Motion Core"),
+    "04-composition": ("Composition & Spatial Depth", "Zone A — Cinema & Motion Core"),
+    "05-lighting": ("Lighting, Ratios & Relight", "Zone A — Cinema & Motion Core"),
+    "06-color-grading": ("Color, Film Stocks & LUTs", "Zone A — Cinema & Motion Core"),
+    "07-motion-video": ("Video Motion & Camera Rigs", "Zone A — Cinema & Motion Core"),
+    "08-audio-soundscape": ("Native Video Audio", "Zone A — Cinema & Motion Core"),
+    "09-art-direction": ("Art Direction & Materials", "Zone B — Craft & Digital Design"),
+    "10-styles-mediums": ("Visual Mediums & Styles", "Zone B — Craft & Digital Design"),
+    "11-typography-graphics": ("Typography & Packaging", "Zone B — Craft & Digital Design"),
+    "12-ui-ux-digital": ("UI/UX & Digital Systems", "Zone B — Craft & Digital Design"),
+    "13-ad-domains": ("Commercial & Ad Playbooks", "Zone C — Strategy, Ads & Continuity"),
+    "14-creative-problem-solving": ("Creative Problem Solving", "Zone C — Strategy, Ads & Continuity"),
+    "15-consistency-continuity": ("Consistency & ControlNet", "Zone C — Strategy, Ads & Continuity"),
+}
+
+BUZZWORDS = [
+    "8k",
+    "4k ultra hd",
+    "masterpiece",
+    "best quality",
+    "trending on artstation",
+    "ultra detailed",
+    "hyperrealistic",
+    "photorealistic",
+    "award winning",
+    "unreal engine 5",
+    "epic",
+    "cinematic lighting",
+    "aesthetic",
+]
+
+CONFLICT_RULES = [
+    (
+        "Optical: Macro + Extreme Wide",
+        r"\b(macro|1[:\-]to[:\-]1|ecu|extreme close[- ]?up)\b",
+        r"\b(extreme wide|ews|sweeping landscape|aerial vista)\b",
+        "Pick either tight macro scale or wide environmental scale (unless explicitly specifying a wide macro probe lens).",
+    ),
+    (
+        "Optical: Fisheye + Plumb/Telephoto",
+        r"\b(fisheye|curvilinear|8mm)\b",
+        r"\b(plumb vertical|telephoto compression|orthographic|straight vertical)\b",
+        "Curvilinear fisheye bows straight lines; use rectilinear 24-50mm or tilt-shift for straight architectural verticals.",
+    ),
+    (
+        "Optical: Wide-Open Shallow Bokeh + Everything Sharp",
+        r"\b(t1\.0|t1\.2|t1\.4|f/1\.2|f/1\.4|razor[- ]thin bokeh|paper[- ]thin focus)\b",
+        r"\b(everything sharp|deep focus|sharp to infinity|t11|t16)\b",
+        "Choose either shallow isolation (T1.4-T2.0) or deep focus (T8-T16), or explicitly specify a split-field diopter.",
+    ),
+    (
+        "Optical: Ultra-Wide Close-Up + Flattering Glamour Portrait",
+        r"\b(12mm|14mm|16mm|18mm)\b",
+        r"\b(flattering portrait|glamour close[- ]?up|beauty portrait|skincare close[- ]?up)\b",
+        "Ultra-wide lenses at close range enlarge noses 300%; swap to 65mm-105mm for flattering portraits.",
+    ),
+    (
+        "Tonal: High-Key + Noir Chiaroscuro",
+        r"\b(high[- ]key|1:1|1\.5:1|2:1|shadowless)\b",
+        r"\b(noir|chiaroscuro|16:1|32:1|deep shadows|heavy negative fill)\b",
+        "High-key open illumination contradicts low-key noir shadow ratios; commit to one contrast tier.",
+    ),
+    (
+        "Tonal: Ring Light + Rembrandt/Deep Sculptural Shadows",
+        r"\b(ring[- ]?light|6:00 frontal|dead[- ]frontal flash)\b",
+        r"\b(rembrandt|split lighting|deep sculptural shadow|chiaroscuro)\b",
+        "Axial ring-light erases directional cheek shadows; use off-axis 4:30 Rembrandt or 90-degree split key.",
+    ),
+    (
+        "Commercial: Cold Fluorescent Green + Food Appetite",
+        r"\b(4300k|4500k|plus[- ]green|sickly fluorescent|cold fluorescent)\b",
+        r"\b(appetizing|espresso|burger|pasta|culinary|food photography|beverage)\b",
+        "Cold green fluorescent cast kills appetite appeal; use warm 3200K-5200K with 3/4 backlight for food.",
+    ),
+    (
+        "Geometric: Low Upward Pitch + Looking Down",
+        r"\b(low[- ]angle|upward pitch|-\d{2}°|ankle[- ]height|worm'?s[- ]eye)\b",
+        r"\b(looking down|high[- ]angle|top[- ]down|bird'?s[- ]eye|overhead)\b",
+        "Camera cannot simultaneously tilt upward and look down; pick one vertical pitch vector.",
+    ),
+    (
+        "Geometric: Extreme Wide + Facial Micro-Expression",
+        r"\b(extreme wide|ews|aerial vista|tiny silhouette)\b",
+        r"\b(iris fibers|micro[- ]expression|skin pores|eyelash|catchlight)\b",
+        "In an EWS the face is too small in pixels to render pores or iris catchlights; use CU/BCU/Choker.",
+    ),
+    (
+        "Geometric: Plumb 1-Point Symmetry + Dutch Tilt",
+        r"\b(plumb level|0° roll|strict bilateral symmetry|dead[- ]center symmetry)\b",
+        r"\b(dutch tilt|canted angle|±\d+° roll|tilted horizon)\b",
+        "Commit either to calm plumb symmetry or active Dutch tilt imbalance.",
+    ),
+    (
+        "Anatomical: Banned Joint Cut-Line",
+        r"\b(cropped at (the )?(knees?|ankles?|wrists?|elbows?|chin|groin|knuckles?)|cut at (the )?(knees?|ankles?|wrists?|elbows?))\b",
+        r".*",
+        "Avoid slicing across anatomical joints; shift crop to mid-calf, mid-thigh, waist, sternum, or collarbone.",
+    ),
+]
+
+SLOT_CHECKS = [
+    ("Container / Framing", r"\b(16:9|9:16|4:5|2\.39:1|21:9|3:2|1:1|2:3|wide shot|medium|close[- ]?up|macro|choker|cowboy|full shot|hero|isometric|flat[- ]lay)\b"),
+    ("Camera / Geometry", r"\b(\d+mm|eye[- ]level|low[- ]angle|high[- ]angle|overhead|isometric|pitch|elevation|yaw|three[- ]quarter|profile|dolly|orbit|tripod|perspective)\b"),
+    ("Lighting / Contrast", r"\b(rembrandt|clamshell|backlight|softbox|key light|rim|kicker|negative fill|global illumination|daylight|golden hour|blue hour|kelvin|\d{3,4}k|\d+:1|studio light)\b"),
+    ("Material / Texture", r"\b(matte|frosted|brushed|anodized|linen|wool|silk|leather|travertine|concrete|marble|ceramic|pores|condensation|steam|crystal|titanium|glass|wood|asphalt)\b"),
+    ("Space / Depth", r"\b(foreground|midground|background|negative space|safe zone|left \d+|right \d+|depth of field|bokeh|t\d(\.\d)?|f/\d(\.\d)?|third|symmetry)\b"),
+    ("Grade / Palette / Medium", r"\b(kodak|cinestill|portra|3d|octane|blender|vector|risograph|anime|photograph|editorial|render|palette|#[0-9a-f]{6}|grain|halation|lut|film)\b"),
 ]
 
 
@@ -59,9 +178,14 @@ def load_version() -> dict:
     return json.loads(vf.read_text(encoding="utf-8"))
 
 
+def parse_semver(ver: str) -> tuple[int, ...]:
+    parts = re.findall(r"\d+", ver)
+    return tuple(int(p) for p in parts[:3]) if parts else (0, 0, 0)
+
+
 def iter_knowledge_files() -> list[Path]:
     files: list[Path] = []
-    for folder in ("library", "modes", "rules", "adapters", "custom"):
+    for folder in ("library", "modes", "examples", "rules", "adapters", "custom"):
         root = SKILL_ROOT / folder
         if root.exists():
             files.extend(sorted(root.rglob("*.md")))
@@ -71,12 +195,10 @@ def iter_knowledge_files() -> list[Path]:
 def cmd_validate(_args: argparse.Namespace) -> int:
     errors: list[str] = []
 
-    # 1. Check required files
     for rel in REQUIRED_FILES:
         if not (SKILL_ROOT / rel).is_file():
             errors.append(f"Missing required file: {rel}")
 
-    # 2. Check SKILL.md frontmatter
     skill_md = SKILL_ROOT / "SKILL.md"
     if skill_md.is_file():
         text = skill_md.read_text(encoding="utf-8")
@@ -87,12 +209,10 @@ def cmd_validate(_args: argparse.Namespace) -> int:
         if not re.search(r"^description:\s*.+", text, re.MULTILINE):
             errors.append("SKILL.md frontmatter missing 'description:'")
 
-        # Verify all backticked relative markdown paths mentioned in SKILL.md exist
-        for match in re.findall(r"`((?:modes|library|rules|adapters)/[A-Za-z0-9_./-]+\.md)`", text):
+        for match in re.findall(r"`((?:modes|library|examples|rules|adapters)/[A-Za-z0-9_./-]+\.md)`", text):
             if not (SKILL_ROOT / match).is_file():
                 errors.append(f"SKILL.md references missing file: {match}")
 
-    # 3. Check all 15 pillars exist and contain at least one markdown file
     for pillar in EXPECTED_PILLARS:
         pdir = SKILL_ROOT / "library" / pillar
         if not pdir.is_dir():
@@ -106,12 +226,10 @@ def cmd_validate(_args: argparse.Namespace) -> int:
             if len(content.strip()) < 400:
                 errors.append(f"Library file appears too thin (<400 chars): library/{pillar}/{md.name}")
 
-    # 4. Check all 10 modes exist
     for mode in EXPECTED_MODES:
         if not (SKILL_ROOT / "modes" / mode).is_file():
             errors.append(f"Missing mode playbook: modes/{mode}")
 
-    # 5. Check version.json valid JSON with semver
     try:
         vdata = load_version()
         if not re.match(r"^\d+\.\d+\.\d+$", str(vdata.get("version", ""))):
@@ -130,6 +248,237 @@ def cmd_validate(_args: argparse.Namespace) -> int:
         f"VALIDATION PASSED: v{load_version()['version']} | "
         f"{len(EXPECTED_PILLARS)} pillars | {len(EXPECTED_MODES)} modes | "
         f"{len(all_files)} knowledge files checked."
+    )
+    return 0
+
+
+def cmd_lint(args: argparse.Namespace) -> int:
+    if args.file:
+        prompt = Path(args.file).read_text(encoding="utf-8").strip()
+    elif args.prompt:
+        prompt = args.prompt.strip()
+    else:
+        print("Provide a prompt string or --file <path>.", file=sys.stderr)
+        return 2
+
+    low = prompt.lower()
+    words = len(prompt.split())
+    score = 100
+    issues: list[tuple[str, str, str]] = []
+
+    # 1. Buzzword audit
+    found_buzz = [b for b in BUZZWORDS if re.search(r"\b" + re.escape(b) + r"\b", low)]
+    if found_buzz:
+        penalty = min(25, len(found_buzz) * 6)
+        score -= penalty
+        issues.append((
+            "WARN",
+            f"Empty buzzwords detected ({', '.join(found_buzz)})",
+            "Replace vague hype adjectives with measurable lens, light, contrast ratio, and material terms (rules/prompt-grammar.md).",
+        ))
+
+    # 2. Conflict rules
+    for name, pat_a, pat_b, fix in CONFLICT_RULES:
+        if re.search(pat_a, low) and re.search(pat_b, low):
+            score -= 18
+            issues.append(("ERROR", f"Conflict — {name}", fix))
+
+    # 3. Video competing camera moves check
+    cam_moves = re.findall(r"\b(dolly[- ]?(?:in|out|push|pull)|whip[- ]?pan|crane[- ]?(?:up|down|boom)|orbit|fpv drone)\b", low)
+    unique_moves = {re.sub(r"[^a-z]", "", m) for m in cam_moves}
+    if len(unique_moves) >= 3:
+        score -= 15
+        issues.append((
+            "ERROR",
+            f"Too many competing camera moves ({len(unique_moves)} detected)",
+            "Use ONE primary camera rig trajectory per video clip to avoid spatial drift (library/07-motion-video/).",
+        ))
+
+    # 4. Slot coverage audit
+    missing_slots = [label for label, pat in SLOT_CHECKS if not re.search(pat, low)]
+    if missing_slots:
+        score -= min(30, len(missing_slots) * 6)
+        issues.append((
+            "INFO",
+            f"Missing visual slots ({', '.join(missing_slots)})",
+            "Fill empty slots so the AI model doesn't fall back to flat, generic defaults.",
+        ))
+
+    # 5. Length sanity
+    if words < 18:
+        score -= 12
+        issues.append((
+            "INFO",
+            f"Prompt is very short ({words} words)",
+            "Aim for 60-180 words of concrete physical geometry, lighting, material, and optics.",
+        ))
+
+    score = max(0, score)
+    grade = "A (Director-Grade)" if score >= 90 else "B (Strong)" if score >= 75 else "C (Needs Refinement)" if score >= 55 else "D (Broken / Generic)"
+
+    print(f"Prompt Lint Score: {score}/100 — {grade} ({words} words)")
+    if not issues:
+        print("  OK  Zero conflicts, zero buzzword spam, strong multi-slot coverage!")
+        return 0
+
+    for sev, title, fix in issues:
+        print(f"  [{sev}] {title}")
+        print(f"         Fix: {fix}")
+    return 1 if any(sev == "ERROR" for sev, _, _ in issues) else 0
+
+
+def cmd_check_update(_args: argparse.Namespace) -> int:
+    local = load_version()
+    local_ver = str(local.get("version", "0.0.0"))
+    repo = local.get("repository", "Masethung-Creative/Visual-Prompt-Engine")
+    branch = local.get("branch", "main")
+    url = f"https://raw.githubusercontent.com/{repo}/{branch}/plugins/visual-prompt-engine/skills/visual-prompt-engine/version.json"
+
+    print(f"Installed version: v{local_ver}")
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "visual-prompt-engine-cli"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            remote = json.loads(resp.read().decode("utf-8"))
+        remote_ver = str(remote.get("version", "0.0.0"))
+        print(f"Latest on GitHub:  v{remote_ver}")
+        if parse_semver(remote_ver) > parse_semver(local_ver):
+            print("\nUpdate available! Run:")
+            print(f'  Windows: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/{repo}/{branch}/install.ps1))) -Agent antigravity -Update')
+            print(f"  macOS/Linux: curl -fsSL https://raw.githubusercontent.com/{repo}/{branch}/install.sh | bash -s -- --agent antigravity --update")
+            return 0
+        print("Status: You are up to date.")
+        return 0
+    except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        print(f"Offline or network blocked ({exc}). Run the installer with -Update / --update when online.")
+        return 0
+
+
+def extract_sections(md_text: str) -> list[dict]:
+    """Parse markdown headings and key metadata for the interactive web explorer."""
+    sections: list[dict] = []
+    current: dict | None = None
+    lines = md_text.splitlines()
+    for line in lines:
+        m = re.match(r"^(#{2,3})\s+(.+?)\s*$", line)
+        if m:
+            if current:
+                sections.append(current)
+            level = len(m.group(1))
+            title = m.group(2).strip()
+            current = {
+                "level": level,
+                "title": title,
+                "concept": "",
+                "prompts": [],
+                "body_lines": [],
+            }
+        elif current is not None:
+            current["body_lines"].append(line)
+            if not current["concept"] and ("**Concept" in line or "**Visual Idea" in line):
+                current["concept"] = re.sub(r"^\*\s*\*\*[^*]+\*\*\s*", "", line).strip()
+            for q in re.findall(r'`"([^"]{18,})"`', line):
+                if q not in current["prompts"]:
+                    current["prompts"].append(q)
+    if current:
+        sections.append(current)
+
+    for sec in sections:
+        sec["markdown"] = "\n".join(sec.pop("body_lines")).strip()
+    return sections
+
+
+def cmd_build_catalog(args: argparse.Namespace) -> int:
+    vdata = load_version()
+    out_path = Path(args.out) if args.out else (REPO_ROOT / "docs" / "catalog.json")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    pillars_data = []
+    for pillar_id in EXPECTED_PILLARS:
+        title, zone = PILLAR_META[pillar_id]
+        pdir = SKILL_ROOT / "library" / pillar_id
+        files_data = []
+        for md in sorted(pdir.glob("*.md")):
+            raw = md.read_text(encoding="utf-8")
+            h1 = re.search(r"^#\s+(.+)$", raw, re.MULTILINE)
+            quote = re.findall(r"^>\s*(.+)$", raw, re.MULTILINE)
+            files_data.append({
+                "file": md.name,
+                "path": f"library/{pillar_id}/{md.name}",
+                "title": h1.group(1).strip() if h1 else md.stem,
+                "summary": " ".join(quote[:3]).strip(),
+                "sections": extract_sections(raw),
+            })
+        pillars_data.append({
+            "id": pillar_id,
+            "number": pillar_id.split("-")[0],
+            "title": title,
+            "zone": zone,
+            "files": files_data,
+        })
+
+    modes_data = []
+    for mode_file in EXPECTED_MODES:
+        md = SKILL_ROOT / "modes" / mode_file
+        raw = md.read_text(encoding="utf-8")
+        h1 = re.search(r"^#\s+(.+)$", raw, re.MULTILINE)
+        use_when = re.search(r">\s*\*\*Use When:\*\*\s*(.+)", raw)
+        modes_data.append({
+            "file": mode_file,
+            "title": h1.group(1).strip() if h1 else md.stem,
+            "use_when": use_when.group(1).strip() if use_when else "",
+            "markdown": raw.strip(),
+        })
+
+    examples_data = []
+    for ex_file in ("image-and-ui-examples.md", "video-and-storyboard-examples.md"):
+        md = SKILL_ROOT / "examples" / ex_file
+        if md.is_file():
+            raw = md.read_text(encoding="utf-8")
+            for sec in extract_sections(raw):
+                if sec["level"] == 2:
+                    examples_data.append({
+                        "source": ex_file,
+                        "title": sec["title"],
+                        "markdown": sec["markdown"],
+                    })
+
+    # Parse 30-entry optical dictionary table rows
+    dict_entries = []
+    dict_path = SKILL_ROOT / "rules" / "optical-translation-dict.md"
+    if dict_path.is_file():
+        for line in dict_path.read_text(encoding="utf-8").splitlines():
+            m = re.match(r"^\|\s*(\d{2})\s*\|\s*\*\*(.+?)\*\*\s*\|\s*(.+?)\s*\|$", line)
+            if m:
+                dict_entries.append({
+                    "id": m.group(1),
+                    "intent": m.group(2).strip(),
+                    "telemetry": m.group(3).strip(),
+                })
+
+    catalog = {
+        "name": vdata.get("name", "visual-prompt-engine"),
+        "version": vdata.get("version", "2.1.0"),
+        "updated_at": vdata.get("updated_at", ""),
+        "repository": f"https://github.com/{vdata.get('repository', 'Masethung-Creative/Visual-Prompt-Engine')}",
+        "stats": {
+            "pillars": len(pillars_data),
+            "pillar_files": sum(len(p["files"]) for p in pillars_data),
+            "modes": len(modes_data),
+            "examples": len(examples_data),
+            "dictionary_entries": len(dict_entries),
+        },
+        "pillars": pillars_data,
+        "modes": modes_data,
+        "examples": examples_data,
+        "dictionary": dict_entries,
+    }
+
+    out_path.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(
+        f"CATALOG BUILT: {out_path} | v{catalog['version']} | "
+        f"{catalog['stats']['pillars']} pillars ({catalog['stats']['pillar_files']} files) | "
+        f"{catalog['stats']['modes']} modes | {catalog['stats']['examples']} examples | "
+        f"{catalog['stats']['dictionary_entries']} dictionary entries."
     )
     return 0
 
@@ -187,19 +536,33 @@ def cmd_info(_args: argparse.Namespace) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Visual Prompt Engine CLI")
+    parser = argparse.ArgumentParser(description="Visual Prompt Engine CLI (v2.1)")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    sub.add_parser("validate", help="Validate skill structure, manifests, pillars, modes, and links")
-    p_search = sub.add_parser("search", help="Search visual terms across all 15 pillars, modes, rules, and custom/")
+    sub.add_parser("validate", help="Validate skill structure, manifests, pillars, modes, examples, and links")
+
+    p_lint = sub.add_parser("lint", help="Score a prompt and detect buzzwords, optical/lighting conflicts, and missing slots")
+    p_lint.add_argument("prompt", nargs="?", help="Prompt text to lint")
+    p_lint.add_argument("--file", help="Path to a text file containing the prompt to lint")
+
+    sub.add_parser("check-update", help="Check GitHub for a newer Visual Prompt Engine release")
+
+    p_cat = sub.add_parser("build-catalog", help="Build docs/catalog.json for the Interactive Taxonomy Explorer")
+    p_cat.add_argument("--out", help="Custom output path for catalog.json")
+
+    p_search = sub.add_parser("search", help="Search visual terms across all 15 pillars, modes, examples, rules, and custom/")
     p_search.add_argument("query", help="Keyword or visual concept to search (e.g. 'choker', 'bento', 'dolly')")
     p_search.add_argument("--limit", type=int, default=25, help="Max results to display (default: 25)")
+
     sub.add_parser("list", help="List all 15 pillars, 10 modes, and custom user files")
     sub.add_parser("info", help="Show installed version, stats, and update command")
 
     args = parser.parse_args()
     handlers = {
         "validate": cmd_validate,
+        "lint": cmd_lint,
+        "check-update": cmd_check_update,
+        "build-catalog": cmd_build_catalog,
         "search": cmd_search,
         "list": cmd_list,
         "info": cmd_info,

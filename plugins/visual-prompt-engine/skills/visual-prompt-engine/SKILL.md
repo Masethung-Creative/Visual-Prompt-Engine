@@ -3,7 +3,7 @@ name: visual-prompt-engine
 description: Universal, taxonomy-driven Visual Prompt Engine (v2.0) for cinema, commercial advertising, UI/UX digital design, 3D/CGI, illustration, and AI video across all generative models (Imagen, Veo, Flux, Sora, Kling, Midjourney, Runway, GPT-Image, Ideogram, SDXL/ComfyUI). Supports 10 dedicated modes (Problem-to-Concept, Text-to-Image, Image-to-Image/Relight, Text-to-Video, Image-to-Video, Start-to-End Frame, Video-to-Video, Image/Video-to-Prompt Reverse Engineering, Prompt Optimizer, and Multi-Shot Storyboarding) powered by 15 Concept-First library pillars, an 8-slot syntax matrix, a 30-entry Emotion/Intent-to-Telemetry dictionary, conflict checks, and continuity locks. Use this whenever a user asks for an AI image/video prompt, creative/UI-UX visual concept, product/ad visual, storyboard, image-to-prompt breakdown, prompt optimization, or wants to study visual/cinematographic prompt terminology.
 ---
 
-# Visual Prompt Engine (v2.0)
+# Visual Prompt Engine (v2.1)
 
 Transform any visual idea, creative/UI-UX problem, or reference image into **deterministic, zero-custom universal visual prompts** grounded in physical cinematography, commercial craft, and digital design systems—replacing empty buzzwords (`"cinematic"`, `"epic"`, `"8k"`) with measurable geometry, light, material, motion, and layout decisions.
 
@@ -31,8 +31,9 @@ Never load the whole library at once. Follow this 3-step routing sequence:
 * **Zone A (Cinema & Motion Core):** `01-shots` • `02-angles` • `03-camera-lens` • `04-composition` • `05-lighting` • `06-color-grading` • `07-motion-video` • `08-audio-soundscape`
 * **Zone B (Craft & Digital Design):** `09-art-direction` • `10-styles-mediums` • `11-typography-graphics` • `12-ui-ux-digital`
 * **Zone C (Strategy, Ads & Continuity):** `13-ad-domains` • `14-creative-problem-solving` • `15-consistency-continuity`
+* **Worked Examples (10 Benchmarks):** `examples/image-and-ui-examples.md` & `examples/video-and-storyboard-examples.md`
 * **User Extensions:** Check `custom/` if the user mentions their own brand/custom terms.
-* **Fast CLI Lookup:** Run `python scripts/vpe.py search "<term>"` to locate exact terms across all 15 pillars instantly.
+* **Fast CLI Lookup & Linting:** Run `python scripts/vpe.py search "<term>"` to locate exact terms, or `python scripts/vpe.py lint "<prompt>"` to score prompts and catch conflicts automatically.
 
 ### Step C — Apply Rules & Output Adapter
 * Always validate against `rules/compatibility.md` and `rules/prompt-grammar.md`.
@@ -94,7 +95,7 @@ Keep explanations concise—deliver ready-to-paste results in this clean structu
 
 * **Study / Concept Explanation Mode:** If the user asks *"what is [technique]?"* or *"how many types of [category] exist?"*, teach them using the library's 4-level Concept-First hierarchy (*What is it → Visual Idea Behind It → Sub-Types → Exact Prompt Terms*).
 * **Gap Capture:** If a user requests a brand-new visual style, AI capability, or niche domain not yet in `library/`, solve it cleanly from first principles and offer to save it as a new Term Card in `custom/` (following `TERM_SCHEMA.md`) so it persists across updates.
-* **Check for Updates:** Run `python scripts/vpe.py info` or `install.ps1 -Agent antigravity -Update` / `install.sh --update` to pull newer core releases without touching `custom/`.
+* **Check for Updates:** Run `python scripts/vpe.py check-update` or `install.ps1 -Agent antigravity -Update` / `install.sh --update` to pull newer core releases without touching `custom/`.
 
 ---
 

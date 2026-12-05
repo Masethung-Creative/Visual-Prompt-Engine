@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Prompt Engine — Interactive Taxonomy Explorer</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #111827;
+      --surface-2: #172033;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 15, 25, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .badge { font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
+    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tab-btn {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 0.86rem; font-weight: 500;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+    .tab-btn.active { color: #fff; background: var(--accent-soft); border-color: rgba(59,130,246,0.4); }
+    .search-box {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 14px; border-radius: 8px; width: 260px; max-width: 100%; font-size: 0.86rem;
+    }
+    .search-box:focus { outline: none; border-color: var(--accent); }
+    main { max-width: 1320px; margin: 0 auto; padding: 24px; }
+    .stats-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
+    .stat-pill {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 16px; font-size: 0.84rem; color: var(--muted);
+    }
+    .stat-pill strong { color: var(--text); font-size: 1rem; margin-right: 4px; }
+    .layout { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
+    .sidebar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 14px; position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto;
+    }
+    .zone-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 14px 8px 6px; font-weight: 700; }
+    .zone-title:first-child { margin-top: 2px; }
+    .pillar-btn {
+      width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
+      color: var(--text); padding: 8px 10px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px; font-size: 0.85rem; margin-bottom: 2px;
+    }
+    .pillar-btn:hover { background: rgba(255,255,255,0.04); }
+    .pillar-btn.active { background: var(--accent-soft); border-color: rgba(59,130,246,0.4); color: #bfdbfe; }
+    .pillar-num { font-family: ui-monospace, monospace; font-size: 0.74rem; color: #60a5fa; opacity: 0.9; }
+    .content { display: flex; flex-direction: column; gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .card h3 { margin: 0 0 6px; font-size: 1rem; color: #bfdbfe; }
+    .summary { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
+    .file-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .file-pill {
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; cursor: pointer;
+    }
+    .file-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .section-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 15px; margin-bottom: 12px;
+    }
+    .prompt-chip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: rgba(11, 15, 25, 0.75); border: 1px solid rgba(59,130,246,0.28);
+      border-radius: 8px; padding: 9px 12px; margin-top: 8px; font-family: ui-monospace, monospace; font-size: 0.8rem; color: #dbeafe;
+    }
+    .copy-btn {
+      background: var(--accent); color: #fff; border: none; border-radius: 6px;
+      padding: 5px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .copy-btn:hover { filter: brightness(1.1); }
+    .md-pre {
+      white-space: pre-wrap; font-family: inherit; font-size: 0.87rem; color: #cbd5e1;
+      margin: 8px 0 0; line-height: 1.6;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+    .dict-row {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .dict-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    textarea {
+      width: 100%; min-height: 140px; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: inherit; font-size: 0.92rem;
+    }
+    .lint-score { font-size: 1.5rem; font-weight: 700; margin: 12px 0 8px; }
+    .issue { padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 0.86rem; border: 1px solid var(--border); }
+    .issue.ERROR { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.09); }
+    .issue.WARN { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.09); }
+    .issue.INFO { border-color: rgba(59,130,246,0.4); background: rgba(59,130,246,0.08); }
+    .issue.OK { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.09); }
+    a { color: #60a5fa; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .empty { color: var(--muted); padding: 28px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>Visual Prompt Engine</span>
+      <span class="badge" id="version-badge">v2.1</span>
+    </div>
+    <nav class="nav-tabs" id="nav-tabs">
+      <button class="tab-btn active" data-tab="pillars">15 Pillars</button>
+      <button class="tab-btn" data-tab="modes">10 Modes</button>
+      <button class="tab-btn" data-tab="dictionary">30-Entry Dictionary</button>
+      <button class="tab-btn" data-tab="examples">10 Worked Examples</button>
+      <button class="tab-btn" data-tab="linter">Prompt Linter</button>
+    </nav>
+    <input id="search-input" class="search-box" type="search" placeholder="Search terms (choker, bento, dolly)..." />
+  </header>
+
+  <main>
+    <div class="stats-bar" id="stats-bar"></div>
+    <div id="view-root"><div class="empty">Loading Visual Prompt Engine taxonomy...</div></div>
+  </main>
+
+  <script>
+    let CATALOG = null;
+    let ACTIVE_TAB = "pillars";
+    let ACTIVE_PILLAR = "01-shots";
+    let ACTIVE_FILE_IDX = 0;
+    let QUERY = "";
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = orig; }, 1100);
+      });
+    }
+
+    function renderStats() {
+      if (!CATALOG) return;
+      const s = CATALOG.stats;
+      document.getElementById("version-badge").textContent = "v" + CATALOG.version;
+      document.getElementById("stats-bar").innerHTML = `
+        <div class="stat-pill"><strong>${s.pillars}</strong> Pillars (${s.pillar_files} files)</div>
+        <div class="stat-pill"><strong>${s.modes}</strong> Modes</div>
+        <div class="stat-pill"><strong>${s.dictionary_entries}</strong> Emotion/Intent Mappings</div>
+        <div class="stat-pill"><strong>${s.examples}</strong> Worked Examples</div>
+        <div class="stat-pill"><a href="${esc(CATALOG.repository)}" target="_blank" rel="noopener">GitHub Repo &rarr;</a></div>
+      `;
+    }
+
+    function renderPillars() {
+      const root = document.getElementById("view-root");
+      if (QUERY) {
+        const q = QUERY.toLowerCase();
+        const matches = [];
+        CATALOG.pillars.forEach(p => {
+          p.files.forEach(f => {
+            f.sections.forEach(sec => {
+              const hay = (p.title + " " + sec.title + " " + sec.markdown).toLowerCase();
+              if (hay.includes(q)) matches.push({ pillar: p, file: f, sec });
+            });
+          });
+        });
+        if (!matches.length) {
+          root.innerHTML = `<div class="card empty">No matching taxonomy terms found for "<strong>${esc(QUERY)}</strong>".</div>`;
+          return;
+        }
+        root.innerHTML = `<div class="card"><h2>Search Results (${matches.length})</h2>` + matches.slice(0, 40).map(m => renderSectionHTML(m.sec, `${m.pillar.number}. ${m.pillar.title} · ${m.file.file}`)).join("") + `</div>`;
+        bindCopyButtons();
+        return;
+      }
+
+      const zones = {};
+      CATALOG.pillars.forEach(p => {
+        if (!zones[p.zone]) zones[p.zone] = [];
+        zones[p.zone].push(p);
+      });
+
+      const pillar = CATALOG.pillars.find(p => p.id === ACTIVE_PILLAR) || CATALOG.pillars[0];
+      const file = pillar.files[ACTIVE_FILE_IDX] || pillar.files[0];
+
+      const sidebarHTML = Object.entries(zones).map(([zone, items]) => `
+        <div class="zone-title">${esc(zone)}</div>
+        ${items.map(p => `
+          <button class="pillar-btn ${p.id === pillar.id ? "active" : ""}" data-pillar="${esc(p.id)}">
+            <span class="pillar-num">${esc(p.number)}</span>
+            <span>${esc(p.title)}</span>
+          </button>
+        `).join("")}
+      `).join("");
+
+      const fileTabs = pillar.files.length > 1 ? `
+        <div class="file-pills">
+          ${pillar.files.map((f, i) => `<button class="file-pill ${i === ACTIVE_FILE_IDX ? "active" : ""}" data-file-idx="${i}">${esc(f.file)}</button>`).join("")}
+        </div>` : "";
+
+      root.innerHTML = `
+        <div class="layout">
+          <aside class="sidebar">${sidebarHTML}</aside>
+          <section class="content">
+            <div class="card">
+              <h2>${esc(pillar.number)}. ${esc(pillar.title)}</h2>
+              <p class="summary">${esc(file.summary || file.title)}</p>
+              ${fileTabs}
+              ${file.sections.map(sec => renderSectionHTML(sec)).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+
+      root.querySelectorAll("[data-pillar]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ACTIVE_PILLAR = btn.dataset.pillar;
+          ACTIVE_FILE_IDX = 0;
+          render();
+        });
+      });
+      root.querySelectorAll("[data-file-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ACTIVE_FILE_IDX = Number(btn.dataset.fileIdx);
+          render();
+        });
+      });
+      bindCopyButtons();
+    }
+
+    function renderSectionHTML(sec, subtitle) {
+      const prompts = (sec.prompts || []).map(p => `
+        <div class="prompt-chip">
+          <span>"${esc(p)}"</span>
+          <button class="copy-btn" data-copy="${esc(p)}">Copy Term</button>
+        </div>
+      `).join("");
+      return `
+        <div class="section-card">
+          ${subtitle ? `<div style="font-size:0.75rem;color:#60a5fa;margin-bottom:4px;">${esc(subtitle)}</div>` : ""}
+          <h3>${esc(sec.title)}</h3>
+          ${prompts}
+          <details style="margin-top:10px;">
+            <summary style="cursor:pointer;font-size:0.82rem;color:#94a3b8;">Read full depth & specs</summary>
+            <div class="md-pre">${esc(sec.markdown)}</div>
+          </details>
+        </div>
+      `;
+    }
+
+    function renderModes() {
+      const q = QUERY.toLowerCase();
+      const items = CATALOG.modes.filter(m => !q || (m.title + m.use_when + m.markdown).toLowerCase().includes(q));
+      document.getElementById("view-root").innerHTML = `<div class="grid-2">` + items.map(m => `
+        <div class="card">
+          <h3>${esc(m.title)}</h3>
+          <p class="summary">${esc(m.use_when)}</p>
+          <details>
+            <summary style="cursor:pointer;font-size:0.82rem;color:#93c5fd;">Open workflow steps</summary>
+            <div class="md-pre">${esc(m.markdown)}</div>
+          </details>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function renderDictionary() {
+      const q = QUERY.toLowerCase();
+      const items = CATALOG.dictionary.filter(d => !q || (d.intent + d.telemetry).toLowerCase().includes(q));
+      document.getElementById("view-root").innerHTML = `<div class="grid-2">` + items.map(d => `
+        <div class="dict-row">
+          <div class="dict-head">
+            <strong>#${esc(d.id)} · ${esc(d.intent)}</strong>
+            <button class="copy-btn" data-copy="${esc(d.telemetry)}">Copy Telemetry</button>
+          </div>
+          <div style="font-size:0.84rem;color:#cbd5e1;">${esc(d.telemetry)}</div>
+        </div>
+      `).join("") + `</div>`;
+      bindCopyButtons();
+    }
+
+    function renderExamples() {
+      const q = QUERY.toLowerCase();
+      const items = CATALOG.examples.filter(e => !q || (e.title + e.markdown).toLowerCase().includes(q));
+      document.getElementById("view-root").innerHTML = `<div class="content">` + items.map(e => `
+        <div class="card">
+          <h3>${esc(e.title)}</h3>
+          <div class="md-pre">${esc(e.markdown)}</div>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function runBrowserLint(prompt) {
+      const low = prompt.toLowerCase();
+      const words = prompt.trim() ? prompt.trim().split(/\s+/).length : 0;
+      let score = 100;
+      const issues = [];
+      const buzz = ["8k","masterpiece","trending on artstation","ultra detailed","hyperrealistic","photorealistic","award winning","unreal engine 5","epic","cinematic lighting","aesthetic"];
+      const foundBuzz = buzz.filter(b => new RegExp("\\b" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(low));
+      if (foundBuzz.length) {
+        score -= Math.min(25, foundBuzz.length * 6);
+        issues.push({ sev:"WARN", msg:`Empty buzzwords: ${foundBuzz.join(", ")}`, fix:"Replace hype adjectives with concrete lens mm, lighting ratio, and material micro-textures." });
+      }
+      const conflicts = [
+        ["Macro + Extreme Wide", /\b(macro|1[:\-]to[:\-]1|ecu)\b/, /\b(extreme wide|ews|aerial vista)\b/, "Pick either tight macro or wide environmental scale."],
+        ["T1.4 Shallow Bokeh + Everything Sharp", /\b(t1\.4|f\/1\.4|shallow bokeh|razor[- ]thin focus)\b/, /\b(everything sharp|deep focus|t11|t16)\b/, "Choose shallow isolation or deep focus (or use a split-diopter)."],
+        ["Ultra-Wide 14mm-18mm + Flattering Glamour Portrait", /\b(12mm|14mm|16mm|18mm)\b/, /\b(flattering portrait|glamour|beauty close[- ]?up)\b/, "Use 65-105mm for flattering portraits."],
+        ["High-Key + Noir Chiaroscuro", /\b(high[- ]key|1:1|2:1|shadowless)\b/, /\b(noir|chiaroscuro|16:1|deep shadows)\b/, "Commit to either high-key or low-key contrast."],
+        ["Cold Fluorescent + Food Appetite", /\b(4300k|4500k|fluorescent)\b/, /\b(food|espresso|burger|appetizing|culinary)\b/, "Use warm 3200K-5200K + 3/4 backlight for food."],
+        ["Low Angle + Looking Down", /\b(low[- ]angle|upward pitch|ankle[- ]height)\b/, /\b(looking down|high[- ]angle|top[- ]down|overhead)\b/, "Pick one vertical pitch direction."],
+        ["Banned Joint Cut-Line", /\b(cropped at (the )?(knees?|ankles?|wrists?|elbows?|chin))\b/, /.*/, "Move crop to mid-calf, mid-thigh, waist, sternum, or collarbone."]
+      ];
+      conflicts.forEach(([name, a, b, fix]) => {
+        if (a.test(low) && b.test(low)) { score -= 18; issues.push({ sev:"ERROR", msg:`Conflict — ${name}`, fix }); }
+      });
+      const slots = [
+        ["Container/Framing", /\b(16:9|9:16|4:5|2\.39:1|wide|medium|close[- ]?up|macro|choker|hero|isometric)\b/],
+        ["Camera/Optics", /\b(\d+mm|eye[- ]level|low[- ]angle|high[- ]angle|isometric|dolly|orbit|tripod)\b/],
+        ["Lighting", /\b(rembrandt|clamshell|backlight|softbox|key light|rim|negative fill|global illumination|daylight|golden hour|\d{3,4}k|\d+:1)\b/],
+        ["Materials", /\b(matte|frosted|brushed|anodized|linen|wool|silk|leather|travertine|concrete|ceramic|pores|condensation|crystal|titanium|glass)\b/],
+        ["Depth/Space", /\b(foreground|background|negative space|safe zone|bokeh|t\d|f\/\d|third|symmetry)\b/]
+      ];
+      const missing = slots.filter(([, re]) => !re.test(low)).map(([n]) => n);
+      if (missing.length) {
+        score -= Math.min(30, missing.length * 6);
+        issues.push({ sev:"INFO", msg:`Missing slots: ${missing.join(", ")}`, fix:"Lock missing slots so the AI doesn't fall back to flat defaults." });
+      }
+      if (words < 18) { score -= 12; issues.push({ sev:"INFO", msg:`Prompt is very short (${words} words)`, fix:"Aim for 60-180 words of physical geometry, light, and surface craft." }); }
+      score = Math.max(0, score);
+      return { score, words, issues };
+    }
+
+    function renderLinter() {
+      document.getElementById("view-root").innerHTML = `
+        <div class="card">
+          <h2>Live Prompt Conflict Linter</h2>
+          <p class="summary">Paste any image or video prompt below to score it (0–100) and automatically catch buzzword spam, optical/tonal conflicts, banned joint cuts, and missing visual slots.</p>
+          <textarea id="lint-input" placeholder="Paste your prompt here... e.g. 'epic cinematic 14mm flattering beauty portrait, T1.4 blurry bokeh everything sharp, 8k masterpiece'"></textarea>
+          <div id="lint-output"></div>
+        </div>
+      `;
+      const input = document.getElementById("lint-input");
+      const out = document.getElementById("lint-output");
+      const update = () => {
+        if (!input.value.trim()) { out.innerHTML = ""; return; }
+        const res = runBrowserLint(input.value);
+        const color = res.score >= 90 ? "var(--ok)" : res.score >= 75 ? "#60a5fa" : res.score >= 55 ? "var(--warn)" : "var(--err)";
+        out.innerHTML = `<div class="lint-score" style="color:${color}">${res.score}/100 <span style="font-size:0.9rem;color:var(--muted);">(${res.words} words)</span></div>` +
+          (res.issues.length ? res.issues.map(i => `<div class="issue ${i.sev}"><strong>[${i.sev}] ${esc(i.msg)}</strong><div style="color:var(--muted);margin-top:4px;">Fix: ${esc(i.fix)}</div></div>`).join("")
+          : `<div class="issue OK"><strong>Director-Grade!</strong> Zero conflicts, zero buzzword spam, strong multi-slot coverage.</div>`);
+      };
+      input.addEventListener("input", update);
+    }
+
+    function bindCopyButtons() {
+      document.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy, btn));
+      });
+    }
+
+    function render() {
+      if (!CATALOG) return;
+      if (ACTIVE_TAB === "pillars") renderPillars();
+      else if (ACTIVE_TAB === "modes") renderModes();
+      else if (ACTIVE_TAB === "dictionary") renderDictionary();
+      else if (ACTIVE_TAB === "examples") renderExamples();
+      else if (ACTIVE_TAB === "linter") renderLinter();
+    }
+
+    document.getElementById("nav-tabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-tab]");
+      if (!btn) return;
+      ACTIVE_TAB = btn.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
+      render();
+    });
+    document.getElementById("search-input").addEventListener("input", e => {
+      QUERY = e.target.value.trim();
+      render();
+    });
+
+    fetch("./catalog.json")
+      .then(r => r.json())
+      .then(data => { CATALOG = data; renderStats(); render(); })
+      .catch(() => {
+        document.getElementById("view-root").innerHTML = `<div class="card empty">Could not load <code>catalog.json</code>. Serve this folder via GitHub Pages or a local web server (<code>python -m http.server -d docs</code>).</div>`;
+      });
+  </script>
+</body>
+</html>
