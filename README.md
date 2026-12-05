@@ -60,6 +60,7 @@ Restart your agent after installing.
 
 | Agent | `--agent` value | User install location | Project install location (`--project`) |
 |---|---|---|---|
+| **Antigravity** (User / Project) | `antigravity` | `~/.gemini/config/skills/` | `./.agents/skills/` |
 | Claude Code | `claude` | `~/.claude/skills/` | `./.claude/skills/` |
 | OpenAI Codex CLI | `codex` | `~/.agents/skills/` | `./.agents/skills/` |
 | GitHub Copilot (VS Code / CLI) | `copilot` | `~/.copilot/skills/` | `./.github/skills/` |
@@ -77,7 +78,8 @@ Skill folder locations are set by each tool and can change; check the tool's doc
 |---|---|---|
 | `--agent claude` | `-Agent claude` | Install for one agent (default) |
 | `--agent claude,codex` | `-Agent "claude,codex"` | Install for several agents |
-| `--agent all` | `-Agent all` | Claude Code, Codex and Copilot |
+| `--agent all` | `-Agent all` | Antigravity, Claude Code, Codex and Copilot |
+| `--update` | `-Update` | Check version and update while preserving your `custom/` terms |
 | `--project` | `-Project` | Install into the current project instead of your user folder |
 | `--uninstall` | `-Uninstall` | Remove the skill |
 | `--help` | `Get-Help .\install.ps1` | Show help |
@@ -146,11 +148,13 @@ visual-prompt-engine/
 │   └── release.yml                 Builds the .skill file when a version tag is pushed
 ├── plugins/
 │   └── visual-prompt-engine/
+│       ├── plugin.json             Antigravity plugin manifest
 │       ├── .claude-plugin/
-│       │   └── plugin.json         Plugin manifest
+│       │   └── plugin.json         Claude Code plugin manifest
 │       └── skills/
 │           └── visual-prompt-engine/
 │               ├── SKILL.md        The engine workflow
+│               ├── version.json    Version metadata for auto-update checks
 │               └── references/     Stage 1–3 reference taxonomies
 ├── install.sh                      macOS / Linux installer
 ├── install.ps1                     Windows PowerShell installer
@@ -180,4 +184,4 @@ Improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 
+[MIT](LICENSE) © 2026 masethung-r

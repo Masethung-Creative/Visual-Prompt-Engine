@@ -1,0 +1,60 @@
+name: Validate
+
+# Runs on every push and pull request to catch broken structure early.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check skill structure
+        run: |
+          S=plugins/visual-prompt-engine/skills/visual-prompt-engine/SKILL.md
+          test -f "$S" || { echo "SKILL.md missing"; exit 1; }
+          head -1 "$S" | grep -qx -- '---' || { echo "SKILL.md must start with YAML frontmatter"; exit 1; }
+          grep -q '^name: visual-prompt-engine$' "$S" || { echo "name field must be visual-prompt-engine"; exit 1; }
+          grep -q '^description: ' "$S" || { echo "description field missing"; exit 1; }
+          for ref in stage1-composition-camera-lighting.md stage2-optics-sensor-color.md stage3-prompt-engine.md; do
+            test -f "plugins/visual-prompt-engine/skills/visual-prompt-engine/references/$ref" || { echo "Missing reference: $ref"; exit 1; }
+          done
+
+      - name: Check JSON manifests and versions
+        run: |
+          jq empty .claude-plugin/marketplace.json
+          jq empty plugins/visual-prompt-engine/plugin.json
+          jq empty plugins/visual-prompt-engine/.claude-plugin/plugin.json
+          jq empty plugins/visual-prompt-engine/skills/visual-prompt-engine/version.json
+          M=$(jq -r '.plugins[0].version' .claude-plugin/marketplace.json)
+          A=$(jq -r '.version' plugins/visual-prompt-engine/plugin.json)
+          P=$(jq -r '.version' plugins/visual-prompt-engine/.claude-plugin/plugin.json)
+          V=$(jq -r '.version' plugins/visual-prompt-engine/skills/visual-prompt-engine/version.json)
+          [ "$M" = "$P" ] && [ "$M" = "$A" ] && [ "$M" = "$V" ] || { echo "Version mismatch: marketplace=$M antigravity=$A claude=$P version=$V"; exit 1; }
+
+      - name: Check installers
+        shell: bash
+        run: |
+          bash -n install.sh
+          T=$(mktemp -d); HOME=$T ./install.sh --agent all
+          test -f "$T/.gemini/config/skills/visual-prompt-engine/SKILL.md"
+          test -f "$T/.claude/skills/visual-prompt-engine/SKILL.md"
+          test -f "$T/.agents/skills/visual-prompt-engine/SKILL.md"
+          test -f "$T/.copilot/skills/visual-prompt-engine/SKILL.md"
+          HOME=$T ./install.sh --agent antigravity --update
+
+  validate-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test PowerShell installer and updater
+        shell: pwsh
+        run: |
+          & ./install.ps1 -Agent antigravity -Project
+          if (-not (Test-Path ".agents/skills/visual-prompt-engine/SKILL.md")) { throw "Antigravity PowerShell install failed" }
+          & ./install.ps1 -Agent antigravity -Project -Update
+          & ./install.ps1 -Agent claude -Project
+          if (-not (Test-Path ".claude/skills/visual-prompt-engine/SKILL.md")) { throw "Claude PowerShell install failed" }

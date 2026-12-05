@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  visual-prompt-engine installer for Windows (PowerShell 5.1+ or PowerShell 7).
+  visual-prompt-engine installer and updater for Windows (PowerShell 5.1+ or PowerShell 7).
 
 .EXAMPLE
   irm https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.ps1 | iex
@@ -9,16 +9,22 @@
   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.ps1))) -Agent all
 
 .EXAMPLE
+  .\install.ps1 -Agent antigravity -Update
+
+.EXAMPLE
   .\install.ps1 -Agent codex -Project
 
 .EXAMPLE
   .\install.ps1 -Uninstall
 
 .PARAMETER Agent
-  claude | codex | copilot | all  (comma-separated, default: claude)
+  antigravity | claude | codex | copilot | all  (comma-separated, default: claude)
 
 .PARAMETER Project
   Install into the current project folder instead of your user profile.
+
+.PARAMETER Update
+  Check installed version against source and update only if newer (preserves any custom/ folder).
 
 .PARAMETER Uninstall
   Remove the skill.
@@ -27,6 +33,7 @@
 param(
   [string]$Agent = "claude",
   [switch]$Project,
+  [switch]$Update,
   [switch]$Uninstall
 )
 
@@ -46,14 +53,23 @@ function Stop-WithError($m) { Write-Host " x  $m" -ForegroundColor Red; throw $m
 function Get-SkillsDir([string]$name) {
   $base = if ($Project) { (Get-Location).Path } else { $HOME }
   switch ($name) {
-    "claude"  { return Join-Path $base ".claude\skills" }
-    "codex"   { return Join-Path $base ".agents\skills" }
-    "copilot" { if ($Project) { return Join-Path $base ".github\skills" } else { return Join-Path $base ".copilot\skills" } }
-    default   { return $null }
+    "antigravity" { if ($Project) { return Join-Path $base ".agents\skills" } else { return Join-Path $base ".gemini\config\skills" } }
+    "claude"      { return Join-Path $base ".claude\skills" }
+    "codex"       { return Join-Path $base ".agents\skills" }
+    "copilot"     { if ($Project) { return Join-Path $base ".github\skills" } else { return Join-Path $base ".copilot\skills" } }
+    default       { return $null }
   }
 }
 
-$agents = if ($Agent -eq "all") { @("claude", "codex", "copilot") } else { $Agent.Split(",") | ForEach-Object { $_.Trim().ToLower() } }
+function Get-SkillVersion([string]$dir) {
+  $vf = Join-Path $dir "version.json"
+  if (Test-Path $vf) {
+    try { return (Get-Content -Raw $vf | ConvertFrom-Json).version } catch { return $null }
+  }
+  return $null
+}
+
+$agents = if ($Agent -eq "all") { @("antigravity", "claude", "codex", "copilot") } else { $Agent.Split(",") | ForEach-Object { $_.Trim().ToLower() } }
 
 $src = $null
 $tmp = $null
@@ -77,24 +93,47 @@ try {
       $src = Join-Path $root.FullName $SubPath
       if (-not (Test-Path (Join-Path $src "SKILL.md"))) { Stop-WithError "SKILL.md not found in downloaded archive" }
     }
+    $srcVersion = Get-SkillVersion $src
   }
 
   foreach ($a in $agents) {
     $dir = Get-SkillsDir $a
-    if (-not $dir) { Stop-WithError "Unknown agent '$a' (use claude, codex, copilot or all)" }
+    if (-not $dir) { Stop-WithError "Unknown agent '$a' (use antigravity, claude, codex, copilot or all)" }
     $target = Join-Path $dir $Skill
     if ($Uninstall) {
       if (Test-Path $target) { Remove-Item -Recurse -Force $target; Write-Ok "Removed from ${a}: $target" }
       else { Write-Info "Not installed for $a ($target)" }
     } else {
+      $existingVersion = Get-SkillVersion $target
+      if ($Update -and $existingVersion -and $srcVersion -and ($existingVersion -eq $srcVersion)) {
+        Write-Ok "Already up to date for ${a} (v$existingVersion): $target"
+        continue
+      }
+
+      # Preserve user custom/ terms folder across updates
+      $customBackup = $null
+      $existingCustom = Join-Path $target "custom"
+      if (Test-Path $existingCustom) {
+        $customBackup = Join-Path ([IO.Path]::GetTempPath()) ("vpe-custom-" + [guid]::NewGuid())
+        Copy-Item -Recurse -Path $existingCustom -Destination $customBackup
+      }
+
       New-Item -ItemType Directory -Force -Path $dir | Out-Null
       if (Test-Path $target) { Remove-Item -Recurse -Force $target }
       Copy-Item -Recurse -Path $src -Destination $target
-      Write-Ok "Installed for ${a}: $target"
+
+      if ($customBackup -and (Test-Path $customBackup)) {
+        Copy-Item -Recurse -Force -Path $customBackup -Destination (Join-Path $target "custom")
+        Remove-Item -Recurse -Force $customBackup
+        Write-Info "Preserved user custom/ library for $a"
+      }
+
+      $verb = if ($Update -and $existingVersion) { "Updated $a (v$existingVersion -> v$srcVersion)" } else { "Installed for $a (v$srcVersion)" }
+      Write-Ok "${verb}: $target"
     }
   }
 
-  if (-not $Uninstall) { Write-Info "Done. Restart your agent, then ask for a cinematic image or video prompt." }
+  if (-not $Uninstall) { Write-Info "Done. Restart your agent, then ask for a cinematic or digital visual prompt." }
 }
 finally {
   if ($tmp -and (Test-Path $tmp)) { Remove-Item -Recurse -Force $tmp }
