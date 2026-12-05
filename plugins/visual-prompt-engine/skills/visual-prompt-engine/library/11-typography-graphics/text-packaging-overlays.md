@@ -2,7 +2,7 @@
 
 > **Level 1 Category — How Do You Control Text Inside AI Images Cleanly?**
 > Modern image models (Imagen, Ideogram, GPT-Image, Flux, Midjourney v6+) can render razor-sharp typography—**IF** you specify exact quoted text, physical surface placement, typographic anatomy, and print craft.
-> **Taxonomy Count:** **5 Graphic Applications (18 Sub-Types)** • **5 Text-Rendering Hygiene Laws**.
+> **Taxonomy Count:** **6 Graphic Applications (22 Sub-Types)** • **5 Text-Rendering Hygiene Laws**.
 
 ---
 
@@ -40,6 +40,19 @@
   1. *Minimalist Optical Hairline HUD:* `"ultra-thin crisp white vector reticle brackets and subtle monospaced coordinate ticks floating delicately over a dark glass visor"`
   2. *Frosted Spatial Dashboard Callout:* `"clean translucent frosted-glass metric pill floating naturally beside a physical hardware prototype with subtle leader line"`
   3. *Blueprint / Technical Schematic Annotations:* `"orthographic architectural blueprint drawing with crisp hairline dimension arrows and clean technical sans-serif callouts"`
+
+## 06. Tactile Relief Packaging & Type-Dominant Structural Grids (`4 Sub-Types`)
+* **Concept / Idea Behind It:** As digital feeds saturate with synthetic gloss, both physical packaging and editorial layouts establish immediate human credibility through **haptic surface relief** (light carving recessed paper dies without ink) and **structural variable-weight typography** acting as the primary architectural grid.
+* **Visual Anatomy / Specs:** `4:5` studio hero macro-to-medium framing, `85mm` `f/5.6` edge-to-edge label sharpness, low `15°` raking side key light (`5200K`) at `6:1` ratio, `30:70` matte negative space.
+* **Sub-Types & Variations:**
+  1. **`TST-01` — Sculptured Multi-Level Blind Deboss under Raking Light:** Pressing an uninked multi-depth metal die into heavy cotton stock forces viewers to read typography strictly via cast micro-shadows, signaling quiet luxury and physical permanence (*Single-Step Crisp Deboss* • *Multi-Level Sculptured Relief* • *Blind Deboss + Hairline Matte Foil Accent*).
+  2. **`TST-02` — Fit-to-Form Soft-Armour Matte Packaging:** Tight-fitting molded pulp, soft-touch elastomer, or uncoated mineral-paper shells eliminate wasted void space while inviting physical touch through rounded chamfers and velvety diffuse reflections (*Molded Pulp Precision Cradle* • *Soft-Touch Matte Monochrome Sleeve* • *Minimalist Fit-to-Form Monolith*).
+  3. **`TST-03` — Type-Dominant Variable-Axis Structural Grid:** Eliminates decorative card borders by letting dramatic contrast between ultra-condensed display headlines and crisp monospaced data ticks define the layout skeleton itself (*Editorial Split-Column Masthead* • *Variable-Weight Kinetic Scale Hierarchy* • *Ultra-Clean Technical Spec Poster*).
+  4. **`TST-04` — Integrated Phygital Micro-Anchor Label:** Embeds scannable geometric verification marks or recessed tactile touchpoints directly inside an uncluttered typographic grid without turning the pack into noisy barcode clutter (*Debossed Tactile Touchpoint* • *Minimalist Corner Verification Seal* • *Translucent Peel-Layer Batch Tag*).
+* **Exact Prompt Terms:** `"commercial tabletop studio hero photograph in 4:5, 85mm lens at f/5.6, low raking 5200K side key light at 6:1 contrast carving sharp micro-shadows across heavy unbleached cotton cardstock packaging, centered blind-debossed geometric monogram reading \"NORTH\" above clean monospaced batch type, molded matte pulp tray resting on honed limestone with generous 40 percent negative space, warm neutral editorial palette #F4F1EA and #292524"`
+* **Best Pairings:** `05-lighting` (low raking side light to reveal paper tooth), `03-camera-lens` (`85–100mm` rectilinear macro), `04-composition` (disciplined minimalist negative space).
+* **Conflicts / Never Mix:** Never pair `"blind-debossed typography revealed by raking side light"` with `"flat axial ring-light"` (axial flash erases all relief shadows) or `"extreme wide shot"`.
+* **Best Use Cases:** Sustainable D2C unboxing, luxury skincare/fragrance packaging, B2B hardware kits, editorial print systems.
 
 ---
 

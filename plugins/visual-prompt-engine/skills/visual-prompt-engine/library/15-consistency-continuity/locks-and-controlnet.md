@@ -56,3 +56,19 @@ Use ONLY when exact pose, layout, packaging geometry, or architectural lines mus
 | **Edges & Architecture** | `Canny` (hard) • `HED/PIDI-Net` (soft) • `MLSD` (straight lines) | `0.3–0.5` (end `0.65`) | Architectural lines, UI wireframes, product packaging contours |
 | **Layout & Multi-Subject** | `Regional Prompter` / `Attention Couple` / `SAM` / `GLIGEN` | Per-mask zone | Prevents Character A's outfit/color from bleeding onto Character B |
 | **Relighting & Upscale** | `IC-Light` (relighting) • `Tile ControlNet` (4K micro-detail) | `0.4–0.7` | Relights product/portrait cleanly OR hallucinates crisp 4K texture |
+
+---
+
+## Part E — Composable Multi-Reference & Long-Take Temporal Locking (`4 Sub-Types`)
+
+* **Concept / Idea Behind It:** Long-form (`15–30` second) video and multi-angle image synthesis fail when a single text prompt carries identity, prop, room, and motion simultaneously. **Composable slot isolation** binds Subject, Prop, Environment, and Temporal Keyframes to independent reference anchors while dedicating the text prompt strictly to physics and camera trajectory.
+* **Visual Anatomy / Specs:** `16:9` continuous single-take sequence, `35mm` `T2.8`, single motorized lateral dolly track, locked `5600K` daylight window wrap, `3` isolated element references.
+* **Sub-Types & Variations:**
+  1. **`MCR-01` — Independent Slot-Tagged Element Binding:** Assigns explicit non-overlapping visual responsibilities (`[Ref-A: Biometric Character]`, `[Ref-B: Hero Product]`, `[Ref-C: Architectural Set]`), preventing wardrobe colors or packaging textures from bleeding across entities (*Presenter + Product Demo Triad* • *Dual-Character Dialogue Lock* • *Vehicle + Landscape Plate Lock*).
+  2. **`MCR-02` — Multi-Keyframe Structural Trajectory Anchor:** Supplies sparse temporal keyframes (`0s Start`, `5s Mid-Pivot`, `10s Resolution`) so extended single-pass takes preserve spatial geometry and object permanence across complex turns (*3-Beat Narrative Arc Anchor* • *180° Orbit Reveal Anchor* • *Day-to-Dusk Lighting Continuity Anchor*).
+  3. **`MCR-03` — Two-Stage Locked Keyframe-to-Motion Pass:** Solves typography, layout, and brand HEX fidelity in a high-precision still pass first, then feeds that locked image into an image-to-video pass whose text prompt specifies *only* camera rig path, secondary physics, and audio (*Packshot Micro-Motion Loop* • *UI Hero Parallax Reveal* • *Architectural Daylight Sweep*).
+  4. **`MCR-04` — Spatial Permanence & Occlusion Continuity:** Explicitly documents off-screen room geography and occlusion order (`"subject walks behind stone column and emerges unchanged"`) so spatial world models retain consistent mass and shadow direction (*Foreground Wipe Pass-Through* • *Mirror / Glass Reflection Lock* • *Continuous Steadicam Threshold Cross*).
+* **Exact Prompt Terms:** `"continuous 16:9 lateral dolly tracking shot at 35mm T2.8, combining locked character [Element A] carrying locked matte ceramic vessel [Element B] through consistent sunlit oak gallery [Element C], preserving exact facial biometrics, ceramic glaze texture, and 5600K window key direction as the subject passes smoothly behind a foreground travertine column with zero identity drift, natural editorial film palette #F8FAFC and #334155"`
+* **Best Pairings:** `07-motion-video` (single unambiguous camera rig move), `08-audio-soundscape` (continuous room tone + footsteps), `15-consistency-continuity` (5-view turnaround sheets).
+* **Conflicts / Never Mix:** Never combine `3+` competing camera moves in one pass, and never redescribe locked reference colors/logos inside a Stage-2 motion-only prompt.
+* **Best Use Cases:** Multi-cut commercial spots, serialized short films, product launch demos, continuous architectural walkthroughs.

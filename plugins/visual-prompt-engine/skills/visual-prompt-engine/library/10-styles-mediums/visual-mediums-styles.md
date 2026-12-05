@@ -3,7 +3,7 @@
 > **Level 1 Category — Beyond Live-Action Photography: What Mediums Can You Direct?**
 > A true universal Visual Prompt Engine serves **filmmakers, 3D artists, UI/UX designers, illustrators, and brand teams**—not just photographers.
 > **The Visual Idea Behind It:** Every visual medium has its own **physical rendering laws** (brush grain, ray-traced caustics, vector curves, ink line weight, clay thumbprints). Naming the exact medium + physical craft cues locks the aesthetic cleanly.
-> **How Many Major Medium Families Exist?** **8 Core Families**.
+> **How Many Major Medium Families Exist?** **9 Core Families**.
 
 ---
 
@@ -52,3 +52,15 @@
 ## 08. Fine Art & Historical Paint / Printmaking
 * **Idea:** Borrows centuries of compositional mastery (Caravaggio chiaroscuro, Dutch Golden Age still-life, Japanese Ukiyo-e woodblock, Impasto oil).
 * **Prompt Terms:** Describe the **physical paint craft** (`"heavy palette-knife oil impasto with visible bristle ridges and warm chiaroscuro glaze"`) rather than living-artist name drops.
+
+## 09. Volumetric Splat Capture & Hybrid Spatial Twin Mediums (`3 Sub-Types`)
+* **Concept / Idea Behind It:** Spatial computing and architectural visualization increasingly fuse **multi-view volumetric light-field captures** (preserving real-world reflections, foliage, and weathered surfaces as continuous light-emitting splats) with **razor-clean pre-construction CAD/BIM geometry** in one unified frame.
+* **Visual Anatomy / Specs:** `16:9` architectural wide framing, `24mm` strictly plumb two-point vertical perspective, `f/5.6` deep clarity, hybrid dense light-field context + crisp CAD glass/timber massing, peripheral volumetric splat feathering.
+* **Sub-Types & Variations:**
+  1. **`VGS-01` — Photometric Splat Context + Crisp CAD Overlay:** Grounds speculative architectural or infrastructure designs inside an unmistakably real photographed neighborhood by contrasting dense organic light-field surroundings against sharp architectural massing (*Urban Site Insertion Twin* • *Adaptive-Reuse Interior Overlay* • *Landscape Topography Integration*).
+  2. **`VGS-02` — Soft-Feathered Point-Cloud Spatial Memory:** Intentionally lets outer peripheral geometry dissolve into luminous suspended micro-ellipsoids while keeping the central focal zone coherent, evoking spatial perception or photogrammetry artistry (*Architectural Atrium Scan* • *Heritage Monument Preservation* • *Stage / Venue Volumetric Broadcast*).
+  3. **`VGS-03` — Real-Time Light-Field Architectural Walkthrough:** Captures view-dependent specular reflections across glass curtains, brushed metals, and shallow water pools that flat polygon shaders often flatten (*Reflective Glass Pavilion* • *Museum Gallery Specular Study* • *Rain-Slicked Transit Plaza*).
+* **Exact Prompt Terms:** `"architectural hybrid visualization in 16:9 wide shot, 24mm perspective with strictly plumb two-point verticals, late-afternoon 4800K golden daylight grazing honed travertine and brushed anodized aluminum, dense foreground foliage and weathered street context blending into a crisp glass pavilion render, subtle luminous volumetric splat feathering at frame edges, cool slate and warm sand palette #334155 and #E7DEC8"`
+* **Best Pairings:** `02-angles` (plumb `0°` two-point perspective), `04-composition` (FG/MG/BG layered Z-depth), `13-ad-domains` (real estate & civic infrastructure).
+* **Conflicts / Never Mix:** Never mix `"strictly plumb two-point verticals"` with `"curvilinear 8mm fisheye"` or `"Dutch canted horizon"`.
+* **Best Use Cases:** Real estate site-context pitches, civic urban planning, virtual production set extensions, spatial digital twins.

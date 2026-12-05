@@ -25,7 +25,7 @@ Use this index for **progressive disclosure**: read only the pillar files needed
 ## Zone C — Strategy, Industries & Consistency
 | # | Pillar Folder | Files | Load When |
 | :--- | :--- | :--- | :--- |
-| 13 | `library/13-ad-domains/` | `commercial-playbooks.md`, `luxury-beauty-fashion.md`, `food-tech-auto-social.md`, `enterprise-b2b-and-all-industries.md`, `corporate-office-and-business-terms.md` | Designing visuals for ANY industry (12 global B2B/enterprise verticals + 10 modern office/business environments + consumer advertising playbooks) |
+| 13 | `library/13-ad-domains/` | `commercial-playbooks.md`, `luxury-beauty-fashion.md`, `food-tech-auto-social.md`, `enterprise-b2b-and-all-industries.md`, `corporate-office-and-business-terms.md` | Designing visuals for ANY industry (13 global B2B/enterprise verticals + 10 modern office/business environments + consumer advertising playbooks) |
 | 14 | `library/14-creative-problem-solving/` | `brief-to-visual-strategy.md`, `ux-and-ad-frameworks.md`, `rationale-and-pitch-systems.md` | Auditing websites/ads, solving creative/UI-UX problems, writing 4-line art direction rationales & pitching 360° visual concepts |
 | 15 | `library/15-consistency-continuity/` | `locks-and-controlnet.md` | Locking characters, brands, sets across multi-shot storyboards, or building ControlNet/ComfyUI stacks |
 

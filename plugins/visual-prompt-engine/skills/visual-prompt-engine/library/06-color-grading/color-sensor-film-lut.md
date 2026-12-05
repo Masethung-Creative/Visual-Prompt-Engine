@@ -54,3 +54,19 @@
 * **Bleach-Bypass (Silver Retention):** Desaturated (`-30%`) color + crushed metallic high-contrast shadows → gritty war, thriller, rugged automotive/sports ads.
 * **Lifted Matte / Indie Log Look:** Blacks gently lifted to `15–20 IRE` charcoal with rolled-off soft highlights → nostalgic, editorial, A24, lifestyle skincare.
 * **Clean Commercial Neutral (Brand-Accurate):** Zero heavy color cast, 100% accurate brand HEX/Pantone fidelity, crisp white point → mandatory for e-commerce, UI/UX, packaging, and product hero ads!
+
+---
+
+## Part E — Photochemical Density Decomposition & Spectral Fidelity (`4 Sub-Types`)
+
+* **Concept / Idea Behind It:** Static contrast curves look digitally painted because physical film responds **non-linearly across exposure density, dye layers, and spectral wavelengths**. Separating highlight shoulder roll-off, red-wavelength halation, density-dependent grain, and light-source spectral fidelity produces organic cinema depth without relying on proprietary brand shortcuts.
+* **Visual Anatomy / Specs:** `35mm` spherical gate, `4–6 IRE` shadow toe, logarithmic highlight shoulder compression, `CRI/TLCI 97+` full-spectrum illumination, `60:30:10` warm-neutral-crimson palette.
+* **Sub-Types & Variations:**
+  1. **`PDE-01` — Multi-Stage Print Emulsion & Shoulder Compression:** Mimics negative capture passed through an optical print stage—compressing bright highlights along a smooth logarithmic shoulder while anchoring shadow toes at rich `4–6 IRE` without harsh clipping (*Warm Creamy Highlight Shoulder* • *Neutral Commercial Print Curve* • *High-Contrast Silver-Retention Toe*).
+  2. **`PDE-02` — Subsurface Red-Wavelength Halation:** Physical long-wavelength red light penetrates emulsion layers and scatters back off the film base around high-intensity practical lamps, framing speculars in organic crimson-amber halos (*Subtle Tungsten Practical Halation* • *Strong Nocturnal Neon Scatter* • *Bare-Bulb Edge Bloom*).
+  3. **`PDE-03` — Density-Dependent Stochastic Film Grain:** Unlike uniform digital noise overlays, physical silver-halide grain clusters tightly in mid-shadows and dissolves smoothly in bright highlights (*Fine 35mm Daylight Crystal Structure* • *Coarse 16mm High-Speed Shadow Grain* • *Monochrome Silver-Halide Cluster*).
+  4. **`PDE-04` — High-TLCI Full-Spectrum Skin & Culinary Fidelity:** Avoids narrow-band LED green/magenta spikes by specifying continuous-spectrum daylight or tungsten emission (`CRI/TLCI 97+`), keeping human skin undertones and fresh food hues true under high contrast (*Calibrated 5600K Full-Spectrum Commercial* • *3200K Continuous Tungsten Warmth* • *Mixed Practical + North-Window Balance*).
+* **Exact Prompt Terms:** `"medium close-up editorial portrait in 2.39:1, 50mm cinema prime at T2.0 with shallow background bokeh, motivated 3200K full-spectrum tungsten key light at 4:1 contrast ratio with negative fill, weathered wool collar and natural skin pores, balanced foreground-to-background depth, photochemical film emulation with smooth highlight shoulder roll-off, subtle red-wavelength halation around practical lamps, and density-dependent organic grain in palette #1C1917 and #D97706"`
+* **Best Pairings:** `03-camera-lens` (spherical vintage primes), `05-lighting` (motivated practical lamps + negative fill), `09-art-direction` (matte natural textiles).
+* **Conflicts / Never Mix:** Never combine `"density-dependent organic grain"` with `"sterile noise-free 3D render"`, or `"full-spectrum 3200K appetite warmth"` with `"4300K plus-green fluorescent cast"`.
+* **Best Use Cases:** Narrative cinema frames, luxury beauty/skincare campaigns, nocturnal hospitality editorials, culinary storytelling.

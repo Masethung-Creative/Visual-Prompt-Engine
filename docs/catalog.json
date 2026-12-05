@@ -1,13 +1,13 @@
 {
   "name": "visual-prompt-engine",
-  "version": "2.3.0",
+  "version": "2.3.1",
   "updated_at": "2026-12-05",
   "repository": "https://github.com/Masethung-Creative/Visual-Prompt-Engine",
   "stats": {
     "pillars": 15,
     "pillar_files": 34,
-    "sections": 191,
-    "prompt_terms": 376,
+    "sections": 196,
+    "prompt_terms": 394,
     "modes": 10,
     "examples": 10,
     "dictionary_entries": 35
@@ -872,8 +872,8 @@
       "number": "06",
       "title": "Color, Film Stocks & LUTs",
       "zone": "Zone A — Cinema & Motion Core",
-      "section_count": 4,
-      "prompt_count": 13,
+      "section_count": 5,
+      "prompt_count": 18,
       "files": [
         {
           "file": "color-sensor-film-lut.md",
@@ -922,7 +922,20 @@
               "title": "Part D — Print LUTs & Grading Curves (Final Look Lock)",
               "concept": "",
               "prompts": [],
-              "markdown": "* **Kodak 2383 Print Film Emulation (PFE):** Classic Hollywood rich S-curve, deep clean blacks (`5 IRE`), warm creamy highlights, slightly cool cyan shadow toe.\n* **Bleach-Bypass (Silver Retention):** Desaturated (`-30%`) color + crushed metallic high-contrast shadows → gritty war, thriller, rugged automotive/sports ads.\n* **Lifted Matte / Indie Log Look:** Blacks gently lifted to `15–20 IRE` charcoal with rolled-off soft highlights → nostalgic, editorial, A24, lifestyle skincare.\n* **Clean Commercial Neutral (Brand-Accurate):** Zero heavy color cast, 100% accurate brand HEX/Pantone fidelity, crisp white point → mandatory for e-commerce, UI/UX, packaging, and product hero ads!"
+              "markdown": "* **Kodak 2383 Print Film Emulation (PFE):** Classic Hollywood rich S-curve, deep clean blacks (`5 IRE`), warm creamy highlights, slightly cool cyan shadow toe.\n* **Bleach-Bypass (Silver Retention):** Desaturated (`-30%`) color + crushed metallic high-contrast shadows → gritty war, thriller, rugged automotive/sports ads.\n* **Lifted Matte / Indie Log Look:** Blacks gently lifted to `15–20 IRE` charcoal with rolled-off soft highlights → nostalgic, editorial, A24, lifestyle skincare.\n* **Clean Commercial Neutral (Brand-Accurate):** Zero heavy color cast, 100% accurate brand HEX/Pantone fidelity, crisp white point → mandatory for e-commerce, UI/UX, packaging, and product hero ads!\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part E — Photochemical Density Decomposition & Spectral Fidelity (`4 Sub-Types`)",
+              "concept": "Static contrast curves look digitally painted because physical film responds **non-linearly across exposure density, dye layers, and spectral wavelengths**. Separating highlight shoulder roll-off, red-wavelength halation, density-dependent grain, and light-source spectral fidelity produces organic cinema depth without relying on proprietary brand shortcuts.",
+              "prompts": [
+                "medium close-up editorial portrait in 2.39:1, 50mm cinema prime at T2.0 with shallow background bokeh, motivated 3200K full-spectrum tungsten key light at 4:1 contrast ratio with negative fill, weathered wool collar and natural skin pores, balanced foreground-to-background depth, photochemical film emulation with smooth highlight shoulder roll-off, subtle red-wavelength halation around practical lamps, and density-dependent organic grain in palette #1C1917 and #D97706",
+                "density-dependent organic grain",
+                "sterile noise-free 3D render",
+                "full-spectrum 3200K appetite warmth",
+                "4300K plus-green fluorescent cast"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Static contrast curves look digitally painted because physical film responds **non-linearly across exposure density, dye layers, and spectral wavelengths**. Separating highlight shoulder roll-off, red-wavelength halation, density-dependent grain, and light-source spectral fidelity produces organic cinema depth without relying on proprietary brand shortcuts.\n* **Visual Anatomy / Specs:** `35mm` spherical gate, `4–6 IRE` shadow toe, logarithmic highlight shoulder compression, `CRI/TLCI 97+` full-spectrum illumination, `60:30:10` warm-neutral-crimson palette.\n* **Sub-Types & Variations:**\n  1. **`PDE-01` — Multi-Stage Print Emulsion & Shoulder Compression:** Mimics negative capture passed through an optical print stage—compressing bright highlights along a smooth logarithmic shoulder while anchoring shadow toes at rich `4–6 IRE` without harsh clipping (*Warm Creamy Highlight Shoulder* • *Neutral Commercial Print Curve* • *High-Contrast Silver-Retention Toe*).\n  2. **`PDE-02` — Subsurface Red-Wavelength Halation:** Physical long-wavelength red light penetrates emulsion layers and scatters back off the film base around high-intensity practical lamps, framing speculars in organic crimson-amber halos (*Subtle Tungsten Practical Halation* • *Strong Nocturnal Neon Scatter* • *Bare-Bulb Edge Bloom*).\n  3. **`PDE-03` — Density-Dependent Stochastic Film Grain:** Unlike uniform digital noise overlays, physical silver-halide grain clusters tightly in mid-shadows and dissolves smoothly in bright highlights (*Fine 35mm Daylight Crystal Structure* • *Coarse 16mm High-Speed Shadow Grain* • *Monochrome Silver-Halide Cluster*).\n  4. **`PDE-04` — High-TLCI Full-Spectrum Skin & Culinary Fidelity:** Avoids narrow-band LED green/magenta spikes by specifying continuous-spectrum daylight or tungsten emission (`CRI/TLCI 97+`), keeping human skin undertones and fresh food hues true under high contrast (*Calibrated 5600K Full-Spectrum Commercial* • *3200K Continuous Tungsten Warmth* • *Mixed Practical + North-Window Balance*).\n* **Exact Prompt Terms:** `\"medium close-up editorial portrait in 2.39:1, 50mm cinema prime at T2.0 with shallow background bokeh, motivated 3200K full-spectrum tungsten key light at 4:1 contrast ratio with negative fill, weathered wool collar and natural skin pores, balanced foreground-to-background depth, photochemical film emulation with smooth highlight shoulder roll-off, subtle red-wavelength halation around practical lamps, and density-dependent organic grain in palette #1C1917 and #D97706\"`\n* **Best Pairings:** `03-camera-lens` (spherical vintage primes), `05-lighting` (motivated practical lamps + negative fill), `09-art-direction` (matte natural textiles).\n* **Conflicts / Never Mix:** Never combine `\"density-dependent organic grain\"` with `\"sterile noise-free 3D render\"`, or `\"full-spectrum 3200K appetite warmth\"` with `\"4300K plus-green fluorescent cast\"`.\n* **Best Use Cases:** Narrative cinema frames, luxury beauty/skincare campaigns, nocturnal hospitality editorials, culinary storytelling."
             }
           ]
         }
@@ -1434,8 +1447,8 @@
       "number": "10",
       "title": "Visual Mediums & Styles",
       "zone": "Zone B — Craft & Digital Design",
-      "section_count": 8,
-      "prompt_count": 10,
+      "section_count": 9,
+      "prompt_count": 14,
       "files": [
         {
           "file": "visual-mediums-styles.md",
@@ -1515,6 +1528,18 @@
                 "heavy palette-knife oil impasto with visible bristle ridges and warm chiaroscuro glaze"
               ],
               "markdown": "* **Idea:** Borrows centuries of compositional mastery (Caravaggio chiaroscuro, Dutch Golden Age still-life, Japanese Ukiyo-e woodblock, Impasto oil).\n* **Prompt Terms:** Describe the **physical paint craft** (`\"heavy palette-knife oil impasto with visible bristle ridges and warm chiaroscuro glaze\"`) rather than living-artist name drops."
+            },
+            {
+              "level": 2,
+              "title": "09. Volumetric Splat Capture & Hybrid Spatial Twin Mediums (`3 Sub-Types`)",
+              "concept": "Spatial computing and architectural visualization increasingly fuse **multi-view volumetric light-field captures** (preserving real-world reflections, foliage, and weathered surfaces as continuous light-emitting splats) with **razor-clean pre-construction CAD/BIM geometry** in one unified frame.",
+              "prompts": [
+                "architectural hybrid visualization in 16:9 wide shot, 24mm perspective with strictly plumb two-point verticals, late-afternoon 4800K golden daylight grazing honed travertine and brushed anodized aluminum, dense foreground foliage and weathered street context blending into a crisp glass pavilion render, subtle luminous volumetric splat feathering at frame edges, cool slate and warm sand palette #334155 and #E7DEC8",
+                "strictly plumb two-point verticals",
+                "curvilinear 8mm fisheye",
+                "Dutch canted horizon"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Spatial computing and architectural visualization increasingly fuse **multi-view volumetric light-field captures** (preserving real-world reflections, foliage, and weathered surfaces as continuous light-emitting splats) with **razor-clean pre-construction CAD/BIM geometry** in one unified frame.\n* **Visual Anatomy / Specs:** `16:9` architectural wide framing, `24mm` strictly plumb two-point vertical perspective, `f/5.6` deep clarity, hybrid dense light-field context + crisp CAD glass/timber massing, peripheral volumetric splat feathering.\n* **Sub-Types & Variations:**\n  1. **`VGS-01` — Photometric Splat Context + Crisp CAD Overlay:** Grounds speculative architectural or infrastructure designs inside an unmistakably real photographed neighborhood by contrasting dense organic light-field surroundings against sharp architectural massing (*Urban Site Insertion Twin* • *Adaptive-Reuse Interior Overlay* • *Landscape Topography Integration*).\n  2. **`VGS-02` — Soft-Feathered Point-Cloud Spatial Memory:** Intentionally lets outer peripheral geometry dissolve into luminous suspended micro-ellipsoids while keeping the central focal zone coherent, evoking spatial perception or photogrammetry artistry (*Architectural Atrium Scan* • *Heritage Monument Preservation* • *Stage / Venue Volumetric Broadcast*).\n  3. **`VGS-03` — Real-Time Light-Field Architectural Walkthrough:** Captures view-dependent specular reflections across glass curtains, brushed metals, and shallow water pools that flat polygon shaders often flatten (*Reflective Glass Pavilion* • *Museum Gallery Specular Study* • *Rain-Slicked Transit Plaza*).\n* **Exact Prompt Terms:** `\"architectural hybrid visualization in 16:9 wide shot, 24mm perspective with strictly plumb two-point verticals, late-afternoon 4800K golden daylight grazing honed travertine and brushed anodized aluminum, dense foreground foliage and weathered street context blending into a crisp glass pavilion render, subtle luminous volumetric splat feathering at frame edges, cool slate and warm sand palette #334155 and #E7DEC8\"`\n* **Best Pairings:** `02-angles` (plumb `0°` two-point perspective), `04-composition` (FG/MG/BG layered Z-depth), `13-ad-domains` (real estate & civic infrastructure).\n* **Conflicts / Never Mix:** Never mix `\"strictly plumb two-point verticals\"` with `\"curvilinear 8mm fisheye\"` or `\"Dutch canted horizon\"`.\n* **Best Use Cases:** Real estate site-context pitches, civic urban planning, virtual production set extensions, spatial digital twins."
             }
           ]
         }
@@ -1525,14 +1550,14 @@
       "number": "11",
       "title": "Typography & Packaging",
       "zone": "Zone B — Craft & Digital Design",
-      "section_count": 6,
-      "prompt_count": 17,
+      "section_count": 7,
+      "prompt_count": 19,
       "files": [
         {
           "file": "text-packaging-overlays.md",
           "path": "library/11-typography-graphics/text-packaging-overlays.md",
           "title": "Pillar 11 — Typography, Packaging Labels & Graphic Overlays (`11-typography-graphics/text-packaging-overlays.md`)",
-          "summary": "**Level 1 Category — How Do You Control Text Inside AI Images Cleanly?** Modern image models (Imagen, Ideogram, GPT-Image, Flux, Midjourney v6+) can render razor-sharp typography—**IF** you specify exact quoted text, physical surface placement, typographic anatomy, and print craft. **Taxonomy Count:** **5 Graphic Applications (18 Sub-Types)** • **5 Text-Rendering Hygiene Laws**.",
+          "summary": "**Level 1 Category — How Do You Control Text Inside AI Images Cleanly?** Modern image models (Imagen, Ideogram, GPT-Image, Flux, Midjourney v6+) can render razor-sharp typography—**IF** you specify exact quoted text, physical surface placement, typographic anatomy, and print craft. **Taxonomy Count:** **6 Graphic Applications (22 Sub-Types)** • **5 Text-Rendering Hygiene Laws**.",
           "sections": [
             {
               "level": 2,
@@ -1583,7 +1608,17 @@
                 "clean translucent frosted-glass metric pill floating naturally beside a physical hardware prototype with subtle leader line",
                 "orthographic architectural blueprint drawing with crisp hairline dimension arrows and clean technical sans-serif callouts"
               ],
-              "markdown": "* **Sub-Types & Exact Prompt Terms:**\n  1. *Minimalist Optical Hairline HUD:* `\"ultra-thin crisp white vector reticle brackets and subtle monospaced coordinate ticks floating delicately over a dark glass visor\"`\n  2. *Frosted Spatial Dashboard Callout:* `\"clean translucent frosted-glass metric pill floating naturally beside a physical hardware prototype with subtle leader line\"`\n  3. *Blueprint / Technical Schematic Annotations:* `\"orthographic architectural blueprint drawing with crisp hairline dimension arrows and clean technical sans-serif callouts\"`\n\n---"
+              "markdown": "* **Sub-Types & Exact Prompt Terms:**\n  1. *Minimalist Optical Hairline HUD:* `\"ultra-thin crisp white vector reticle brackets and subtle monospaced coordinate ticks floating delicately over a dark glass visor\"`\n  2. *Frosted Spatial Dashboard Callout:* `\"clean translucent frosted-glass metric pill floating naturally beside a physical hardware prototype with subtle leader line\"`\n  3. *Blueprint / Technical Schematic Annotations:* `\"orthographic architectural blueprint drawing with crisp hairline dimension arrows and clean technical sans-serif callouts\"`"
+            },
+            {
+              "level": 2,
+              "title": "06. Tactile Relief Packaging & Type-Dominant Structural Grids (`4 Sub-Types`)",
+              "concept": "As digital feeds saturate with synthetic gloss, both physical packaging and editorial layouts establish immediate human credibility through **haptic surface relief** (light carving recessed paper dies without ink) and **structural variable-weight typography** acting as the primary architectural grid.",
+              "prompts": [
+                "blind-debossed typography revealed by raking side light",
+                "flat axial ring-light"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** As digital feeds saturate with synthetic gloss, both physical packaging and editorial layouts establish immediate human credibility through **haptic surface relief** (light carving recessed paper dies without ink) and **structural variable-weight typography** acting as the primary architectural grid.\n* **Visual Anatomy / Specs:** `4:5` studio hero macro-to-medium framing, `85mm` `f/5.6` edge-to-edge label sharpness, low `15°` raking side key light (`5200K`) at `6:1` ratio, `30:70` matte negative space.\n* **Sub-Types & Variations:**\n  1. **`TST-01` — Sculptured Multi-Level Blind Deboss under Raking Light:** Pressing an uninked multi-depth metal die into heavy cotton stock forces viewers to read typography strictly via cast micro-shadows, signaling quiet luxury and physical permanence (*Single-Step Crisp Deboss* • *Multi-Level Sculptured Relief* • *Blind Deboss + Hairline Matte Foil Accent*).\n  2. **`TST-02` — Fit-to-Form Soft-Armour Matte Packaging:** Tight-fitting molded pulp, soft-touch elastomer, or uncoated mineral-paper shells eliminate wasted void space while inviting physical touch through rounded chamfers and velvety diffuse reflections (*Molded Pulp Precision Cradle* • *Soft-Touch Matte Monochrome Sleeve* • *Minimalist Fit-to-Form Monolith*).\n  3. **`TST-03` — Type-Dominant Variable-Axis Structural Grid:** Eliminates decorative card borders by letting dramatic contrast between ultra-condensed display headlines and crisp monospaced data ticks define the layout skeleton itself (*Editorial Split-Column Masthead* • *Variable-Weight Kinetic Scale Hierarchy* • *Ultra-Clean Technical Spec Poster*).\n  4. **`TST-04` — Integrated Phygital Micro-Anchor Label:** Embeds scannable geometric verification marks or recessed tactile touchpoints directly inside an uncluttered typographic grid without turning the pack into noisy barcode clutter (*Debossed Tactile Touchpoint* • *Minimalist Corner Verification Seal* • *Translucent Peel-Layer Batch Tag*).\n* **Exact Prompt Terms:** `\"commercial tabletop studio hero photograph in 4:5, 85mm lens at f/5.6, low raking 5200K side key light at 6:1 contrast carving sharp micro-shadows across heavy unbleached cotton cardstock packaging, centered blind-debossed geometric monogram reading \\\"NORTH\\\" above clean monospaced batch type, molded matte pulp tray resting on honed limestone with generous 40 percent negative space, warm neutral editorial palette #F4F1EA and #292524\"`\n* **Best Pairings:** `05-lighting` (low raking side light to reveal paper tooth), `03-camera-lens` (`85–100mm` rectilinear macro), `04-composition` (disciplined minimalist negative space).\n* **Conflicts / Never Mix:** Never pair `\"blind-debossed typography revealed by raking side light\"` with `\"flat axial ring-light\"` (axial flash erases all relief shadows) or `\"extreme wide shot\"`.\n* **Best Use Cases:** Sustainable D2C unboxing, luxury skincare/fragrance packaging, B2B hardware kits, editorial print systems.\n\n---"
             },
             {
               "level": 2,
@@ -1791,8 +1826,8 @@
       "number": "13",
       "title": "Industries, Ads & Corporate",
       "zone": "Zone C — Strategy, Industries & Continuity",
-      "section_count": 30,
-      "prompt_count": 37,
+      "section_count": 31,
+      "prompt_count": 42,
       "files": [
         {
           "file": "commercial-playbooks.md",
@@ -1906,7 +1941,7 @@
           "file": "enterprise-b2b-and-all-industries.md",
           "path": "library/13-ad-domains/enterprise-b2b-and-all-industries.md",
           "title": "Pillar 13 — All Global Industry Verticals & B2B Visual Playbooks (`13-ad-domains/enterprise-b2b-and-all-industries.md`)",
-          "summary": "**Level 1 Category — Visual Prompt Engineering Across Every Major Industry (Not Just Consumer Ads!)** Every company sector—from Banking and Healthcare to Manufacturing, Logistics, Energy, EdTech, and Government—has its own **visual trust language, banned clichés, color discipline, and domain terminology**. **Taxonomy Count:** **12 Global Industry Verticals** • **36+ Sector Sub-Types** • **Exact Cliché Bans & Ready Prompt Leaves**.",
+          "summary": "**Level 1 Category — Visual Prompt Engineering Across Every Major Industry (Not Just Consumer Ads!)** Every company sector—from Banking and Healthcare to Manufacturing, Logistics, Energy, EdTech, and Government—has its own **visual trust language, banned clichés, color discipline, and domain terminology**. **Taxonomy Count:** **13 Global Industry Verticals** • **40+ Sector Sub-Types** • **Exact Cliché Bans & Ready Prompt Leaves**.",
           "sections": [
             {
               "level": 2,
@@ -2015,6 +2050,19 @@
                 "honest 35mm documentary-style portrait of community workshop trainees smiling naturally in warm afternoon daylight at a clean regional skilling center, eye-level 5.5-foot peer-to-peer framing, natural 3:1 window light, zero patronizing or overly glossy staging"
               ],
               "markdown": "* **Visual Idea:** **Dignity, transparency, and authentic community impact**—documentary honesty over glossy corporate propaganda.\n* **Sub-Types:** *Public Infrastructure & Smart Transit* • *Community Skilling & Rural Empowerment* • *Environmental Conservation Documentary*.\n* **Exact Prompt Terms:** `\"honest 35mm documentary-style portrait of community workshop trainees smiling naturally in warm afternoon daylight at a clean regional skilling center, eye-level 5.5-foot peer-to-peer framing, natural 3:1 window light, zero patronizing or overly glossy staging\"`."
+            },
+            {
+              "level": 2,
+              "title": "13. Embodied Physical AI, Robotics & Compute Infrastructure (`4 Sub-Types`)",
+              "concept": "Physical AI is moving off screens into factories, logistics halls, clean-energy compute campuses, and computational bio-labs. Buyers and regulators distrust glowing sci-fi robot clichés; visual trust requires **calm operational dignity, safety-calibrated lighting, and tangible engineering craft**.",
+              "prompts": [
+                "documentary editorial wide-medium shot in 16:9, 35mm cinema lens at T4.0 eye-level perspective inside a sunlit modern robotics assembly hall, matte anodized titanium humanoid unit smoothly transferring a machined aluminum housing beside a human technician in clean workwear, 5200K diffused skylight overhead with crisp foreground-to-background architectural depth, restrained industrial slate and warm amber palette #1E293B and #F59E0B",
+                "glowing red menacing eyes",
+                "neon cyberpunk rain puddles",
+                "floating holographic glowing brains",
+                "dystopian sci-fi smoke"
+              ],
+              "markdown": "* **Visual Idea:** Physical AI is moving off screens into factories, logistics halls, clean-energy compute campuses, and computational bio-labs. Buyers and regulators distrust glowing sci-fi robot clichés; visual trust requires **calm operational dignity, safety-calibrated lighting, and tangible engineering craft**.\n* **Visual Anatomy / Specs:** `16:9` documentary editorial wide-medium frame, `35mm` `T4.0` keeping mechanical joints and background context readable, calibrated `5200K` overhead skylights + warm rim fill, matte anodized titanium & safety-amber accents.\n* **Sub-Types & Variations:**\n  1. **`EPR-01` — Operational Bipedal / Humanoid Workspace Integration:** Frames autonomous hardware at human eye-level inside ordinary daylight-lit workcells alongside human technicians, emphasizing predictable kinematics and safety clearances (*Shared Logistics Fulfillment Cell* • *Precision Automotive Assembly Partner* • *Laboratory Sample-Handling Unit*).\n  2. **`EPR-02` — Clean-Power Hyperscale Compute & Liquid-Cooling Hall:** Replaces dark neon server-rack clichés with bright architectural order, brushed aluminum manifolds, subtle thermal status indicators, and adjacent utility-scale renewable power infrastructure (*Direct-to-Chip Liquid Manifold Macro* • *Plumb Symmetrical Compute Aisle* • *Solar/Grid-Coupled Campus Aerial*).\n  3. **`EPR-03` — Computational Bio-Design & Tactile Molecular Facture:** Visualizes engineered proteins, enzymes, and bio-materials using physically plausible subsurface scattering, matte organic micro-textures, and electron-microscopy depth (*Folded Protein Subsurface Render* • *Bio-Brewed Polymer Substrate Macro* • *Automated Microfluidic Pipette Array*).\n  4. **`EPR-04` — Calm Context-Adaptive Operator & Spatial Telemetry UI:** Shows human fleet supervisors interacting with restrained, overrideable monochrome slate interfaces (`1px` borders, clear bounding-box transparency, zero decorative holographic clutter) (*Fleet Digital-Twin Oversight Console* • *Context-Adaptive Inspection Tablet* • *Spatial Depth-Mapped Maintenance Overlay*).\n* **Exact Prompt Terms:** `\"documentary editorial wide-medium shot in 16:9, 35mm cinema lens at T4.0 eye-level perspective inside a sunlit modern robotics assembly hall, matte anodized titanium humanoid unit smoothly transferring a machined aluminum housing beside a human technician in clean workwear, 5200K diffused skylight overhead with crisp foreground-to-background architectural depth, restrained industrial slate and warm amber palette #1E293B and #F59E0B\"`\n* **Best Pairings:** `01-shots` (eye-level medium-wide `MS`/`MWS`), `05-lighting` (calibrated `5200K` skylight + subtle separation rim), `12-ui-ux-digital` (calm monochrome operator HUD).\n* **Conflicts / Never Mix:** Never mix with `\"glowing red menacing eyes\"`, `\"neon cyberpunk rain puddles\"`, `\"floating holographic glowing brains\"`, or `\"dystopian sci-fi smoke\"`.\n* **Best Use Cases:** Physical AI hardware launches, robotics investor decks, clean-compute infrastructure reports, computational biotech platform websites."
             }
           ]
         },
@@ -2204,8 +2252,8 @@
       "number": "15",
       "title": "Consistency & ControlNet",
       "zone": "Zone C — Strategy, Industries & Continuity",
-      "section_count": 7,
-      "prompt_count": 3,
+      "section_count": 8,
+      "prompt_count": 5,
       "files": [
         {
           "file": "locks-and-controlnet.md",
@@ -2264,7 +2312,17 @@
               "title": "Part D — Structural Conditioning & ControlNet Recipes (ComfyUI / SD / Flux)",
               "concept": "",
               "prompts": [],
-              "markdown": "Use ONLY when exact pose, layout, packaging geometry, or architectural lines must lock pixel-for-pixel:\n\n| Control Type | Best Preprocessor | Weight & End Step | What It Locks |\n| :--- | :--- | :--- | :--- |\n| **3D Depth** | `Depth-Anything V2` / `Marigold` / `ZoeDepth` / Blender Z-Pass | `0.5–0.7` (end `0.8`) | Exact FG/MG/BG spatial layering & room geometry |\n| **Surface Normals** | `Bae-Normal` / 3D Normal Pass | `0.5–0.7` | Relief, sculpture, fabric folds & relighting geometry |\n| **Pose & Hands** | `DWPose` / `OpenPose Full` / `DensePose` | `0.85–1.0` | Exact body blocking, 21-point hand gestures, facial landmarks |\n| **Edges & Architecture** | `Canny` (hard) • `HED/PIDI-Net` (soft) • `MLSD` (straight lines) | `0.3–0.5` (end `0.65`) | Architectural lines, UI wireframes, product packaging contours |\n| **Layout & Multi-Subject** | `Regional Prompter` / `Attention Couple` / `SAM` / `GLIGEN` | Per-mask zone | Prevents Character A's outfit/color from bleeding onto Character B |\n| **Relighting & Upscale** | `IC-Light` (relighting) • `Tile ControlNet` (4K micro-detail) | `0.4–0.7` | Relights product/portrait cleanly OR hallucinates crisp 4K texture |"
+              "markdown": "Use ONLY when exact pose, layout, packaging geometry, or architectural lines must lock pixel-for-pixel:\n\n| Control Type | Best Preprocessor | Weight & End Step | What It Locks |\n| :--- | :--- | :--- | :--- |\n| **3D Depth** | `Depth-Anything V2` / `Marigold` / `ZoeDepth` / Blender Z-Pass | `0.5–0.7` (end `0.8`) | Exact FG/MG/BG spatial layering & room geometry |\n| **Surface Normals** | `Bae-Normal` / 3D Normal Pass | `0.5–0.7` | Relief, sculpture, fabric folds & relighting geometry |\n| **Pose & Hands** | `DWPose` / `OpenPose Full` / `DensePose` | `0.85–1.0` | Exact body blocking, 21-point hand gestures, facial landmarks |\n| **Edges & Architecture** | `Canny` (hard) • `HED/PIDI-Net` (soft) • `MLSD` (straight lines) | `0.3–0.5` (end `0.65`) | Architectural lines, UI wireframes, product packaging contours |\n| **Layout & Multi-Subject** | `Regional Prompter` / `Attention Couple` / `SAM` / `GLIGEN` | Per-mask zone | Prevents Character A's outfit/color from bleeding onto Character B |\n| **Relighting & Upscale** | `IC-Light` (relighting) • `Tile ControlNet` (4K micro-detail) | `0.4–0.7` | Relights product/portrait cleanly OR hallucinates crisp 4K texture |\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part E — Composable Multi-Reference & Long-Take Temporal Locking (`4 Sub-Types`)",
+              "concept": "Long-form (`15–30` second) video and multi-angle image synthesis fail when a single text prompt carries identity, prop, room, and motion simultaneously. **Composable slot isolation** binds Subject, Prop, Environment, and Temporal Keyframes to independent reference anchors while dedicating the text prompt strictly to physics and camera trajectory.",
+              "prompts": [
+                "subject walks behind stone column and emerges unchanged",
+                "continuous 16:9 lateral dolly tracking shot at 35mm T2.8, combining locked character [Element A] carrying locked matte ceramic vessel [Element B] through consistent sunlit oak gallery [Element C], preserving exact facial biometrics, ceramic glaze texture, and 5600K window key direction as the subject passes smoothly behind a foreground travertine column with zero identity drift, natural editorial film palette #F8FAFC and #334155"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Long-form (`15–30` second) video and multi-angle image synthesis fail when a single text prompt carries identity, prop, room, and motion simultaneously. **Composable slot isolation** binds Subject, Prop, Environment, and Temporal Keyframes to independent reference anchors while dedicating the text prompt strictly to physics and camera trajectory.\n* **Visual Anatomy / Specs:** `16:9` continuous single-take sequence, `35mm` `T2.8`, single motorized lateral dolly track, locked `5600K` daylight window wrap, `3` isolated element references.\n* **Sub-Types & Variations:**\n  1. **`MCR-01` — Independent Slot-Tagged Element Binding:** Assigns explicit non-overlapping visual responsibilities (`[Ref-A: Biometric Character]`, `[Ref-B: Hero Product]`, `[Ref-C: Architectural Set]`), preventing wardrobe colors or packaging textures from bleeding across entities (*Presenter + Product Demo Triad* • *Dual-Character Dialogue Lock* • *Vehicle + Landscape Plate Lock*).\n  2. **`MCR-02` — Multi-Keyframe Structural Trajectory Anchor:** Supplies sparse temporal keyframes (`0s Start`, `5s Mid-Pivot`, `10s Resolution`) so extended single-pass takes preserve spatial geometry and object permanence across complex turns (*3-Beat Narrative Arc Anchor* • *180° Orbit Reveal Anchor* • *Day-to-Dusk Lighting Continuity Anchor*).\n  3. **`MCR-03` — Two-Stage Locked Keyframe-to-Motion Pass:** Solves typography, layout, and brand HEX fidelity in a high-precision still pass first, then feeds that locked image into an image-to-video pass whose text prompt specifies *only* camera rig path, secondary physics, and audio (*Packshot Micro-Motion Loop* • *UI Hero Parallax Reveal* • *Architectural Daylight Sweep*).\n  4. **`MCR-04` — Spatial Permanence & Occlusion Continuity:** Explicitly documents off-screen room geography and occlusion order (`\"subject walks behind stone column and emerges unchanged\"`) so spatial world models retain consistent mass and shadow direction (*Foreground Wipe Pass-Through* • *Mirror / Glass Reflection Lock* • *Continuous Steadicam Threshold Cross*).\n* **Exact Prompt Terms:** `\"continuous 16:9 lateral dolly tracking shot at 35mm T2.8, combining locked character [Element A] carrying locked matte ceramic vessel [Element B] through consistent sunlit oak gallery [Element C], preserving exact facial biometrics, ceramic glaze texture, and 5600K window key direction as the subject passes smoothly behind a foreground travertine column with zero identity drift, natural editorial film palette #F8FAFC and #334155\"`\n* **Best Pairings:** `07-motion-video` (single unambiguous camera rig move), `08-audio-soundscape` (continuous room tone + footsteps), `15-consistency-continuity` (5-view turnaround sheets).\n* **Conflicts / Never Mix:** Never combine `3+` competing camera moves in one pass, and never redescribe locked reference colors/logos inside a Stage-2 motion-only prompt.\n* **Best Use Cases:** Multi-cut commercial spots, serialized short films, product launch demos, continuous architectural walkthroughs."
             }
           ]
         }
