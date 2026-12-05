@@ -1,12 +1,13 @@
 <div align="center">
 
-# 🎬 Visual Prompt Engine
+# 🎬 Visual Prompt Engine (v2.0)
 
-**Cinematographer-grade prompts for AI image and video models — as an Agent Skill.**
+**Universal, taxonomy-driven visual prompt engine for cinema, commercial advertising, UI/UX digital design, 3D/CGI, and AI video — as an Agent Skill & Plugin.**
 
-Turns a scene idea, script beat or emotion into precise camera, lens and lighting telemetry for
-Midjourney · Stable Diffusion / SDXL / ComfyUI · Flux · DALL-E / GPT-Image · Imagen · Ideogram · Runway · Kling · Veo · Sora · Pika · Luma
+Zero-custom universal core that works across **all** generative AI tools:
+Imagen · Veo · Flux · Sora · Kling · Midjourney · Runway · GPT-Image · Ideogram · Stable Diffusion / SDXL / ComfyUI · Luma · Pika
 
+![Version: 2.0.0](https://img.shields.io/badge/version-2.0.0-brightgreen.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
 ![Agent Skills](https://img.shields.io/badge/format-SKILL.md-orange)
@@ -15,173 +16,122 @@ Midjourney · Stable Diffusion / SDXL / ComfyUI · Flux · DALL-E / GPT-Image ·
 
 ---
 
-## Contents
+## What's Inside v2.0
 
-- [Quick install](#quick-install)
-- [Supported agents](#supported-agents)
-- [Installer options](#installer-options)
-- [Other install methods](#other-install-methods)
-- [Usage](#usage)
-- [What the skill does](#what-the-skill-does)
-- [Repository structure](#repository-structure)
-- [Uninstall](#uninstall)
-- [Contributing](#contributing)
-- [License](#license)
+* **15 Concept-First Library Pillars (`library/`):** Every technique drills top-to-bottom (*What is it → Visual Idea Behind It → Sub-Types → Exact Prompt Terms, Pairings & Conflicts*) across **3 Zones**:
+  * **Zone A — Cinema & Motion Core:** `01-shots` · `02-angles` · `03-camera-lens` · `04-composition` · `05-lighting` · `06-color-grading` · `07-motion-video` · `08-audio-soundscape`
+  * **Zone B — Craft, Mediums & Digital Design:** `09-art-direction` · `10-styles-mediums` · `11-typography-graphics` · `12-ui-ux-digital`
+  * **Zone C — Strategy, Industries & Continuity:** `13-ad-domains` · `14-creative-problem-solving` · `15-consistency-continuity`
+* **10 Dedicated Mode Playbooks (`modes/`):**
+  1. **Problem-to-Concept** *(Creative & UI/UX Problem Solving → 3 A/B Directions → Prompts)*
+  2. **Text-to-Image (T2I)**
+  3. **Image-to-Image (I2I)** *(Edit, Inpaint, Outpaint, Relight, Product Placement)*
+  4. **Text-to-Video (T2V)** *(Camera Rig + Physics Lag + Native Audio)*
+  5. **Image-to-Video (I2V)** *(Anchor Lock + Motion-Only Directing)*
+  6. **Start-to-End Frame** *(Controlled Keyframe Transitions)*
+  7. **Video-to-Video (V2V)** *(Restyle, Recam, Motion Transfer)*
+  8. **Reverse Engineer** *(Image-to-Prompt & Video-to-Prompt Decoder)*
+  9. **Prompt Optimizer** *(Prompt Doctor: Buzzword & Conflict Fixer)*
+  10. **Multi-Shot Storyboard** *(3–10 Locked Consistent Shots)*
+* **30-Entry Emotion & Intent-to-Telemetry Dictionary**, **6-Group Compatibility Matrix**, and **Zero-Custom Universal Adapter** (+ optional Midjourney, SDXL/ComfyUI, Flux, Veo, Kling adapters).
+* **Living Library & Safe Updates:** Run `--update` / `-Update` to pull new terms anytime—any personal Term Cards inside `custom/` are automatically preserved.
+* **Built-in Python CLI (`scripts/vpe.py`):** Instant search, taxonomy listing, version info, and automated CI validation.
 
 ---
 
-## Quick install
+## Quick Install & Update
 
 | Platform | Command |
 |---|---|
-| **macOS / Linux** (Terminal) | `curl -fsSL https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.sh \| bash` |
-| **Windows** (PowerShell) | `irm https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.ps1 \| iex` |
-| **Claude Code** (any OS) | `/plugin marketplace add Masethung-Creative/Visual-Prompt-Engine`<br>`/plugin install visual-prompt-engine@visual-prompt-engine` |
-| **Any agent** (Node.js 22+) | `npx skills add Masethung-Creative/Visual-Prompt-Engine` |
-| **Claude app** (web, desktop, mobile) | Download `visual-prompt-engine.skill` from [Releases](../../releases/latest) and upload it in Claude's skill settings |
+| **Windows — Antigravity** | `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.ps1))) -Agent antigravity` |
+| **macOS / Linux — Antigravity** | `curl -fsSL https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.sh \| bash -s -- --agent antigravity` |
+| **Windows — All Agents** | `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.ps1))) -Agent all` |
+| **macOS / Linux — All Agents** | `curl -fsSL https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.sh \| bash -s -- --agent all` |
+| **Claude Code Plugin** | `/plugin marketplace add Masethung-Creative/Visual-Prompt-Engine`<br>`/plugin install visual-prompt-engine@visual-prompt-engine` |
+| **Any Agent (Node.js 22+)** | `npx skills add Masethung-Creative/Visual-Prompt-Engine` |
 
-The terminal and PowerShell installers install for **Claude Code** by default. To install for every supported agent at once:
-
-```bash
-# macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.sh | bash -s -- --agent all
-```
+### Safe One-Command Update (Preserves `custom/`)
 
 ```powershell
 # Windows PowerShell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.ps1))) -Agent all
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.ps1))) -Agent antigravity -Update
 ```
 
-Restart your agent after installing.
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.sh | bash -s -- --agent antigravity --update
+```
+
+Restart your agent after installing or updating.
 
 ---
 
-## Supported agents
+## Supported Agents
 
 | Agent | `--agent` value | User install location | Project install location (`--project`) |
 |---|---|---|---|
-| **Antigravity** (User / Project) | `antigravity` | `~/.gemini/config/skills/` | `./.agents/skills/` |
-| Claude Code | `claude` | `~/.claude/skills/` | `./.claude/skills/` |
-| OpenAI Codex CLI | `codex` | `~/.agents/skills/` | `./.agents/skills/` |
-| GitHub Copilot (VS Code / CLI) | `copilot` | `~/.copilot/skills/` | `./.github/skills/` |
-| Cursor, Gemini CLI, OpenCode, Amp, Goose and others | — | use `npx skills add` | use `npx skills add` |
-| ChatGPT, Gemini web (no skill support) | — | paste `SKILL.md` into custom instructions; upload `references/` as knowledge files | — |
-
-On Windows, `~` means your user folder, for example `C:\Users\<you>`.
-Skill folder locations are set by each tool and can change; check the tool's documentation if an agent does not pick the skill up.
+| **Antigravity** | `antigravity` | `~/.gemini/config/skills/` | `./.agents/skills/` |
+| **Claude Code** | `claude` | `~/.claude/skills/` | `./.claude/skills/` |
+| **OpenAI Codex CLI** | `codex` | `~/.agents/skills/` | `./.agents/skills/` |
+| **GitHub Copilot** | `copilot` | `~/.copilot/skills/` | `./.github/skills/` |
+| Cursor, Gemini CLI, OpenCode, Amp, Goose | — | `npx skills add` | `npx skills add` |
 
 ---
 
-## Installer options
-
-| macOS / Linux | Windows | Meaning |
-|---|---|---|
-| `--agent claude` | `-Agent claude` | Install for one agent (default) |
-| `--agent claude,codex` | `-Agent "claude,codex"` | Install for several agents |
-| `--agent all` | `-Agent all` | Antigravity, Claude Code, Codex and Copilot |
-| `--update` | `-Update` | Check version and update while preserving your `custom/` terms |
-| `--project` | `-Project` | Install into the current project instead of your user folder |
-| `--uninstall` | `-Uninstall` | Remove the skill |
-| `--help` | `Get-Help .\install.ps1` | Show help |
-
----
-
-## Other install methods
-
-### From a cloned copy
+## Engine CLI (`vpe.py`)
 
 ```bash
-git clone https://github.com/Masethung-Creative/Visual-Prompt-Engine
-cd Visual-Prompt-Engine
-./install.sh --agent all          # macOS / Linux
-.\install.ps1 -Agent all          # Windows PowerShell
+# Validate all 15 pillars, 10 modes, frontmatter, and internal links
+python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py validate
+
+# Search any visual term across all pillars, modes, rules, and custom/
+python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py search "choker"
+python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py search "bento"
+
+# List the entire taxonomy & mode map or show version info
+python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py list
+python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py info
 ```
 
-If PowerShell blocks the script, run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
-
-### Fully manual
-
-Copy the folder `plugins/visual-prompt-engine/skills/visual-prompt-engine/` into your agent's skills folder from the table above.
-
 ---
 
-## Usage
+## Repository Structure
 
-Describe the shot in plain words:
-
-> A woman waiting alone at a rain-soaked bus stop at night. Feels lonely. Give me Midjourney and SDXL prompts.
-
-You get:
-
-1. **Telemetry table** — the 8 slots: framing, camera geometry, subject, Z-depth, lighting, atmosphere, optics, capture & grade
-2. **Paste-ready prompts** — universal natural language, Midjourney (with parameters), Stable Diffusion (positive, negative, settings)
-3. **Motion block** for video tools, when asked
-4. **Continuity locks** for multi-shot or character-consistent work
-5. **Variations** — one-line slot swaps
-
----
-
-## What the skill does
-
-| Capability | Description |
-|---|---|
-| 8-slot syntax matrix | Every visual decision stated as a measurable value |
-| Emotion-to-optics dictionary | "Heroic", "lonely", "paranoid" → focal length, angle, contrast ratio, Kelvin |
-| Token-decay ordering | Structure first, style last; colour bound to nouns to prevent bleed |
-| Conflict checks | Removes contradictions such as macro + extreme wide, high-key + noir |
-| Platform formats | Natural-language models, Midjourney, Stable Diffusion, video generators |
-| Continuity locks | Character and look strings for consistent multi-shot sequences |
-| ControlNet recipes | Pose, depth and edge conditioning stacks for ComfyUI |
-
-Full taxonomies live in `references/` (Stage 1: composition, camera and lighting · Stage 2: optics, sensor and colour · Stage 3: the prompt engine).
-
----
-
-## Repository structure
-
-```
+```text
 visual-prompt-engine/
 ├── .claude-plugin/
-│   └── marketplace.json            Claude Code marketplace catalogue
+│   └── marketplace.json                 Claude Code marketplace catalogue
 ├── .github/workflows/
-│   ├── validate.yml                Checks structure and installers on every push
-│   └── release.yml                 Builds the .skill file when a version tag is pushed
+│   ├── validate.yml                     Runs vpe.py validate + manifest & installer tests
+│   └── release.yml                      Builds .skill & .zip release packages on tags
 ├── plugins/
 │   └── visual-prompt-engine/
-│       ├── plugin.json             Antigravity plugin manifest
+│       ├── plugin.json                  Antigravity native plugin manifest
 │       ├── .claude-plugin/
-│       │   └── plugin.json         Claude Code plugin manifest
+│       │   └── plugin.json              Claude Code plugin manifest
 │       └── skills/
 │           └── visual-prompt-engine/
-│               ├── SKILL.md        The engine workflow
-│               ├── version.json    Version metadata for auto-update checks
-│               └── references/     Stage 1–3 reference taxonomies
-├── install.sh                      macOS / Linux installer
-├── install.ps1                     Windows PowerShell installer
+│               ├── SKILL.md             v2.0 progressive-disclosure router
+│               ├── version.json         Version metadata for updater
+│               ├── TERM_SCHEMA.md       4-Level Concept-First Term Card schema
+│               ├── library/             15 modular taxonomy pillars + INDEX.md
+│               ├── modes/               10 dedicated prompt & strategy modes
+│               ├── rules/               Compatibility matrix, grammar & 30-entry dictionary
+│               ├── adapters/            Universal core + platform syntax adapters
+│               ├── scripts/vpe.py       Search, list, info & validator CLI
+│               └── custom/              User-owned Term Cards (preserved on update)
+├── install.sh                           macOS / Linux installer & updater
+├── install.ps1                          Windows PowerShell installer & updater
 ├── README.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
-├── LICENSE
-├── .gitattributes                  Correct line endings on every OS
-└── .gitignore
+└── LICENSE
 ```
 
 ---
 
-## Uninstall
+## Contributing & License
 
-| Platform | Command |
-|---|---|
-| macOS / Linux | `curl -fsSL https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.sh \| bash -s -- --uninstall --agent all` |
-| Windows | `& ([scriptblock]::Create((irm https://raw.githubusercontent.com/Masethung-Creative/Visual-Prompt-Engine/main/install.ps1))) -Uninstall -Agent all` |
-| Claude Code plugin | `/plugin uninstall visual-prompt-engine@visual-prompt-engine` |
-
----
-
-## Contributing
-
-Improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## License
+Improvements and new Term Cards (following `TERM_SCHEMA.md`) are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 [MIT](LICENSE) © 2026 masethung-r

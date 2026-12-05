@@ -129,7 +129,8 @@ for agent in "${LIST[@]}"; do
     cp -R "$SRC" "$target"
 
     if [ -n "$custom_backup" ] && [ -d "$custom_backup/custom" ]; then
-      cp -R "$custom_backup/custom" "$target/custom"
+      mkdir -p "$target/custom"
+      cp -R "$custom_backup/custom/." "$target/custom/"
       rm -rf "$custom_backup"
       info "Preserved user custom/ library for $agent"
     fi

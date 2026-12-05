@@ -123,7 +123,9 @@ try {
       Copy-Item -Recurse -Path $src -Destination $target
 
       if ($customBackup -and (Test-Path $customBackup)) {
-        Copy-Item -Recurse -Force -Path $customBackup -Destination (Join-Path $target "custom")
+        $targetCustom = Join-Path $target "custom"
+        New-Item -ItemType Directory -Force -Path $targetCustom | Out-Null
+        Copy-Item -Recurse -Force -Path (Join-Path $customBackup "*") -Destination $targetCustom
         Remove-Item -Recurse -Force $customBackup
         Write-Info "Preserved user custom/ library for $a"
       }
