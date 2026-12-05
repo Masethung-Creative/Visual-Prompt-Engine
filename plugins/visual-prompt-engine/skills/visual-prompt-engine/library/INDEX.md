@@ -17,7 +17,7 @@ Use this index for **progressive disclosure**: read only the pillar files needed
 ## Zone B — Craft, Mediums & Digital Design
 | # | Pillar Folder | Files | Load When |
 | :--- | :--- | :--- | :--- |
-| 09 | `library/09-art-direction/` | `materials-wardrobe-sets.md` | Specifying physical surface textures, materials, wardrobe, props, environments, weather |
+| 09 | `library/09-art-direction/` | `materials-wardrobe-sets.md`, `visual-communication-techniques.md`, `art-direction-thinking-360.md` | Specifying materials/textures/sets, conceptual visual rhetoric (12 named techniques), insight-to-Big-Idea thinking, visual lineage & 360° campaign scaling |
 | 10 | `library/10-styles-mediums/` | `visual-mediums-styles.md` | Choosing live-action photo, 3D CGI (Octane/Unreal/Blender), illustration, vector, anime, stop-motion, mixed media |
 | 11 | `library/11-typography-graphics/` | `text-packaging-overlays.md` | Rendering accurate in-image text, packaging labels, posters, title cards, HUD overlays |
 | 12 | `library/12-ui-ux-digital/` | `ui-ux-digital-systems.md`, `web-heroes-and-bento.md`, `mobile-icons-mockups.md` | Creating Web/App UI visuals, SaaS heroes, bento grids, glassmorphism, 3D icons, device mockups, spatial UI, digital platform specs |
@@ -26,7 +26,7 @@ Use this index for **progressive disclosure**: read only the pillar files needed
 | # | Pillar Folder | Files | Load When |
 | :--- | :--- | :--- | :--- |
 | 13 | `library/13-ad-domains/` | `commercial-playbooks.md`, `luxury-beauty-fashion.md`, `food-tech-auto-social.md` | Designing Luxury/Perfume, Product Hero, Food/Beverage, Fashion/Beauty, Automotive, Tech/SaaS, Architecture, or Social Ads |
-| 14 | `library/14-creative-problem-solving/` | `brief-to-visual-strategy.md`, `ux-and-ad-frameworks.md` | Auditing websites/ads, solving open-ended creative/UI-UX problems, turning abstract brand values into physical metaphors |
+| 14 | `library/14-creative-problem-solving/` | `brief-to-visual-strategy.md`, `ux-and-ad-frameworks.md`, `rationale-and-pitch-systems.md` | Auditing websites/ads, solving creative/UI-UX problems, writing 4-line art direction rationales & pitching 360° visual concepts |
 | 15 | `library/15-consistency-continuity/` | `locks-and-controlnet.md` | Locking characters, brands, sets across multi-shot storyboards, or building ControlNet/ComfyUI stacks |
 
 ## Rules, Modes, Examples, Adapters & Custom

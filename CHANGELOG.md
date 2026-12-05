@@ -3,6 +3,15 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic Versioning](https://semver.org)
 
+## [2.2.0] — 2026-12-05
+
+### Added
+- **Deep Conceptual Art Direction System (`library/09-art-direction/`):**
+  - `visual-communication-techniques.md` — 12 named visual rhetoric & meaning-making techniques across 3 families: Semantic/Infer (*Form Substitution, Contextual Metaphor, Semantic Compounding, Scale Disparity, Visual Shorthand, Visual Quotation*), Attention/Differentiation (*Chromatic Pop-Out, Iconic Silhouette, Stage-Within-a-Stage*), and Anti-AI Craft Honesty (*Visible Facture, Process-as-Aesthetic, Radical Restraint*).
+  - `art-direction-thinking-360.md` — End-to-end Art Direction thinking pipeline (*Human Truth/Insight Mining → Idea Sizing & Anti-Literal Metaphors → Silent Hero Proof Test → 360° Campaign Touchpoint Matrix → Visual Lineage & Visual Chef Ingredient Method*).
+- **Creative Rationale & Pitch Systems (`library/14-creative-problem-solving/rationale-and-pitch-systems.md`):** 4-Line Art Direction Rationale framework + 4 presentation deck visual asset playbooks (Quick Pitch, Full 360° Pitch, Production/Vendor Brief, Iteration Deck).
+- **Upgraded Mode 01 & 35-Entry Telemetry Dictionary:** Integrated Art Direction Rationale and 360° scaling directly into `modes/01-problem-to-concept.md`, and expanded `rules/optical-translation-dict.md` from 30 to 35 entries with 5 Conceptual Art Direction telemetry mappings.
+
 ## [2.1.0] — 2026-12-05
 
 ### Added

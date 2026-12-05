@@ -7,5 +7,6 @@ desktop.ini
 *.skill
 *.zip
 
-# Local test workspaces
+# Local test workspaces & unreviewed Trend Scout proposals
 *-workspace/
+plugins/visual-prompt-engine/skills/visual-prompt-engine/custom/trend-scout-*.md

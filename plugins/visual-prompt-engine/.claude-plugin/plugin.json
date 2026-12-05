@@ -1,7 +1,7 @@
 {
   "name": "visual-prompt-engine",
   "description": "Universal taxonomy-driven Visual Prompt Engine (v2.0): 15 Concept-First pillars, 10 generation & strategy modes, 30-entry emotion/intent dictionary, conflict checks, UI/UX & commercial playbooks, continuity locks, and CLI validator.",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "author": {
     "name": "masethung-r"
   },

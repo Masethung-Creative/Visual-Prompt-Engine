@@ -1,14 +1,14 @@
 {
   "name": "visual-prompt-engine",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "updated_at": "2026-12-05",
   "repository": "https://github.com/Masethung-Creative/Visual-Prompt-Engine",
   "stats": {
     "pillars": 15,
-    "pillar_files": 29,
+    "pillar_files": 32,
     "modes": 10,
     "examples": 10,
-    "dictionary_entries": 30
+    "dictionary_entries": 35
   },
   "pillars": [
     {
@@ -1091,6 +1091,63 @@
       "zone": "Zone B — Craft & Digital Design",
       "files": [
         {
+          "file": "art-direction-thinking-360.md",
+          "path": "library/09-art-direction/art-direction-thinking-360.md",
+          "title": "Pillar 09 — Art Direction Thinking, Visual Lineage & 360° Worldbuilding (`09-art-direction/art-direction-thinking-360.md`)",
+          "summary": "**Level 1 Category — What Separates Visual Execution from True Art Direction?** Execution asks: *\"How do I make this look cool?\"* **Art Direction** asks: *\"What human truth gives this image a reason to exist, what unifying Big Idea holds it together, and how does this visual world scale across every touchpoint?\"*",
+          "sections": [
+            {
+              "level": 2,
+              "title": "Part A — The 4-Book Art Direction Pipeline (`Insight → Big Idea → 360° World → Execution`)",
+              "concept": "",
+              "prompts": [],
+              "markdown": ""
+            },
+            {
+              "level": 3,
+              "title": "1. Human Truth / Insight Mining (Before Any Visuals)",
+              "concept": "",
+              "prompts": [],
+              "markdown": "* **Observation vs. Insight:**\n  * *Observation (Surface):* \"People check their phones before bed.\"\n  * *Human Truth / Insight (Tension):* \"People scroll late at night not because they love screens, but because it's the only quiet hour nobody asks anything of them.\"\n* **Visual Prompt Rule:** Never start prompting from a product feature list—anchor Slot 3 (Subject/Action) and Slot 5 (Lighting/Mood) directly to the **human tension or moment of relief**."
+            },
+            {
+              "level": 3,
+              "title": "2. Idea Sizing & Avoiding Literal Interpretation",
+              "concept": "",
+              "prompts": [],
+              "markdown": "* **Visual Gag vs. Big Campaign Idea:**\n  * *One-Off Visual Gag:* A clever single image that has nowhere to go after one post.\n  * *Big Idea Platform:* A conceptual visual world capable of generating 10 distinct ads, videos, billboards, and digital touchpoints that all feel unmistakably connected.\n* **Design Through Metaphor (Anti-Literal Rule):**\n  * When a brief mentions an abstract concept (e.g., *growth, speed, clarity, transformation, community*), **ban the first 3 literal clichés** (no glowing lightbulbs, no chess pieces, no smiling robots, no generic puzzle pieces!).\n  * Instead, translate the concept into a **scalable physical phenomenon** (e.g., seasonal bloom → dynamic color & organic texture system; precision → architectural light refraction & zero-keystone geometry)."
+            },
+            {
+              "level": 3,
+              "title": "3. The Silent Hero Proof Test (Print / Outdoor OOH First)",
+              "concept": "",
+              "prompts": [],
+              "markdown": "* **The Visual Idea Behind It:** Before designing a complex 30-second video or 12-screen campaign, **prove the visual idea works in ONE silent, static Print or Outdoor Billboard frame**.\n* **Pass Criteria:**\n  1. Readable in **under 1.5 seconds** from across a street or on a 2-inch phone screen.\n  2. Communicates the core concept with **zero audio** and **≤ 5 words of copy** (or zero copy!).\n  3. Built on a clear visual technique from `visual-communication-techniques.md`."
+            },
+            {
+              "level": 3,
+              "title": "4. Scaling One World Across a 360° Campaign Matrix",
+              "concept": "",
+              "prompts": [],
+              "markdown": "Once the Hero Visual World is locked (1 Look Lock + 1 Palette + 1 Conceptual Device), adapt—don't reinvent—across every touchpoint:\n\n| Touchpoint | Aspect / Format | How the Visual World Translates |\n| :--- | :--- | :--- |\n| **Hero Print / OOH Billboard** | `2:3` or `16:9` / `21:9` | Maximum restraint (`30:70` space), iconic silhouette, single conceptual punch |\n| **Video Film / Social Reels** | `16:9` or `9:16` | Adds ONE physical camera trajectory + delayed cause-and-effect physics + tactile foley (`07-motion-video`, `08-audio-soundscape`) |\n| **Digital Web Hero & UI** | `16:9` (`55:45` copy zone) | Adapts the exact same material palette & light physics into a calm low-frequency UI canvas (`12-ui-ux-digital`) |\n| **Packaging / Retail / Experiential** | Tactile 3D / `4:5` | Carries the exact texture, visible facture, and visual shorthand onto physical surfaces (`09-art-direction`, `11-typography-graphics`) |\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part B — Visual Lineage & \"The Visual Chef\" Method (Beating Visual Echo Chambers)",
+              "concept": "",
+              "prompts": [],
+              "markdown": "> **The Problem With Modern Moodboards:** Copying trending feed visuals creates *\"incestuous inspiration\"*—everyone's brand ends up looking like the same algorithmic template (generic sans-serif + neon gradient + glossy 3D blob).\n\n* **Trace the Visual Family Tree (Go 2–3 Generations Deeper):**\n  * Instead of referencing last month's trending ad, trace the visual motif backward to its root discipline: *1930s botanical macro photography → Swiss modernist poster grids → mid-century industrial packaging → brutalist daylight architecture → classical chiaroscuro painting*.\n* **Cook With Visual Ingredients (Not Whole Clones):**\n  * Extract **3 independent ingredients** from unrelated worlds and combine them cleanly:\n    * *Ingredient 1 (Composition):* 1960s Swiss architectural grid symmetry\n    * *Ingredient 2 (Material Facture):* Tactile unbleached cotton paper + hand-stamped ink\n    * *Ingredient 3 (Lighting):* Warm 3600K raking late-afternoon window shadow\n  * Result = a **100% original, ownable visual world** that stands out from algorithmic sameness.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part C — Noticing Defaults (\"Anti-Algorithm Brand Worlds\")",
+              "concept": "",
+              "prompts": [],
+              "markdown": "Before locking a visual direction, ask: *\"What does EVERY competitor in this category look like right now?\"*\n* If every competitor uses dark glowing blue tech → win with **warm daylight architectural travertine & honest human editorial craft**.\n* If every competitor uses hyper-glossy CGI → win with **visible facture, tactile analog grain, and radical minimalist restraint**.\n* If every competitor uses crowded maximalist collages → win with **one loaded visual ingredient on 80% calm negative space**."
+            }
+          ]
+        },
+        {
           "file": "materials-wardrobe-sets.md",
           "path": "library/09-art-direction/materials-wardrobe-sets.md",
           "title": "Pillar 09 — Art Direction, Materials, Wardrobe, Props & Environments (`09-art-direction/materials-wardrobe-sets.md`)",
@@ -1130,6 +1187,143 @@
               "concept": "",
               "prompts": [],
               "markdown": "* **Environmental Depth Anchors:** Specify **(1) Floor/Ground Material**, **(2) Midground Practical Architecture**, and **(3) Distant Horizon/Sky State**.\n* **Weather as Emotional Amplifier:**\n  * *Fresh Rain / Wet-Down:* Doubles light richness via specular mirror reflections on streets/windows.\n  * *Dry Dust / Heat Shimmer:* Gritty tension, Western/desert weight, backlit particulate shafts.\n  * *Crisp Morning Mist:* Calm luxury, architectural poetry, serene outdoor/wellness brands.\n  * *Overcast Diffused Sky:* Giant natural softbox — ideal for fashion, skincare, and honest melancholy."
+            }
+          ]
+        },
+        {
+          "file": "visual-communication-techniques.md",
+          "path": "library/09-art-direction/visual-communication-techniques.md",
+          "title": "Pillar 09 — Visual Communication & Conceptual Art Direction Techniques (`09-art-direction/visual-communication-techniques.md`)",
+          "summary": "**Level 1 Category — How Does an Image *Communicate* Instead of Just Looking Pretty?** Cinematography and lighting make an image look expensive; **Visual Rhetoric and Conceptual Art Direction** make an image **mean something**—directing attention, connecting two ideas in the viewer's brain, and earning a second look in under 1.5 seconds. **The Visual Idea Behind It:** Don't collect vague \"vibes.\" Treat every visual device as a **deliberate conceptual ingredient** with a measurable psychological job: *Infer Meaning*, *Differentiate Attention*, or *Signal Human Craft*.",
+          "sections": [
+            {
+              "level": 2,
+              "title": "Family A — Semantic & Meaning-Making Techniques (Making the Viewer *Infer*)",
+              "concept": "",
+              "prompts": [],
+              "markdown": ""
+            },
+            {
+              "level": 3,
+              "title": "01. Form Substitution",
+              "concept": "Replace one recognizable object—or part of its silhouette—with a second unexpected object that shares the exact same shape. The viewer's brain completes the visual pun in a split second, creating instant delight and recall.",
+              "prompts": [
+                "conceptual still-life built on clean form substitution: [object A] seamlessly taking the exact geometric silhouette of [object B], isolated on a calm matte neutral plinth so the visual connection reads instantaneously, crisp studio lighting, zero distracting clutter"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Replace one recognizable object—or part of its silhouette—with a second unexpected object that shares the exact same shape. The viewer's brain completes the visual pun in a split second, creating instant delight and recall.\n* **Visual Anatomy / Specs:** Two objects with matching geometric contour (`silhouette parity ≥ 80%`), cleanly lit on a calm neutral ground so the swap reads unmistakably at thumbnail size.\n* **Sub-Variations:** *Part-for-Part Swap* (e.g., coffee bean replacing a wristwatch crown) • *Silhouette Container Swap* (e.g., mountain peaks formed from folded linen) • *Negative-Space Hidden Form*.\n* **Exact Prompt Terms:** `\"conceptual still-life built on clean form substitution: [object A] seamlessly taking the exact geometric silhouette of [object B], isolated on a calm matte neutral plinth so the visual connection reads instantaneously, crisp studio lighting, zero distracting clutter\"`.\n* **Best Pairings:** `50–85mm` clean zero-distortion lens, `30:70` minimalist negative space, dead-center or golden-ratio framing.\n* **Conflicts / Never Mix:** Never bury form substitution inside busy crowded rooms or heavy bokeh where the matching silhouette loses legibility.\n* **Best Use Cases:** Outdoor billboards (OOH), editorial magazine covers, print ads, clever SaaS/fintech campaign metaphors."
+            },
+            {
+              "level": 3,
+              "title": "02. Contextual Metaphor",
+              "concept": "Place a familiar product or subject inside a physically unexpected environment that visually dramatizes its invisible benefit—eliminating the need for long explanatory copy.",
+              "prompts": [
+                "deadpan photorealistic contextual metaphor: [hero product/subject] positioned calmly inside [contrasting symbolic environment], unified by matching physical daylight direction and grounded contact shadows so the surreal premise feels 100 percent physically photographed"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Place a familiar product or subject inside a physically unexpected environment that visually dramatizes its invisible benefit—eliminating the need for long explanatory copy.\n* **Visual Anatomy / Specs:** Realistic, deadpan photographic physics uniting an ordinary subject with a contrasting scale/environment (e.g., a noise-canceling headphone resting peacefully inside a serene still library floating in the middle of a chaotic neon crosswalk).\n* **Exact Prompt Terms:** `\"deadpan photorealistic contextual metaphor: [hero product/subject] positioned calmly inside [contrasting symbolic environment], unified by matching physical daylight direction and grounded contact shadows so the surreal premise feels 100 percent physically photographed\"`.\n* **Best Pairings:** `35–50mm` naturalistic documentary lens, honest real-world lighting (never cheesy glowing CGI magic!).\n* **Best Use Cases:** Brand hero campaigns, print/OOH launches, abstract software/service storytelling."
+            },
+            {
+              "level": 3,
+              "title": "03. Semantic Compounding (Hybrid Object Fusion)",
+              "concept": "Physically fuse two distinct real-world objects into a single seamless artifact whose materials obey real physics—communicating a dual product benefit in one iconic silhouette.",
+              "prompts": [
+                "seamless physical semantic compound merging [material/object A] organically into [material/object B] with believable structural joinery, authentic tactile wear, and unified studio key light, isolated against quiet matte negative space"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Physically fuse two distinct real-world objects into a single seamless artifact whose materials obey real physics—communicating a dual product benefit in one iconic silhouette.\n* **Exact Prompt Terms:** `\"seamless physical semantic compound merging [material/object A] organically into [material/object B] with believable structural joinery, authentic tactile wear, and unified studio key light, isolated against quiet matte negative space\"`.\n* **Best Use Cases:** Product innovation launches, editorial illustrations, conceptual poster key art."
+            },
+            {
+              "level": 3,
+              "title": "04. Scale Disparity",
+              "concept": "Violate normal human-to-object scale ratios (`10:1` monumental product OR `1:10` miniature world) to instantly dramatize emotional weight, effortless simplicity, or awe.",
+              "prompts": [
+                "dramatic conceptual scale disparity: a towering monumental [everyday object] rising 30 feet tall in a realistic sunlit plaza while tiny realistic pedestrians pass beside its base, authentic architectural contact shadows, 24mm low-angle perspective"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Violate normal human-to-object scale ratios (`10:1` monumental product OR `1:10` miniature world) to instantly dramatize emotional weight, effortless simplicity, or awe.\n* **Sub-Variations:** *Monumental Everyday Hero* (tiny human walking past a 30-foot-tall everyday object) • *Miniature Tactile Diorama* (giant human fingertips interacting with a tiny sunlit architectural world).\n* **Exact Prompt Terms:** `\"dramatic conceptual scale disparity: a towering monumental [everyday object] rising 30 feet tall in a realistic sunlit plaza while tiny realistic pedestrians pass beside its base, authentic architectural contact shadows, 24mm low-angle perspective\"`.\n* **Best Use Cases:** Viral OOH/FOOH (fake out-of-home) social hooks, architectural/tech metaphors, playful luxury campaigns."
+            },
+            {
+              "level": 3,
+              "title": "05. Visual Shorthand (Editorial Brand Lens)",
+              "concept": "Turn a single recurring graphic frame, border color, geometric cutout, or signature prop into an unmistakable editorial lens—so the viewer recognizes the brand *before* seeing a logo.",
+              "prompts": [
+                "disciplined editorial visual shorthand framing the central photograph cleanly inside a crisp signature color border/architectural aperture, bold visual economy paired with quiet copy safe zone"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Turn a single recurring graphic frame, border color, geometric cutout, or signature prop into an unmistakable editorial lens—so the viewer recognizes the brand *before* seeing a logo.\n* **Exact Prompt Terms:** `\"disciplined editorial visual shorthand framing the central photograph cleanly inside a crisp signature color border/architectural aperture, bold visual economy paired with quiet copy safe zone\"`.\n* **Best Use Cases:** Long-running campaign series, magazine/newsletter identities, multi-ad social carousels."
+            },
+            {
+              "level": 3,
+              "title": "06. Visual Quotation (Art-Historical & Cultural Echo)",
+              "concept": "Borrow a deeply recognized classical composition, chiaroscuro lighting triangle, or vintage photographic grammar—then place a modern subject inside it so the frame carries centuries of cultural gravitas immediately.",
+              "prompts": [
+                "modern commercial subject staged using classical 17th-century Dutch still-life composition and soft north-window chiaroscuro, dark velvety ground, restrained painterly color harmony, authentic modern materials"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Borrow a deeply recognized classical composition, chiaroscuro lighting triangle, or vintage photographic grammar—then place a modern subject inside it so the frame carries centuries of cultural gravitas immediately.\n* **Exact Prompt Terms:** `\"modern commercial subject staged using classical 17th-century Dutch still-life composition and soft north-window chiaroscuro, dark velvety ground, restrained painterly color harmony, authentic modern materials\"`.\n* **Conflicts:** Quote the *structural grammar, light, and composition*—never copy specific copyrighted characters or living artists by name.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Family B — Attention & Differentiation Techniques (Making the Viewer *Stop*)",
+              "concept": "",
+              "prompts": [],
+              "markdown": ""
+            },
+            {
+              "level": 3,
+              "title": "07. Chromatic & Structural Pop-Out",
+              "concept": "Pre-attentive visual processing locks onto **one distinct outlier** in under `200ms`. Keep 90% of the frame uniform in tone, shape, or rhythm, and let ONE focal element break the pattern.",
+              "prompts": [
+                "pre-attentive visual pop-out composition: 90 percent uniform matte cool-slate architectural rhythm broken by a single luminous warm terracotta focal hero anchored on the right third, crisp figure-ground contrast"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Pre-attentive visual processing locks onto **one distinct outlier** in under `200ms`. Keep 90% of the frame uniform in tone, shape, or rhythm, and let ONE focal element break the pattern.\n* **Exact Prompt Terms:** `\"pre-attentive visual pop-out composition: 90 percent uniform matte cool-slate architectural rhythm broken by a single luminous warm terracotta focal hero anchored on the right third, crisp figure-ground contrast\"`."
+            },
+            {
+              "level": 3,
+              "title": "08. Iconic Silhouette Readability",
+              "concept": "Test every composition mentally as a **solid black shadow on white**. If the action, emotion, or product shape still reads instantly with zero interior detail, the visual hierarchy is bulletproof.",
+              "prompts": [
+                "unmistakable graphic silhouette clarity with clean limb/object separation, zero overlapping muddy contours, strong bright-against-dark or dark-against-bright rim separation"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Test every composition mentally as a **solid black shadow on white**. If the action, emotion, or product shape still reads instantly with zero interior detail, the visual hierarchy is bulletproof.\n* **Exact Prompt Terms:** `\"unmistakable graphic silhouette clarity with clean limb/object separation, zero overlapping muddy contours, strong bright-against-dark or dark-against-bright rim separation\"`."
+            },
+            {
+              "level": 3,
+              "title": "09. Stage-Within-a-Stage (Architectural Enclosure)",
+              "concept": "Use doorways, windows, mirrors, paper cutouts, or tabletop alcoves to create a deliberate theatrical stage inside the frame—giving everyday portraits or products narrative depth and voyeuristic pull.",
+              "prompts": [
+                "theatrical frame-within-a-frame staging viewing the sunlit midground subject cleanly through a shadowed architectural doorway, layered foreground depth and quiet focus"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Use doorways, windows, mirrors, paper cutouts, or tabletop alcoves to create a deliberate theatrical stage inside the frame—giving everyday portraits or products narrative depth and voyeuristic pull.\n* **Exact Prompt Terms:** `\"theatrical frame-within-a-frame staging viewing the sunlit midground subject cleanly through a shadowed architectural doorway, layered foreground depth and quiet focus\"`.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Family C — Craft Honesty & Anti-AI Authenticity Techniques",
+              "concept": "",
+              "prompts": [],
+              "markdown": ""
+            },
+            {
+              "level": 3,
+              "title": "10. Visible Facture (Keeping the Maker's Hand Visible)",
+              "concept": "As hyper-smooth AI polish floods every feed, **visible human construction**—hand-painted backdrops, visible canvas weave, taped paper seams, raw clay thumbprints, handwritten blue ballpoint ink—stands out immediately as real, warm, and trustworthy.",
+              "prompts": [
+                "tactile visible-facture art direction showing authentic handcrafted physical construction: subtly textured hand-painted plaster backdrop, crisp deckled paper edges, honest analog light falloff, zero sterile glossy CGI perfection"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** As hyper-smooth AI polish floods every feed, **visible human construction**—hand-painted backdrops, visible canvas weave, taped paper seams, raw clay thumbprints, handwritten blue ballpoint ink—stands out immediately as real, warm, and trustworthy.\n* **Exact Prompt Terms:** `\"tactile visible-facture art direction showing authentic handcrafted physical construction: subtly textured hand-painted plaster backdrop, crisp deckled paper edges, honest analog light falloff, zero sterile glossy CGI perfection\"`.\n* **Best Use Cases:** Heritage brands, editorial campaigns, food/craft packaging, anti-algorithm brand storytelling."
+            },
+            {
+              "level": 3,
+              "title": "11. Process-as-Aesthetic (Intentional Studio Artifice)",
+              "concept": "Deliberately pulling back 10% wider to reveal the physical C-stands, paper sweep clamp, painted set edge, or studio floor tape—turning behind-the-scenes honesty into a bold, confident brand statement.",
+              "prompts": [
+                "intentional editorial studio artifice pulling back slightly to reveal the curved seamless paper backdrop edge, matte black grip flag, and concrete studio floor alongside the immaculately lit hero subject, honest 35mm documentary clarity"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Deliberately pulling back 10% wider to reveal the physical C-stands, paper sweep clamp, painted set edge, or studio floor tape—turning behind-the-scenes honesty into a bold, confident brand statement.\n* **Exact Prompt Terms:** `\"intentional editorial studio artifice pulling back slightly to reveal the curved seamless paper backdrop edge, matte black grip flag, and concrete studio floor alongside the immaculately lit hero subject, honest 35mm documentary clarity\"`."
+            },
+            {
+              "level": 3,
+              "title": "12. Radical Restraint (The Single Loaded Ingredient Law)",
+              "concept": "Great art direction is **subtraction, not decoration**. Strip away 90% of secondary props until ONE hyper-specific, emotionally loaded everyday detail (e.g., handwritten blue ballpoint pen note on matte cardstock, a single melted ice cube on brass, one scuff on white leather) carries the entire human story.",
+              "prompts": [
+                "radically restrained minimalist still-life featuring a single emotionally specific hero detail—[exact tactile object/mark]—isolated with disciplined 20:80 negative space, honest natural daylight, zero superfluous props"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Great art direction is **subtraction, not decoration**. Strip away 90% of secondary props until ONE hyper-specific, emotionally loaded everyday detail (e.g., handwritten blue ballpoint pen note on matte cardstock, a single melted ice cube on brass, one scuff on white leather) carries the entire human story.\n* **Exact Prompt Terms:** `\"radically restrained minimalist still-life featuring a single emotionally specific hero detail—[exact tactile object/mark]—isolated with disciplined 20:80 negative space, honest natural daylight, zero superfluous props\"`."
             }
           ]
         }
@@ -1666,6 +1860,35 @@
           ]
         },
         {
+          "file": "rationale-and-pitch-systems.md",
+          "path": "library/14-creative-problem-solving/rationale-and-pitch-systems.md",
+          "title": "Pillar 14 — Creative Rationale, Big Idea Articulation & Pitch Systems (`14-creative-problem-solving/rationale-and-pitch-systems.md`)",
+          "summary": "**Level 1 Category — Selling & Articulating the *Why* Behind Visual Choices** A strong visual alone isn't enough when pitching a client, founder, or creative director. Art directors must **articulate the insight, the Big Idea, and the defensible rationale** behind every framing, material, color, and lighting decision.",
+          "sections": [
+            {
+              "level": 2,
+              "title": "Part A — The 4-Line Art Direction Rationale Block",
+              "concept": "",
+              "prompts": [],
+              "markdown": "When delivering strategic concepts (`Mode 01` or `Mode 10`), frame every creative direction with this crisp 4-part narrative so stakeholders immediately buy into the thinking:\n\n1. **Human Truth (The Insight):** One sentence naming the real audience tension or unspoken behavior.\n2. **The Big Idea (One-Line Platform):** The unifying conceptual hook that answers that truth—big enough to work across print, digital, and video.\n3. **Visual Device & Rationale:** Which exact visual technique(s) we chose (`Form Substitution`, `Contextual Metaphor`, `Visible Facture`, `Radical Restraint`, `55:45 Copy Safe Zone`) and *why* it beats category clichés.\n4. **360° Scalability Proof:** How this single direction translates from **Hero Still / OOH → Web/UI Hero → 6-Second Video Loop**.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part B — The 4 Core Art Direction Presentation Decks (Prompting Visual Assets for Each)",
+              "concept": "",
+              "prompts": [],
+              "markdown": "| Deck Type | Strategic Job | Visual Assets to Generate With VPE |\n| :--- | :--- | :--- |\n| **1. Quick Concept Pitch** | Align fast on 2–3 distinct creative territories before heavy production | 3 Hero Proof stills (1 per direction: Craft-First, Conceptual Metaphor, Pattern-Interrupt) + concise 4-line rationale |\n| **2. Full 360° Campaign Pitch** | Sell a complete campaign world across every channel | Locked Hero OOH/Print + `16:9` Web Hero + `9:16` Social Ad + 3-Shot Film Storyboard sharing one Look Lock |\n| **3. Production / Vendor Brief** | Give photographers, 3D studios, or directors exact measurable specs | Full 8-Slot Telemetry Table + exact lighting clock diagram specs + material swatches + `5-view` turnaround/reference sheet |\n| **4. Iteration & Feedback Deck** | Show disciplined before/after refinement cleanly | Side-by-side Prompt Optimizer (`Mode 09`) slot swaps demonstrating exact fixes (contrast, negative space, cut-line, material craft) |\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part C — Defensible Critique Questions (Self-Check Before Presenting)",
+              "concept": "",
+              "prompts": [],
+              "markdown": "Before shipping any concept or prompt to a client/team, test it against 4 sharp creative-director questions:\n1. **Why does this visual exist?** *(Is it rooted in a real insight, or just decoration?)*\n2. **Does it work silently in 1.5 seconds?** *(Pass the OOH / thumbnail silhouette test.)*\n3. **Does it look like every competitor?** *(Break category defaults intentionally.)*\n4. **Can it scale beyond one image?** *(Does it hold together across a 360° campaign?)*"
+            }
+          ]
+        },
+        {
           "file": "ux-and-ad-frameworks.md",
           "path": "library/14-creative-problem-solving/ux-and-ad-frameworks.md",
           "title": "Pillar 14 — UX Visual Audits, Hook Formulas & Brand Consistency Frameworks (`14-creative-problem-solving/ux-and-ad-frameworks.md`)",
@@ -1770,8 +1993,8 @@
     {
       "file": "01-problem-to-concept.md",
       "title": "Mode 01 — Problem-to-Concept (`modes/01-problem-to-concept.md`)",
-      "use_when": "A UI/UX designer, marketer, founder, or creative director brings a **goal or creative problem** instead of a concrete shot idea (e.g., *\"I'm building a fintech app hero\"*, *\"My perfume ad needs to feel ultra-luxury\"*, *\"How do I visually explain cloud security?\"*).",
-      "markdown": "# Mode 01 — Problem-to-Concept (`modes/01-problem-to-concept.md`)\n\n> **Use When:** A UI/UX designer, marketer, founder, or creative director brings a **goal or creative problem** instead of a concrete shot idea (e.g., *\"I'm building a fintech app hero\"*, *\"My perfume ad needs to feel ultra-luxury\"*, *\"How do I visually explain cloud security?\"*).\n\n## Required Library Reads\n* `library/14-creative-problem-solving/brief-to-visual-strategy.md`\n* Domain match: `library/12-ui-ux-digital/ui-ux-digital-systems.md` OR `library/13-ad-domains/commercial-playbooks.md`\n* `rules/optical-translation-dict.md`\n\n## Execution Workflow\n1. **Run the 5-Question Brief Decoder:** Identify Viewer Persona, Core Problem, Placement/Safe-Zone (`16:9` web hero, `9:16` ad, `4:5` feed, etc.), Target 1-Second Emotion, and Desired User Action.\n2. **Propose 3 Strategic Creative Directions (A / B / C):**\n   * **Direction A (Craft-First / Trust & Clarity):** Literal, immaculate execution of product/UI/subject.\n   * **Direction B (Metaphorical / Editorial):** Memorable visual metaphor translating an abstract benefit into a physical image.\n   * **Direction C (Bold / Pattern-Interrupt):** Unexpected scale, tactile motion, or stark minimalist contrast built to stop scrolling.\n3. **Deliver Ready-to-Use Prompts:** For the recommended direction (or all 3 if requested), fill the 8-slot matrix, run `rules/compatibility.md`, and output a Universal Prompt + safe-zone guidance.\n4. **Offer Next Step:** Invite the user to pick A, B, or C to expand into a full multi-shot campaign (`modes/10-storyboard-sequence.md`) or animated hero (`modes/05-image-to-video.md`)."
+      "use_when": "A creative director, art director, UI/UX designer, marketer, or founder brings an **open-ended goal, brand brief, or UX/campaign problem** instead of a concrete shot idea (e.g., *\"I need a hero visual for a fintech app\"*, *\"How do we launch a coffee brand without clichés?\"*, *\"Give me a 360° campaign concept\"*).",
+      "markdown": "# Mode 01 — Problem-to-Concept (`modes/01-problem-to-concept.md`)\n\n> **Use When:** A creative director, art director, UI/UX designer, marketer, or founder brings an **open-ended goal, brand brief, or UX/campaign problem** instead of a concrete shot idea (e.g., *\"I need a hero visual for a fintech app\"*, *\"How do we launch a coffee brand without clichés?\"*, *\"Give me a 360° campaign concept\"*).\n\n## Required Library Reads\n* `library/14-creative-problem-solving/brief-to-visual-strategy.md`\n* `library/14-creative-problem-solving/rationale-and-pitch-systems.md`\n* `library/09-art-direction/visual-communication-techniques.md`\n* `library/09-art-direction/art-direction-thinking-360.md`\n* Domain match: `library/12-ui-ux-digital/` OR `library/13-ad-domains/`\n* `rules/optical-translation-dict.md`\n\n## Execution Workflow\n1. **Run the 5-Question Brief Decoder & Insight Mining:** Distill surface observations into a crisp **Human Truth (Insight)**, ban the category's top 3 visual clichés, and identify placement/safe-zone constraints (`16:9` web hero, `2:3` OOH/print, `9:16` reel, etc.).\n2. **Propose 3 Strategic Creative Directions (A / B / C)** — each with a **4-Line Art Direction Rationale** (*Human Truth → Big Idea → Named Visual Technique from Pillar 09 → 360° Scalability*):\n   * **Direction A (Craft-First / Trust & Clarity):** Immaculate physical/UI craft or Radical Restraint (`Single Loaded Ingredient`).\n   * **Direction B (Conceptual / Metaphorical):** Built on `Form Substitution`, `Contextual Metaphor`, or `Semantic Compounding`—never literal clichés.\n   * **Direction C (Bold / Pattern-Interrupt):** Built on `Scale Disparity`, `Chromatic Pop-Out`, `Visible Facture`, or `Process-as-Aesthetic` to break algorithmic sameness.\n3. **Pass the Silent Hero Proof Test:** Prove the recommended direction works in **one static frame** readable in under 1.5 seconds with zero audio, lock the 8-Slot Telemetry Matrix, run `rules/compatibility.md`, and output a Universal Prompt + safe-zone guidance.\n4. **Offer 360° Scaling Next Step:** Invite the user to scale their winning direction across **Print/OOH → Web/UI Hero → 6-Second Video Loop (`Mode 05`) → Multi-Shot Campaign (`Mode 10`)**."
     },
     {
       "file": "02-text-to-image.md",
@@ -2030,6 +2253,31 @@
       "id": "30",
       "intent": "Precision Hardware / Tech Craft",
       "telemetry": "`100mm` macro `T5.6`, grazing specular rim highlighting brushed titanium/chamfers, dust-free matte graphite backdrop, zero grain"
+    },
+    {
+      "id": "31",
+      "intent": "Clever Visual Pun / Form Substitution",
+      "telemetry": "`50–85mm` zero distortion, clean `30:70` matte neutral plinth, matching dual-object silhouette contour, crisp `4:1` directional studio light"
+    },
+    {
+      "id": "32",
+      "intent": "Conceptual Metaphor / Surreal Truth",
+      "telemetry": "Deadpan `35–50mm` documentary realism uniting ordinary hero inside contrasting symbolic setting, matched natural daylight & grounded contact shadows"
+    },
+    {
+      "id": "33",
+      "intent": "Anti-AI Human Craft / Visible Facture",
+      "telemetry": "Tactile hand-painted plaster backdrop, deckled cotton paper edges, honest natural window falloff, visible physical construction, zero sterile CGI gloss"
+    },
+    {
+      "id": "34",
+      "intent": "Monumental Scale Disparity (OOH / FOOH)",
+      "telemetry": "`24mm` low-angle `-30°` pitch, `10:1` towering everyday hero object in real sunlit plaza beside tiny pedestrians, grounded architectural shadows"
+    },
+    {
+      "id": "35",
+      "intent": "Radical Restraint (Single Loaded Detail)",
+      "telemetry": "`20:80` minimalist negative space, ONE hyper-specific tactile everyday artifact (e.g., handwritten blue ink, single melt drop), honest `5600K` daylight"
     }
   ]
 }

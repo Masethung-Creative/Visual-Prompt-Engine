@@ -1,4 +1,4 @@
-# Rules — Expanded 30-Entry Emotion & Intent-to-Telemetry Dictionary (`rules/optical-translation-dict.md`)
+# Rules — Expanded 35-Entry Emotion, Brand & Art Direction Dictionary (`rules/optical-translation-dict.md`)
 
 Never leave vague emotional or brand words (`"epic"`, `"premium"`, `"trustworthy"`, `"creepy"`) inside a prompt. Translate every intent directly into measurable optical, lighting, and compositional telemetry:
 
@@ -47,3 +47,12 @@ Never leave vague emotional or brand words (`"epic"`, `"premium"`, `"trustworthy
 | 28 | **Editorial Skincare / Authentic Beauty** | `85mm` `T2.8` Choker/SCU, Clamshell `+45°/-45°` wrap light, real micro-pores + dewy specular sheen, zero plastic blur |
 | 29 | **Architectural Serenity / Real Estate** | `20mm` tilt-shift strictly plumb 2-point verticals, `4ft` chest height, golden afternoon raking sun + `2700K` interior practicals |
 | 30 | **Precision Hardware / Tech Craft** | `100mm` macro `T5.6`, grazing specular rim highlighting brushed titanium/chamfers, dust-free matte graphite backdrop, zero grain |
+
+## E. Conceptual Art Direction & Visual Rhetoric Intents *(New in v2.2)*
+| # | Conceptual Intent | Physical / Art Direction Telemetry Translation |
+| :--- | :--- | :--- |
+| 31 | **Clever Visual Pun / Form Substitution** | `50–85mm` zero distortion, clean `30:70` matte neutral plinth, matching dual-object silhouette contour, crisp `4:1` directional studio light |
+| 32 | **Conceptual Metaphor / Surreal Truth** | Deadpan `35–50mm` documentary realism uniting ordinary hero inside contrasting symbolic setting, matched natural daylight & grounded contact shadows |
+| 33 | **Anti-AI Human Craft / Visible Facture** | Tactile hand-painted plaster backdrop, deckled cotton paper edges, honest natural window falloff, visible physical construction, zero sterile CGI gloss |
+| 34 | **Monumental Scale Disparity (OOH / FOOH)** | `24mm` low-angle `-30°` pitch, `10:1` towering everyday hero object in real sunlit plaza beside tiny pedestrians, grounded architectural shadows |
+| 35 | **Radical Restraint (Single Loaded Detail)** | `20:80` minimalist negative space, ONE hyper-specific tactile everyday artifact (e.g., handwritten blue ink, single melt drop), honest `5600K` daylight |
