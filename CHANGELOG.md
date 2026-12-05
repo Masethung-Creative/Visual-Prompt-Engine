@@ -3,6 +3,17 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic Versioning](https://semver.org)
 
+## [2.3.0] — 2026-12-05
+
+### Added
+- **All Global Industries & Corporate/Office Visual Dictionaries (`library/13-ad-domains/`):**
+  - `enterprise-b2b-and-all-industries.md` — 12 global industry verticals (Corporate/B2B, Finance/Banking/Fintech, Healthcare/MedTech, Education/EdTech, Manufacturing/Robotics, Logistics/Aviation/Maritime, Energy/CleanTech, Real Estate/Hospitality, Retail/FMCG, Media/Gaming/Sports, AgTech/Climate, Government/CSR).
+  - `corporate-office-and-business-terms.md` — 10 modern office & workspace environments + 10 cliché-free business visual scenarios (executive headshots, boardrooms, investor decks, annual reports, careers, webinars, cybersecurity, global presence).
+- **Deepened Recursive Material & Typography Trees:**
+  - Expanded `library/09-art-direction/materials-wardrobe-sets.md` into 6 Material Families → 30 explicit sub-types with copyable prompt terms + 4 Wardrobe systems + 6 Set/Office worlds + 5 Weather states.
+  - Expanded `library/11-typography-graphics/text-packaging-overlays.md` into 5 Applications → 18 explicit sub-types with copyable prompt leaves.
+- **Automated Depth & Term-Count Auditing (`vpe.py audit` + Explorer Counts):** Added `scripts/vpe.py audit` to report files, KB, sections, terms, and copyable prompt leaves per pillar, and surfaced live section & prompt-term counts inside the GitHub Pages Taxonomy Explorer (`docs/index.html`).
+
 ## [2.2.0] — 2026-12-05
 
 ### Added

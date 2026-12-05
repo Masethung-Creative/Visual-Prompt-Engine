@@ -1,13 +1,13 @@
 <div align="center">
 
-# 🎬 Visual Prompt Engine (v2.2)
+# 🎬 Visual Prompt Engine (v2.3)
 
 **Universal, taxonomy-driven visual prompt engine for cinema, commercial advertising, UI/UX digital design, 3D/CGI, and AI video — as an Agent Skill & Plugin.**
 
 Zero-custom universal core that works across **all** generative AI tools:
 Imagen · Veo · Flux · Sora · Kling · Midjourney · Runway · GPT-Image · Ideogram · Stable Diffusion / SDXL / ComfyUI · Luma · Pika
 
-![Version: 2.2.0](https://img.shields.io/badge/version-2.2.0-brightgreen.svg)
+![Version: 2.3.0](https://img.shields.io/badge/version-2.3.0-brightgreen.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
 ![Agent Skills](https://img.shields.io/badge/format-SKILL.md-orange)
@@ -36,7 +36,8 @@ Imagen · Veo · Flux · Sora · Kling · Midjourney · Runway · GPT-Image · I
 * **35-Entry Emotion, Brand & Art Direction Dictionary**, **12 Named Visual Rhetoric Techniques**, **360° Art Direction Thinking Framework**, **6-Group Compatibility Matrix**, and **Zero-Custom Universal Adapter** (+ optional Midjourney, SDXL/ComfyUI, Flux, Veo, Kling adapters).
 * **Living Library & Safe Updates:** Run `--update` / `-Update` to pull new terms anytime—any personal Term Cards inside `custom/` are automatically preserved.
 * **10 Gold-Standard Worked Examples (`examples/`):** Before → After benchmarks for every single Mode.
-* **Built-in Python CLI (`scripts/vpe.py`):** Validation, instant search, **automated prompt conflict linter (`lint`)**, **live GitHub update checker (`check-update`)**, and **`build-catalog`**.
+* **All Global Industries + Corporate/Office Terms (`13-ad-domains/`):** Covers 12 global industry verticals (Finance, Healthcare, EdTech, Manufacturing, Logistics, CleanTech, Hospitality, Retail, Media/Sports, AgTech, Government/CSR, Corporate B2B), 10 modern office spaces, 10 business scenarios, and 8 consumer advertising playbooks.
+* **Built-in Python CLI (`scripts/vpe.py`):** Validation, depth/term-count **`audit`**, instant search, **automated prompt conflict linter (`lint`)**, **live GitHub update checker (`check-update`)**, and **`build-catalog`**.
 * **Interactive Taxonomy Study Explorer (`docs/`):** Zero-backend GitHub Pages web app to visually browse all 15 pillars, copy prompt terms in 1 click, and lint prompts live in the browser *(enable GitHub Pages from `/docs` on `main`)*.
 
 ---

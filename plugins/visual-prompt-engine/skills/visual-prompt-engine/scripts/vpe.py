@@ -71,9 +71,9 @@ PILLAR_META = {
     "10-styles-mediums": ("Visual Mediums & Styles", "Zone B — Craft & Digital Design"),
     "11-typography-graphics": ("Typography & Packaging", "Zone B — Craft & Digital Design"),
     "12-ui-ux-digital": ("UI/UX & Digital Systems", "Zone B — Craft & Digital Design"),
-    "13-ad-domains": ("Commercial & Ad Playbooks", "Zone C — Strategy, Ads & Continuity"),
-    "14-creative-problem-solving": ("Creative Problem Solving", "Zone C — Strategy, Ads & Continuity"),
-    "15-consistency-continuity": ("Consistency & ControlNet", "Zone C — Strategy, Ads & Continuity"),
+    "13-ad-domains": ("Industries, Ads & Corporate", "Zone C — Strategy, Industries & Continuity"),
+    "14-creative-problem-solving": ("Creative Problem Solving", "Zone C — Strategy, Industries & Continuity"),
+    "15-consistency-continuity": ("Consistency & ControlNet", "Zone C — Strategy, Industries & Continuity"),
 }
 
 BUZZWORDS = [
@@ -353,6 +353,34 @@ def cmd_check_update(_args: argparse.Namespace) -> int:
         return 0
 
 
+def cmd_audit(_args: argparse.Namespace) -> int:
+    print(f"Visual Prompt Engine v{load_version().get('version')} — Depth, Flow & Term Count Audit\n")
+    print(f"{'Pillar':28s} | {'Files':>5s} | {'KB':>5s} | {'Secs':>4s} | {'Terms':>5s} | {'Prompts':>7s} | Status")
+    print("-" * 80)
+    tot_files = tot_secs = tot_terms = tot_prompts = 0
+    tot_kb = 0.0
+    for pillar_id in EXPECTED_PILLARS:
+        pdir = SKILL_ROOT / "library" / pillar_id
+        files = sorted(pdir.glob("*.md")) if pdir.is_dir() else []
+        kb = sum(f.stat().st_size for f in files) / 1024.0
+        secs = terms = prompts = 0
+        for f in files:
+            raw = f.read_text(encoding="utf-8")
+            secs += len(re.findall(r"^#{2,3}\s+", raw, re.MULTILINE))
+            terms += len(re.findall(r"^(?:## |### |\* \*\*|\| \*\*\d|\s+\d+\.\s+\*)", raw, re.MULTILINE))
+            prompts += len(re.findall(r'`"([^"]{18,})"`', raw))
+        tot_files += len(files)
+        tot_kb += kb
+        tot_secs += secs
+        tot_terms += terms
+        tot_prompts += prompts
+        status = "DEEP" if (kb >= 8.0 and prompts >= 10) else "SOLID" if (kb >= 3.0 and secs >= 4) else "THIN"
+        print(f"{pillar_id:28s} | {len(files):5d} | {kb:5.1f} | {secs:4d} | {terms:5d} | {prompts:7d} | {status}")
+    print("-" * 80)
+    print(f"{'TOTAL (15 Pillars)':28s} | {tot_files:5d} | {tot_kb:5.1f} | {tot_secs:4d} | {tot_terms:5d} | {tot_prompts:7d} | OK")
+    return 0
+
+
 def extract_sections(md_text: str) -> list[dict]:
     """Parse markdown headings and key metadata for the interactive web explorer."""
     sections: list[dict] = []
@@ -408,11 +436,15 @@ def cmd_build_catalog(args: argparse.Namespace) -> int:
                 "summary": " ".join(quote[:3]).strip(),
                 "sections": extract_sections(raw),
             })
+        pillar_sections = sum(len(f["sections"]) for f in files_data)
+        pillar_prompts = sum(sum(len(s["prompts"]) for s in f["sections"]) for f in files_data)
         pillars_data.append({
             "id": pillar_id,
             "number": pillar_id.split("-")[0],
             "title": title,
             "zone": zone,
+            "section_count": pillar_sections,
+            "prompt_count": pillar_prompts,
             "files": files_data,
         })
 
@@ -463,6 +495,8 @@ def cmd_build_catalog(args: argparse.Namespace) -> int:
         "stats": {
             "pillars": len(pillars_data),
             "pillar_files": sum(len(p["files"]) for p in pillars_data),
+            "sections": sum(p["section_count"] for p in pillars_data),
+            "prompt_terms": sum(p["prompt_count"] for p in pillars_data),
             "modes": len(modes_data),
             "examples": len(examples_data),
             "dictionary_entries": len(dict_entries),
@@ -540,6 +574,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("validate", help="Validate skill structure, manifests, pillars, modes, examples, and links")
+    sub.add_parser("audit", help="Audit all 15 pillars for recursive depth, ordering, and term/prompt counts")
 
     p_lint = sub.add_parser("lint", help="Score a prompt and detect buzzwords, optical/lighting conflicts, and missing slots")
     p_lint.add_argument("prompt", nargs="?", help="Prompt text to lint")
@@ -560,6 +595,7 @@ def main() -> int:
     args = parser.parse_args()
     handlers = {
         "validate": cmd_validate,
+        "audit": cmd_audit,
         "lint": cmd_lint,
         "check-update": cmd_check_update,
         "build-catalog": cmd_build_catalog,

@@ -1,11 +1,13 @@
 {
   "name": "visual-prompt-engine",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "updated_at": "2026-12-05",
   "repository": "https://github.com/Masethung-Creative/Visual-Prompt-Engine",
   "stats": {
     "pillars": 15,
-    "pillar_files": 32,
+    "pillar_files": 34,
+    "sections": 191,
+    "prompt_terms": 376,
     "modes": 10,
     "examples": 10,
     "dictionary_entries": 35
@@ -16,6 +18,8 @@
       "number": "01",
       "title": "Shot Scale & Framing",
       "zone": "Zone A — Cinema & Motion Core",
+      "section_count": 25,
+      "prompt_count": 76,
       "files": [
         {
           "file": "close-up-shots.md",
@@ -327,6 +331,8 @@
       "number": "02",
       "title": "Camera Angles & Geometry",
       "zone": "Zone A — Cinema & Motion Core",
+      "section_count": 9,
+      "prompt_count": 54,
       "files": [
         {
           "file": "pitch-elevation-yaw.md",
@@ -476,6 +482,8 @@
       "number": "03",
       "title": "Cameras, Lenses & Optics",
       "zone": "Zone A — Cinema & Motion Core",
+      "section_count": 14,
+      "prompt_count": 37,
       "files": [
         {
           "file": "aperture-bokeh-shutter.md",
@@ -651,6 +659,8 @@
       "number": "04",
       "title": "Composition & Spatial Depth",
       "zone": "Zone A — Cinema & Motion Core",
+      "section_count": 8,
+      "prompt_count": 13,
       "files": [
         {
           "file": "depth-gestalt-continuity.md",
@@ -748,6 +758,8 @@
       "number": "05",
       "title": "Lighting, Ratios & Relight",
       "zone": "Zone A — Cinema & Motion Core",
+      "section_count": 10,
+      "prompt_count": 14,
       "files": [
         {
           "file": "quality-volumetrics-relight.md",
@@ -860,6 +872,8 @@
       "number": "06",
       "title": "Color, Film Stocks & LUTs",
       "zone": "Zone A — Cinema & Motion Core",
+      "section_count": 4,
+      "prompt_count": 13,
       "files": [
         {
           "file": "color-sensor-film-lut.md",
@@ -919,6 +933,8 @@
       "number": "07",
       "title": "Video Motion & Camera Rigs",
       "zone": "Zone A — Cinema & Motion Core",
+      "section_count": 6,
+      "prompt_count": 26,
       "files": [
         {
           "file": "camera-rigs-physics-pacing.md",
@@ -1016,6 +1032,8 @@
       "number": "08",
       "title": "Native Video Audio",
       "zone": "Zone A — Cinema & Motion Core",
+      "section_count": 6,
+      "prompt_count": 11,
       "files": [
         {
           "file": "native-video-audio.md",
@@ -1089,6 +1107,8 @@
       "number": "09",
       "title": "Art Direction & Materials",
       "zone": "Zone B — Craft & Digital Design",
+      "section_count": 32,
+      "prompt_count": 49,
       "files": [
         {
           "file": "art-direction-thinking-360.md",
@@ -1150,43 +1170,123 @@
         {
           "file": "materials-wardrobe-sets.md",
           "path": "library/09-art-direction/materials-wardrobe-sets.md",
-          "title": "Pillar 09 — Art Direction, Materials, Wardrobe, Props & Environments (`09-art-direction/materials-wardrobe-sets.md`)",
-          "summary": "**Level 1 Category — What Gives a Frame Tactile Physicality?** AI images look \"AI-generated\" when surfaces are smooth, generic, and spotless. Real cinema and luxury design obsess over **micro-textures, material physics, patina/wear, and curated set dressing**. **The Visual Idea Behind It:** Replace vague nouns (`\"a jacket\"`, `\"a table\"`, `\"a street\"`) with **material + finish + micro-texture + age state** (`\"matte heavyweight charcoal wool coat with fine woven grain and rain-darkened shoulders\"`).",
+          "title": "Pillar 09 — Recursive Materials, Fabrics, Wardrobe, Sets & Weather (`09-art-direction/materials-wardrobe-sets.md`)",
+          "summary": "**Level 1 Category — What Gives Any Visual Tactile Physicality?** AI images look synthetic when surfaces are smooth, generic, and spotless. Real cinema, luxury advertising, and product design break every surface down recursively: **Material Family → Specific Material Sub-Type → Surface Finish / Age State → Exact Prompt Leaf**. **Taxonomy Count:** **6 Material Families (30 Sub-Types)** • **4 Wardrobe Systems** • **6 Set & Workspace Environments** • **5 Weather Physics States**.",
           "sections": [
             {
               "level": 2,
-              "title": "Part A — Material & Surface Micro-Texture Library (6 Physical Families)",
-              "concept": "",
-              "prompts": [
-                "micro-grooved brushed titanium with anisotropic highlight streaks",
-                "aged patina brass with subtle hairline scratches",
-                "thick refractive crystal flacon catching internal amber caustics",
-                "fine cold condensation beads clinging to frosted bottle shoulder",
-                "tactile heavyweight raw linen showing loose organic weave",
-                "supple pebble-grain oxblood leather with subtle crease sheen",
-                "porous matte travertine limestone plinth with crisp natural cavities",
-                "warm fluted walnut slats with fine natural wood grain",
-                "authentic natural skin texture with visible fine pores, delicate peach fuzz along cheek, subtle natural dewy sheen",
-                "translucent frosted acrylic panel with crisp specular beveled edge and soft background refraction"
-              ],
-              "markdown": "| Family | Sub-Types | Tactile Prompt Descriptors | Best Use Cases |\n| :--- | :--- | :--- | :--- |\n| **Metals** | Brushed titanium, anodized aluminum, raw cast iron, hammered brass, mirror chrome, oxidized copper | `\"micro-grooved brushed titanium with anisotropic highlight streaks\"`, `\"aged patina brass with subtle hairline scratches\"` | Luxury watches, tech hardware, automotive, architectural fixtures |\n| **Glass & Liquids** | Crystal optical glass, frosted matte glass, condensation-beaded bottle, molten honey, carbonated soda, rippled water | `\"thick refractive crystal flacon catching internal amber caustics\"`, `\"fine cold condensation beads clinging to frosted bottle shoulder\"` | Perfume/fragrance, beverage tabletop ads, skincare serums |\n| **Fabrics & Leather** | Raw slub linen, heavyweight wool, liquid silk, distressed full-grain leather, technical ripstop nylon, ribbed cashmere | `\"tactile heavyweight raw linen showing loose organic weave\"`, `\"supple pebble-grain oxblood leather with subtle crease sheen\"` | Fashion editorials, character wardrobe locks, luxury accessories |\n| **Stone, Wood & Architecture** | Honed travertine, raw board-formed concrete, fluted oak, dark charred Shou Sugi Ban wood, veined Nero Marquina marble | `\"porous matte travertine limestone plinth with crisp natural cavities\"`, `\"warm fluted walnut slats with fine natural wood grain\"` | Product pedestals, interior design, minimalist SaaS/brand sets |\n| **Organic & Skin** | Natural human skin (pores, vellus hair, freckles, slight T-zone sheen), wet petals, weathered bark, ceramic clay | `\"authentic natural skin texture with visible fine pores, delicate peach fuzz along cheek, subtle natural dewy sheen\"` | Portraits, skincare/beauty, realistic cinema (kills waxy AI skin!) |\n| **Digital / Futuristic Surfaces** | Frosted acrylic glassmorphism, holographic iridescent film, matte soft-touch silicone, micro-perforated acoustic mesh | `\"translucent frosted acrylic panel with crisp specular beveled edge and soft background refraction\"` | UI/UX 3D assets, consumer electronics, modern brand systems |\n\n---"
-            },
-            {
-              "level": 2,
-              "title": "Part B — Wardrobe & Prop Storytelling Rules",
-              "concept": "",
-              "prompts": [
-                "deep forest-green waxed canvas field jacket",
-                "a field jacket, forest green palette"
-              ],
-              "markdown": "* **Color-Bound Nouns:** Always bind material + color *before* the garment (`\"deep forest-green waxed canvas field jacket\"`, NEVER `\"a field jacket, forest green palette\"`).\n* **Lived-In Patina vs. Mint Commercial:**\n  * *Cinema / Documentary:* Specify honest wear — slight cuff fray, scuffed boot soles, creased collar, rain droplets.\n  * *Luxury / Product Commercial:* Specify immaculate craft — dust-free polished bevels, crisp pressed pleats, razor-aligned seams.\n* **Prop Hierarchy:** Maximum **1 Hero Prop + 2 Supporting Context Props** per frame so the focal point never drowns in clutter.\n\n---"
-            },
-            {
-              "level": 2,
-              "title": "Part C — Environment & Weather Storytelling",
+              "title": "Part A — 6 Material Families (30 Recursive Sub-Types)",
               "concept": "",
               "prompts": [],
-              "markdown": "* **Environmental Depth Anchors:** Specify **(1) Floor/Ground Material**, **(2) Midground Practical Architecture**, and **(3) Distant Horizon/Sky State**.\n* **Weather as Emotional Amplifier:**\n  * *Fresh Rain / Wet-Down:* Doubles light richness via specular mirror reflections on streets/windows.\n  * *Dry Dust / Heat Shimmer:* Gritty tension, Western/desert weight, backlit particulate shafts.\n  * *Crisp Morning Mist:* Calm luxury, architectural poetry, serene outdoor/wellness brands.\n  * *Overcast Diffused Sky:* Giant natural softbox — ideal for fashion, skincare, and honest melancholy."
+              "markdown": ""
+            },
+            {
+              "level": 3,
+              "title": "01. Metals & Machined Alloys (`6 Sub-Types`)",
+              "concept": "Metal specular behavior instantly signals engineering precision, heritage craft, or industrial grit.",
+              "prompts": [
+                "micro-grooved brushed titanium with crisp directional anisotropic highlight bands and diamond-cut chamfers",
+                "velvety bead-blasted anodized space-gray aluminum with soft diffused metallic sheen",
+                "distortion-free mirror-polished chrome reflecting clean studio strip softboxes",
+                "warm aged patina brass with subtle hairline scratches and darkened recessed crevices",
+                "heavy pitted raw cast iron with dry matte charcoal texture and subtle forged scale",
+                "weathered oxidized copper shifting organically from burnished bronze to matte sea-green verdigris"
+              ],
+              "markdown": "* **Visual Idea:** Metal specular behavior instantly signals engineering precision, heritage craft, or industrial grit.\n* **Sub-Types & Exact Prompt Terms:**\n  1. *Brushed Titanium / Satin Aluminum (Anisotropic):* `\"micro-grooved brushed titanium with crisp directional anisotropic highlight bands and diamond-cut chamfers\"`\n  2. *Matte Bead-Blasted Anodized Aluminum:* `\"velvety bead-blasted anodized space-gray aluminum with soft diffused metallic sheen\"`\n  3. *Mirror-Polished Chrome / Liquid Steel:* `\"distortion-free mirror-polished chrome reflecting clean studio strip softboxes\"`\n  4. *Aged Patina Brass / Hammered Bronze:* `\"warm aged patina brass with subtle hairline scratches and darkened recessed crevices\"`\n  5. *Raw Cast Iron / Forged Matte Steel:* `\"heavy pitted raw cast iron with dry matte charcoal texture and subtle forged scale\"`\n  6. *Oxidized Copper / Verdigris Patina:* `\"weathered oxidized copper shifting organically from burnished bronze to matte sea-green verdigris\"`"
+            },
+            {
+              "level": 3,
+              "title": "02. Glass, Crystals & Liquids (`6 Sub-Types`)",
+              "concept": "Refraction, internal glow, and surface droplets turn invisible liquids and glass into jewel-like heroes.",
+              "prompts": [
+                "thick heavy faceted optical crystal catching sharp prismatic caustics and crisp rim reflections",
+                "translucent acid-etched frosted glass softly diffusing warm internal light with crisp beveled edges",
+                "ice-cold glass vessel coated in micro-beaded condensation mist and single gravity-drawn water trails",
+                "vertical fluted architectural glass gently refracting silhouettes into rhythmic light columns",
+                "luminous golden-amber viscous liquid catching focused backlight with suspended micro-bubbles",
+                "dark still architectural water plane with delicate concentric capillary ripples mirroring overhead light"
+              ],
+              "markdown": "* **Visual Idea:** Refraction, internal glow, and surface droplets turn invisible liquids and glass into jewel-like heroes.\n* **Sub-Types & Exact Prompt Terms:**\n  1. *Faceted Optical Crystal:* `\"thick heavy faceted optical crystal catching sharp prismatic caustics and crisp rim reflections\"`\n  2. *Frosted Matte / Acid-Etched Glass:* `\"translucent acid-etched frosted glass softly diffusing warm internal light with crisp beveled edges\"`\n  3. *Chilled Condensation-Beaded Glass:* `\"ice-cold glass vessel coated in micro-beaded condensation mist and single gravity-drawn water trails\"`\n  4. *Fluted / Reeded Architectural Glass:* `\"vertical fluted architectural glass gently refracting silhouettes into rhythmic light columns\"`\n  5. *Viscous Golden / Amber Liquid (Oil, Honey, Serum):* `\"luminous golden-amber viscous liquid catching focused backlight with suspended micro-bubbles\"`\n  6. *Rippled Still Water / Mirror Pool:* `\"dark still architectural water plane with delicate concentric capillary ripples mirroring overhead light\"`"
+            },
+            {
+              "level": 3,
+              "title": "03. Fabrics, Textiles & Leather (`6 Sub-Types`)",
+              "concept": "Weave density, drape weight, and crease behavior communicate price tier, era, and lived-in realism.",
+              "prompts": [
+                "tactile heavyweight unbleached raw linen showing irregular organic slub weave and soft natural creases",
+                "dense matte charcoal heavyweight wool overcoat with crisp tailored lapels and subtle surface nap",
+                "flowing liquid mulberry silk catching soft directional sheen across undulating organic folds",
+                "supple full-grain oxblood leather showing natural micro-pebble grain, subtle crease sheen, and waxed edge stitching",
+                "crisp matte technical ripstop nylon with subtle grid weave, waterproof seam tape, and utility drape",
+                "plush ribbed oatmeal cashmere knit revealing fine individual yarn twist and soft fuzzy backlit halo"
+              ],
+              "markdown": "* **Visual Idea:** Weave density, drape weight, and crease behavior communicate price tier, era, and lived-in realism.\n* **Sub-Types & Exact Prompt Terms:**\n  1. *Raw Slub Linen:* `\"tactile heavyweight unbleached raw linen showing irregular organic slub weave and soft natural creases\"`\n  2. *Heavyweight Matte Wool / Felt:* `\"dense matte charcoal heavyweight wool overcoat with crisp tailored lapels and subtle surface nap\"`\n  3. *Liquid Silk / Bias-Cut Satin:* `\"flowing liquid mulberry silk catching soft directional sheen across undulating organic folds\"`\n  4. *Full-Grain Pebble Leather:* `\"supple full-grain oxblood leather showing natural micro-pebble grain, subtle crease sheen, and waxed edge stitching\"`\n  5. *Technical Ripstop Nylon / Softshell:* `\"crisp matte technical ripstop nylon with subtle grid weave, waterproof seam tape, and utility drape\"`\n  6. *Ribbed Cashmere / Chunky Knit:* `\"plush ribbed oatmeal cashmere knit revealing fine individual yarn twist and soft fuzzy backlit halo\"`"
+            },
+            {
+              "level": 3,
+              "title": "04. Stone, Timber & Architectural Surfaces (`6 Sub-Types`)",
+              "concept": "Grounding products or people on honest geological and architectural materials adds timeless permanence.",
+              "prompts": [
+                "warm matte honed travertine limestone plinth with honest open natural pores and razor edges",
+                "architectural board-formed concrete wall preserving crisp timber plank impressions and subtle aggregate tone",
+                "honed matte black marble traversed by delicate organic white calcite veining and soft satin reflection",
+                "precision-milled fluted natural walnut slats displaying fine organic wood grain under raking daylight",
+                "deep matte charred cedar timber with alligator-crack carbon texture absorbing ambient spill",
+                "hand-troweled matte mineral limewash plaster showing soft cloudy tonal depth and subtle trowel marks"
+              ],
+              "markdown": "* **Visual Idea:** Grounding products or people on honest geological and architectural materials adds timeless permanence.\n* **Sub-Types & Exact Prompt Terms:**\n  1. *Honed Porous Travertine:* `\"warm matte honed travertine limestone plinth with honest open natural pores and razor edges\"`\n  2. *Board-Formed Raw Concrete:* `\"architectural board-formed concrete wall preserving crisp timber plank impressions and subtle aggregate tone\"`\n  3. *Veined Dark Marble (Nero Marquina / Verde):* `\"honed matte black marble traversed by delicate organic white calcite veining and soft satin reflection\"`\n  4. *Fluted Warm Walnut / White Oak:* `\"precision-milled fluted natural walnut slats displaying fine organic wood grain under raking daylight\"`\n  5. *Charred Timber (Shou Sugi Ban):* `\"deep matte charred cedar timber with alligator-crack carbon texture absorbing ambient spill\"`\n  6. *Hand-Troweled Limewash / Venetian Plaster:* `\"hand-troweled matte mineral limewash plaster showing soft cloudy tonal depth and subtle trowel marks\"`"
+            },
+            {
+              "level": 3,
+              "title": "05. Organic, Ceramic & Natural Skin (`3 Sub-Types`)",
+              "concept": "",
+              "prompts": [
+                "authentic natural human skin showing fine visible pores, delicate vellus hair along cheekbones, subtle natural under-eye crease, and balanced dewy specular sheen",
+                "artisanal unglazed speckled stoneware ceramic with subtle wheel-thrown ridges and raw clay rim",
+                "fresh dew-beaded organic foliage showing delicate backlit leaf veins and natural edge imperfections"
+              ],
+              "markdown": "* **Sub-Types & Exact Prompt Terms:**\n  1. *Authentic Human Skin (Anti-Plastic Lock):* `\"authentic natural human skin showing fine visible pores, delicate vellus hair along cheekbones, subtle natural under-eye crease, and balanced dewy specular sheen\"`\n  2. *Hand-Thrown Matte Stoneware Ceramic:* `\"artisanal unglazed speckled stoneware ceramic with subtle wheel-thrown ridges and raw clay rim\"`\n  3. *Botanical & Natural Matter:* `\"fresh dew-beaded organic foliage showing delicate backlit leaf veins and natural edge imperfections\"`"
+            },
+            {
+              "level": 3,
+              "title": "06. Modern Digital & Industrial Polymers (`3 Sub-Types`)",
+              "concept": "",
+              "prompts": [
+                "layered frosted polycarbonate acrylic sheet with crisp 1px specular edge catch and soft depth blur",
+                "ultra-matte soft-touch graphite elastomer with zero harsh specular glare and smooth tactile grip",
+                "precision-woven matte twill carbon fiber and micro-perforated acoustic aluminum speaker mesh"
+              ],
+              "markdown": "* **Sub-Types & Exact Prompt Terms:**\n  1. *Translucent Frosted Acrylic (UI/Hardware):* `\"layered frosted polycarbonate acrylic sheet with crisp 1px specular edge catch and soft depth blur\"`\n  2. *Matte Soft-Touch Silicone / Polymer:* `\"ultra-matte soft-touch graphite elastomer with zero harsh specular glare and smooth tactile grip\"`\n  3. *Micro-Perforated Acoustic Mesh / Carbon Fiber:* `\"precision-woven matte twill carbon fiber and micro-perforated acoustic aluminum speaker mesh\"`\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part B — 4 Wardrobe Storytelling Systems (Color-Bound Rules)",
+              "concept": "",
+              "prompts": [
+                "matte slate-blue raw linen overshirt",
+                "overshirt ... blue tones"
+              ],
+              "markdown": "* **Color-to-Noun Binding Law:** Always bind `finish + color + material` immediately before the garment (`\"matte slate-blue raw linen overshirt\"`, NEVER `\"overshirt ... blue tones\"`).\n* **4 Wardrobe Tiers:**\n  1. *Executive & Tailored Modern:* Unstructured matte wool blazers, fine-gauge merino turtlenecks, crisp muted earth/navy/charcoal tones (`60:30:10`).\n  2. *Editorial High-Fashion:* Sculptural oversized silhouettes, tonal monochrome layering, contrasting matte wool vs. liquid silk textures.\n  3. *Lived-In Cinema / Documentary:* Honest patina—softly creased collars, scuffed leather soles, rain-darkened shoulders, natural pocket weight.\n  4. *Functional / Technical & Workwear:* Waxed canvas, clean laboratory coats, precision industrial PPE, matte utility outerwear.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part C — 6 Set, Studio & Architectural Worlds",
+              "concept": "",
+              "prompts": [],
+              "markdown": "1. *Minimalist Cyclorama Studio:* Seamless curved matte plaster/paper sweep with controlled floor shadow gradient.\n2. *Architectural Daylight Gallery:* Tall north-facing windows, honed stone floors, warm oak millwork, generous negative space.\n3. *Nocturnal Urban Wet-Down:* Dark rain-slicked asphalt mirroring practical streetlamps, warm interior storefront spill.\n4. *Tactile Artisanal Workshop:* Natural wood benches, raw tools, dust motes in window shafts, authentic visible craft.\n5. *Clean Modern Corporate / Tech Campus:* Glass partition depth, warm acoustic wood slats, indoor greenery, calm daylight *(see `13-ad-domains/corporate-office-and-business-terms.md`)*.\n6. *Industrial / Precision Laboratory:* Brushed stainless benches, calibrated neutral `5600K` task light, uncluttered geometric lines.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part D — 5 Weather & Atmospheric States",
+              "concept": "",
+              "prompts": [
+                "rain-slicked dark pavement mirroring warm and cool practical lights with delicate airborne mist",
+                "soft low-lying morning mist layering progressive aerial depth across distant silhouettes",
+                "dry afternoon sunbeams illuminating drifting airborne dust motes above textured stone",
+                "even diffused 6500K overcast sky wrapping gentle shadowless outdoor fidelity",
+                "deep 10000K cobalt twilight sky balanced against warm 2700K glowing interior windows"
+              ],
+              "markdown": "* **Fresh Rain / Wet-Down:** `\"rain-slicked dark pavement mirroring warm and cool practical lights with delicate airborne mist\"`.\n* **Crisp Morning Fog / Mist:** `\"soft low-lying morning mist layering progressive aerial depth across distant silhouettes\"`.\n* **Dry Sunlit Dust / Heat Shimmer:** `\"dry afternoon sunbeams illuminating drifting airborne dust motes above textured stone\"`.\n* **Overcast Giant Softbox:** `\"even diffused 6500K overcast sky wrapping gentle shadowless outdoor fidelity\"`.\n* **Blue-Hour Twilight Balance:** `\"deep 10000K cobalt twilight sky balanced against warm 2700K glowing interior windows\"`."
             }
           ]
         },
@@ -1334,6 +1434,8 @@
       "number": "10",
       "title": "Visual Mediums & Styles",
       "zone": "Zone B — Craft & Digital Design",
+      "section_count": 8,
+      "prompt_count": 10,
       "files": [
         {
           "file": "visual-mediums-styles.md",
@@ -1423,67 +1525,79 @@
       "number": "11",
       "title": "Typography & Packaging",
       "zone": "Zone B — Craft & Digital Design",
+      "section_count": 6,
+      "prompt_count": 17,
       "files": [
         {
           "file": "text-packaging-overlays.md",
           "path": "library/11-typography-graphics/text-packaging-overlays.md",
           "title": "Pillar 11 — Typography, Packaging Labels & Graphic Overlays (`11-typography-graphics/text-packaging-overlays.md`)",
-          "summary": "**Level 1 Category — How Do You Control Text Inside AI Images Cleanly?** Modern image models (Imagen 3/4, Ideogram, GPT-Image, Flux, Midjourney v6+) can render razor-sharp typography—**IF** you specify exact quoted text, physical surface placement, font personality, and hierarchy. **The Visual Idea Behind It:** Treat text as a **physical art-directed object** (embossed on foil, silk-screened on matte glass, projected on neon, or typeset on a Swiss poster grid)—never as an afterthought.",
+          "summary": "**Level 1 Category — How Do You Control Text Inside AI Images Cleanly?** Modern image models (Imagen, Ideogram, GPT-Image, Flux, Midjourney v6+) can render razor-sharp typography—**IF** you specify exact quoted text, physical surface placement, typographic anatomy, and print craft. **Taxonomy Count:** **5 Graphic Applications (18 Sub-Types)** • **5 Text-Rendering Hygiene Laws**.",
           "sections": [
             {
               "level": 2,
-              "title": "Part A — 5 Typography & Graphic Applications",
-              "concept": "",
-              "prompts": [],
-              "markdown": ""
-            },
-            {
-              "level": 3,
-              "title": "01. Luxury Packaging & Product Labels",
-              "concept": "Label legibility and physical printing craft (foil-stamping, blind deboss, silkscreen) immediately signal price tier.",
-              "prompts": [],
-              "markdown": "* **Concept:** Label legibility and physical printing craft (foil-stamping, blind deboss, silkscreen) immediately signal price tier.\n* **Sub-Types:** *Gold/Silver Hot-Foil Stamp* • *Blind Debossed Cotton Paper* • *Direct Ceramic/Glass Silkscreen* • *Minimalist Apothecary Typography*.\n* **Prompt Formula:** `centered on the front matte paper label, crisp embossed gold-foil serif lettering reads \"AURELIA\" with small widely tracked uppercase sans-serif sub-text below reading \"EAU DE PARFUM — 50 ML\", zero spelling distortion`.\n* **Conflicts:** Never ask for tiny paragraph ingredients lists on a wide shot (keep labels to 1–4 short words in close/medium framing)."
-            },
-            {
-              "level": 3,
-              "title": "02. Editorial Posters, Key Art & Movie Title Cards",
-              "concept": "Integrates bold display typography cleanly into negative space so image + title work as one unified design.",
-              "prompts": [],
-              "markdown": "* **Concept:** Integrates bold display typography cleanly into negative space so image + title work as one unified design.\n* **Sub-Types:** *Swiss International Grid Poster* (clean Helvetica/grotesk alignment) • *Theatrical Movie One-Sheet (`2:3`)* • *Brutalist Condensed Display Poster* • *Minimalist Exhibition Poster*.\n* **Prompt Terms:** `\"bold condensed geometric sans-serif title reading \\\"SILENCE\\\" anchored cleanly in the upper negative-space third, crisp kerning, stark tonal contrast against dark matte sky\"`."
-            },
-            {
-              "level": 3,
-              "title": "03. Diegetic Environmental Signage & Neon",
-              "concept": "Text that lives naturally inside the photographed world (storefront awning, glowing glass neon tube, subway tile sign, street billboard).",
-              "prompts": [],
-              "markdown": "* **Concept:** Text that lives naturally inside the photographed world (storefront awning, glowing glass neon tube, subway tile sign, street billboard).\n* **Prompt Terms:** `\"weathered buzzing ruby-red glass neon tube sign mounted on wet brick reading \\\"OPEN 24H\\\", casting warm reflections across rain-slicked pavement\"`."
-            },
-            {
-              "level": 3,
-              "title": "04. Thumbnails, Ad Banners & Social Hook Cards",
-              "concept": "High-contrast 2-to-4 word punch headlines designed to read clearly even at tiny mobile feed sizes.",
-              "prompts": [],
-              "markdown": "* **Concept:** High-contrast 2-to-4 word punch headlines designed to read clearly even at tiny mobile feed sizes.\n* **Rule:** Use **either** clean AI-rendered bold 2–3 word text **OR** explicitly reserve clean negative space (`30:70`) for crisp vector typography added in Figma/After Effects (usually cleaner for exact brand fonts!)."
-            },
-            {
-              "level": 3,
-              "title": "05. Sci-Fi HUDs, Telemetry & Motion Graphic Overlays",
-              "concept": "Crisp hairline vector callouts, corner brackets, subtle technical readouts, or frosted spatial UI panels floating cleanly in depth.",
-              "prompts": [],
-              "markdown": "* **Concept:** Crisp hairline vector callouts, corner brackets, subtle technical readouts, or frosted spatial UI panels floating cleanly in depth.\n\n---"
+              "title": "01. Luxury Packaging & Product Labels (`4 Sub-Types`)",
+              "concept": "Label legibility and physical printing craft immediately communicate price tier and brand maturity.",
+              "prompts": [
+                "tactile blind-debossed monogram pressed cleanly into thick unbleached cotton cardstock, revealed purely by low raking side-light shadows",
+                "structured Swiss apothecary label with bold monospaced batch numbers, hairline divider rules, and clean matte uncoated paper texture"
+              ],
+              "markdown": "* **Concept / Idea Behind It:** Label legibility and physical printing craft immediately communicate price tier and brand maturity.\n* **Sub-Types & Exact Prompt Terms:**\n  1. *Hot-Foil Stamping (Gold / Silver / Copper):* `\"centered on the matte cotton paper label, crisp recessed gold-foil serif lettering reads \\\"AURELIA\\\" catching soft directional studio specular glint\"`\n  2. *Blind Deboss / Letterpress Impression:* `\"tactile blind-debossed monogram pressed cleanly into thick unbleached cotton cardstock, revealed purely by low raking side-light shadows\"`\n  3. *Direct Glass / Ceramic Silkscreen:* `\"minimalist white silkscreened geometric sans-serif text printed cleanly along the curved matte glass bottle cylinder reading \\\"PURE 04\\\", obeying cylindrical perspective\"`\n  4. *Apothecary / Clinical Typographic Grid:* `\"structured Swiss apothecary label with bold monospaced batch numbers, hairline divider rules, and clean matte uncoated paper texture\"`\n* **Conflicts:** Never ask for tiny paragraph ingredients lists on a wide shot (keep labels to 1–4 short words in close/medium framing)."
             },
             {
               "level": 2,
-              "title": "Part B — Text Rendering Hygiene Rules (Preventing Gibberish)",
+              "title": "02. Editorial Posters, Key Art & Movie Title Cards (`4 Sub-Types`)",
+              "concept": "",
+              "prompts": [
+                "stark editorial poster pairing raw matte monochrome photography with oversized tight-tracked geometric display lettering",
+                "gallery-grade minimalist print pairing a single centered still-life hero with quiet understated typography in the lower margin"
+              ],
+              "markdown": "* **Sub-Types & Exact Prompt Terms:**\n  1. *Swiss International Grid Poster:* `\"clean Swiss modernist poster layout with asymmetrical typographic grid, bold condensed grotesk title reading \\\"FORM\\\" anchored in upper negative space\"`\n  2. *Theatrical One-Sheet Key Art (`2:3`):* `\"theatrical 2:3 movie poster composition with wide tracked metallic serif title reading \\\"HORIZON\\\" centered in clean dark lower-third negative space\"`\n  3. *Brutalist High-Contrast Display:* `\"stark editorial poster pairing raw matte monochrome photography with oversized tight-tracked geometric display lettering\"`\n  4. *Minimalist Exhibition / Brand Print:* `\"gallery-grade minimalist print pairing a single centered still-life hero with quiet understated typography in the lower margin\"`"
+            },
+            {
+              "level": 2,
+              "title": "03. Diegetic Environmental Signage & Neon (`4 Sub-Types`)",
+              "concept": "",
+              "prompts": [
+                "weathered hand-painted serif lettering on matte canvas café awning with honest sun-faded patina",
+                "crisp high-contrast matte LED departure board inside a modern sunlit architectural concourse"
+              ],
+              "markdown": "* **Sub-Types & Exact Prompt Terms:**\n  1. *Glass Neon Tube Signage:* `\"hand-bent ruby-red glass neon tube sign mounted on wet brick reading \\\"OPEN\\\", casting soft crimson halation across rain-slicked pavement\"`\n  2. *Architectural Wayfinding & Brushed Metal Plaque:* `\"laser-etched brushed brass architectural signage mounted flush onto honed travertine wall reading \\\"STUDIO 02\\\"\"`\n  3. *Vintage Hand-Painted Ghost Sign / Storefront Awning:* `\"weathered hand-painted serif lettering on matte canvas café awning with honest sun-faded patina\"`\n  4. *Transit / Civic Digital Board:* `\"crisp high-contrast matte LED departure board inside a modern sunlit architectural concourse\"`"
+            },
+            {
+              "level": 2,
+              "title": "04. Social Hook Cards, Banners & Thumbnails (`3 Sub-Types`)",
+              "concept": "",
+              "prompts": [
+                "clean uncluttered matte negative space occupying the left 55 percent of the frame, zero text, zero letters, ready for vector headline overlay",
+                "tall high-contrast didactic serif masthead partially layered cleanly behind the upper crown of the subject's head for depth"
+              ],
+              "markdown": "* **Sub-Types & Exact Prompt Terms:**\n  1. *Zero-Text Copy-Safe Canvas (Recommended for Figma/Brand Fonts):* `\"clean uncluttered matte negative space occupying the left 55 percent of the frame, zero text, zero letters, ready for vector headline overlay\"`\n  2. *Bold 2-to-3 Word Punch Overlay:* `\"bold clean geometric sans-serif headline reading \\\"BUILT TO SCALE\\\" anchored cleanly inside the upper safe zone with razor contrast\"`\n  3. *Editorial Magazine Masthead:* `\"tall high-contrast didactic serif masthead partially layered cleanly behind the upper crown of the subject's head for depth\"`"
+            },
+            {
+              "level": 2,
+              "title": "05. Sci-Fi HUDs, Technical Telemetry & Data Overlays (`3 Sub-Types`)",
+              "concept": "",
+              "prompts": [
+                "ultra-thin crisp white vector reticle brackets and subtle monospaced coordinate ticks floating delicately over a dark glass visor",
+                "clean translucent frosted-glass metric pill floating naturally beside a physical hardware prototype with subtle leader line",
+                "orthographic architectural blueprint drawing with crisp hairline dimension arrows and clean technical sans-serif callouts"
+              ],
+              "markdown": "* **Sub-Types & Exact Prompt Terms:**\n  1. *Minimalist Optical Hairline HUD:* `\"ultra-thin crisp white vector reticle brackets and subtle monospaced coordinate ticks floating delicately over a dark glass visor\"`\n  2. *Frosted Spatial Dashboard Callout:* `\"clean translucent frosted-glass metric pill floating naturally beside a physical hardware prototype with subtle leader line\"`\n  3. *Blueprint / Technical Schematic Annotations:* `\"orthographic architectural blueprint drawing with crisp hairline dimension arrows and clean technical sans-serif callouts\"`\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Text-Rendering Hygiene Laws (5 Rules to Kill Gibberish)",
               "concept": "",
               "prompts": [
                 "high-contrast didactic serif",
                 "bold geometric grotesk sans-serif",
                 "widely tracked thin uppercase",
-                "monospaced technical typeface",
-                "flat matte ink printed cleanly along the cylinder curve of the matte tin, obeying perspective and soft studio light"
+                "monospaced technical type",
+                "ink printed flat along the curved cylinder surface, obeying studio shadow falloff",
+                "zero text, zero letters, clean quiet negative space"
               ],
-              "markdown": "1. **Always wrap exact text in double quotes:** `reading \"SOLARIS\"`.\n2. **Keep text short:** 1–5 words per block; max 2 text zones per image.\n3. **Name the typographic anatomy, not obscure font files:** `\"high-contrast didactic serif\"`, `\"bold geometric grotesk sans-serif\"`, `\"widely tracked thin uppercase\"`, `\"monospaced technical typeface\"`.\n4. **Describe surface integration:** `\"flat matte ink printed cleanly along the cylinder curve of the matte tin, obeying perspective and soft studio light\"`.\n5. **If adding real brand fonts later in Figma/Photoshop:** Explicitly prompt **zero text, zero letters, clean uncluttered negative space on [left/top]** and add `text, letters, watermark, fake typography` to negatives!"
+              "markdown": "1. **Always wrap exact text in double quotes:** `reading \"SOLARIS\"`.\n2. **Limit text count:** 1–5 short words per block; maximum 2 text zones per frame.\n3. **Describe typographic anatomy, not obscure font files:** `\"high-contrast didactic serif\"`, `\"bold geometric grotesk sans-serif\"`, `\"widely tracked thin uppercase\"`, `\"monospaced technical type\"`.\n4. **Enforce physical perspective & lighting:** `\"ink printed flat along the curved cylinder surface, obeying studio shadow falloff\"`.\n5. **When adding real brand fonts later in Figma/After Effects:** Prompt `\"zero text, zero letters, clean quiet negative space\"` and include `text, gibberish letters, watermark` in negatives!"
             }
           ]
         }
@@ -1494,6 +1608,8 @@
       "number": "12",
       "title": "UI/UX & Digital Systems",
       "zone": "Zone B — Craft & Digital Design",
+      "section_count": 17,
+      "prompt_count": 16,
       "files": [
         {
           "file": "mobile-icons-mockups.md",
@@ -1673,8 +1789,10 @@
     {
       "id": "13-ad-domains",
       "number": "13",
-      "title": "Commercial & Ad Playbooks",
-      "zone": "Zone C — Strategy, Ads & Continuity",
+      "title": "Industries, Ads & Corporate",
+      "zone": "Zone C — Strategy, Industries & Continuity",
+      "section_count": 30,
+      "prompt_count": 37,
       "files": [
         {
           "file": "commercial-playbooks.md",
@@ -1737,6 +1855,166 @@
               "concept": "Win attention in the **first 0.8 seconds** with a single unmistakable visual anomaly, bold contrast, or tactile satisfaction hook.",
               "prompts": [],
               "markdown": "* **Visual Idea:** Win attention in the **first 0.8 seconds** with a single unmistakable visual anomaly, bold contrast, or tactile satisfaction hook.\n* **Signature Recipe:** Clear focal anchor in the center 65% safe zone, maximum 2–3 visual elements, bold figure-ground color contrast (`60:30:10`), immediate physical action or tactile reveal (pour, snap, transform, before/after)."
+            }
+          ]
+        },
+        {
+          "file": "corporate-office-and-business-terms.md",
+          "path": "library/13-ad-domains/corporate-office-and-business-terms.md",
+          "title": "Pillar 13 — Corporate, Business & Modern Office Visual Dictionary (`13-ad-domains/corporate-office-and-business-terms.md`)",
+          "summary": "**Level 1 Category — Translating Everyday Business & Office Needs Into Non-Cliché Visuals** Companies constantly need visuals for **websites, pitch decks, LinkedIn headers, annual reports, recruitment pages, townhalls, and case studies**. Most teams fall into cheesy stock-photo traps. Use this dictionary to translate standard business terms into modern editorial craft. **Taxonomy Count:** **10 Modern Office & Workspace Spaces** • **10 Core Business Visual Scenarios**.",
+          "sections": [
+            {
+              "level": 2,
+              "title": "Part A — 10 Modern Office & Workspace Environments",
+              "concept": "",
+              "prompts": [
+                "modern glass-walled executive boardroom with matte walnut table, acoustic wood slat wall, plumb 24mm verticals, soft natural daylight",
+                "sunlit architectural engineering workspace with minimalist dual-monitor desks, warm concrete columns, indoor olive trees, candid focus",
+                "small glass-enclosed huddle room with matte frosted whiteboard wall, warm pendant task light, two engineers sketching architecture",
+                "warm minimalist executive office with floor-to-ceiling city skyline glass, linen armchair, curated bookshelves, 4:1 Rembrandt window light",
+                "authentic sunlit home workspace with solid oak desk, clean laptop setup, ceramic coffee mug, soft dappled window foliage shadows",
+                "converted brick-and-timber loft studio with warm exposed beams, collaborative tables, soft ambient pendant lights, candid builders",
+                "minimalist architectural auditorium with dark matte stage, single warm key spotlight on keynote speaker, clean wide projection backdrop",
+                "double-height travertine and brushed-steel corporate lobby with dramatic architectural daylight shafts and uncluttered negative space",
+                "spotless hardware prototyping bench with precision calipers, brushed aluminum enclosure prototypes, calibrated 5600K overhead task light",
+                "calm modern operations room with restrained dark-mode telemetry walls, matte ergonomic desks, cool slate ambient architecture, zero sci-fi neon clutter"
+              ],
+              "markdown": "| # | Office / Space Type | Visual Idea & Exact Prompt Terms |\n| :--- | :--- | :--- |\n| **01** | **Executive Boardroom** | Calm authority & architectural glass depth: `\"modern glass-walled executive boardroom with matte walnut table, acoustic wood slat wall, plumb 24mm verticals, soft natural daylight\"` |\n| **02** | **Open-Plan Design / Engineering Pod** | Focused creative momentum: `\"sunlit architectural engineering workspace with minimalist dual-monitor desks, warm concrete columns, indoor olive trees, candid focus\"` |\n| **03** | **Glass Huddle / Breakout Room** | Intimate rapid problem-solving: `\"small glass-enclosed huddle room with matte frosted whiteboard wall, warm pendant task light, two engineers sketching architecture\"` |\n| **04** | **Founder / Executive Private Office** | Approachable prestige: `\"warm minimalist executive office with floor-to-ceiling city skyline glass, linen armchair, curated bookshelves, 4:1 Rembrandt window light\"` |\n| **05** | **Hybrid / Remote Home Studio** | Relatable modern work-life calm: `\"authentic sunlit home workspace with solid oak desk, clean laptop setup, ceramic coffee mug, soft dappled window foliage shadows\"` |\n| **06** | **Co-Working & Startup Hub** | High-energy collaborative community: `\"converted brick-and-timber loft studio with warm exposed beams, collaborative tables, soft ambient pendant lights, candid builders\"` |\n| **07** | **Townhall / Keynote Auditorium** | Scale, leadership & vision: `\"minimalist architectural auditorium with dark matte stage, single warm key spotlight on keynote speaker, clean wide projection backdrop\"` |\n| **08** | **Corporate Reception / Flagship Lobby** | Instant first-impression brand stature: `\"double-height travertine and brushed-steel corporate lobby with dramatic architectural daylight shafts and uncluttered negative space\"` |\n| **09** | **R&D / Hardware Prototyping Lab** | Tangible innovation & craft: `\"spotless hardware prototyping bench with precision calipers, brushed aluminum enclosure prototypes, calibrated 5600K overhead task light\"` |\n| **10** | **Data / Operations Command Center** | High-reliability enterprise scale: `\"calm modern operations room with restrained dark-mode telemetry walls, matte ergonomic desks, cool slate ambient architecture, zero sci-fi neon clutter\"` |\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part B — 10 Core Business & Company Visual Scenarios (Prompt Terms)",
+              "concept": "",
+              "prompts": [
+                "modern editorial executive portrait framed chest-up (MCU) on 85mm at T2.4, relaxed 45-degree contrapposto shoulders with warm confident gaze to lens, natural window Rembrandt 4:1 light against softly defocused modern glass office",
+                "authentic unposed candid wide-medium shot of a cross-functional team laughing naturally mid-discussion in a sunlit studio atrium, 35mm cinema lens, warm honest editorial tones, zero forced stock-camera stares",
+                "minimalist architectural dark-slate cover visual with right-aligned translucent frosted glass geometric growth sculpture and left 60 percent quiet low-contrast matte negative space reserved for deck title",
+                "dignified medium-format environmental portrait blending clean renewable architecture with warm human craft, restrained natural earth and slate palette, crisp 30:70 upper negative space for report masthead",
+                "editorial environmental portrait of a plant operations director standing confidently inside their sunlit modern facility, 50mm T2.8 shallow separation, honest documentary light",
+                "panoramic 4:1 minimalist architectural texture of sunlit glass and warm timber louver lines with uncluttered center-right negative space for brand statement",
+                "immaculate studio hardware/platform launch hero on honed stone plinth, crisp directional rim lighting, disciplined 60:30:10 brand palette, zero visual noise",
+                "monolithic frosted-glass and dark anodized titanium vault architecture with plumb zero-degree symmetry and calm balanced 4:1 studio illumination, zero cliché padlock or matrix rain",
+                "refined minimalist dark topographic relief map sculpted in matte slate with subtle glowing warm-gold connection arcs between hubs, orthographic overhead studio macro",
+                "expressive chest-up medium close-up of speaker positioned cleanly on right third against calm softly lit architectural backdrop, crisp 10 o'clock iris catchlight, left 55 percent quiet negative space for bold title"
+              ],
+              "markdown": "1. **Executive Headshot / Leadership Bio (`4:5`):** `\"modern editorial executive portrait framed chest-up (MCU) on 85mm at T2.4, relaxed 45-degree contrapposto shoulders with warm confident gaze to lens, natural window Rembrandt 4:1 light against softly defocused modern glass office\"`\n2. **Careers / Employer Branding Hero (`16:9`):** `\"authentic unposed candid wide-medium shot of a cross-functional team laughing naturally mid-discussion in a sunlit studio atrium, 35mm cinema lens, warm honest editorial tones, zero forced stock-camera stares\"`\n3. **Investor Pitch Deck Cover (`16:9`):** `\"minimalist architectural dark-slate cover visual with right-aligned translucent frosted glass geometric growth sculpture and left 60 percent quiet low-contrast matte negative space reserved for deck title\"`\n4. **Annual Report / ESG Sustainability Cover (`2:3`):** `\"dignified medium-format environmental portrait blending clean renewable architecture with warm human craft, restrained natural earth and slate palette, crisp 30:70 upper negative space for report masthead\"`\n5. **B2B Customer Case Study Banner (`16:9`):** `\"editorial environmental portrait of a plant operations director standing confidently inside their sunlit modern facility, 50mm T2.8 shallow separation, honest documentary light\"`\n6. **LinkedIn Company Header (`4:1` Panoramic):** `\"panoramic 4:1 minimalist architectural texture of sunlit glass and warm timber louver lines with uncluttered center-right negative space for brand statement\"`\n7. **Product Launch / Press Release Hero (`16:9`):** `\"immaculate studio hardware/platform launch hero on honed stone plinth, crisp directional rim lighting, disciplined 60:30:10 brand palette, zero visual noise\"`\n8. **Cybersecurity / Enterprise Compliance Visual:** `\"monolithic frosted-glass and dark anodized titanium vault architecture with plumb zero-degree symmetry and calm balanced 4:1 studio illumination, zero cliché padlock or matrix rain\"`\n9. **Global Scale / Multi-Region Presence Visual:** `\"refined minimalist dark topographic relief map sculpted in matte slate with subtle glowing warm-gold connection arcs between hubs, orthographic overhead studio macro\"`\n10. **Webinar / Podcast / Thought-Leadership Thumbnail (`16:9`):** `\"expressive chest-up medium close-up of speaker positioned cleanly on right third against calm softly lit architectural backdrop, crisp 10 o'clock iris catchlight, left 55 percent quiet negative space for bold title\"`"
+            }
+          ]
+        },
+        {
+          "file": "enterprise-b2b-and-all-industries.md",
+          "path": "library/13-ad-domains/enterprise-b2b-and-all-industries.md",
+          "title": "Pillar 13 — All Global Industry Verticals & B2B Visual Playbooks (`13-ad-domains/enterprise-b2b-and-all-industries.md`)",
+          "summary": "**Level 1 Category — Visual Prompt Engineering Across Every Major Industry (Not Just Consumer Ads!)** Every company sector—from Banking and Healthcare to Manufacturing, Logistics, Energy, EdTech, and Government—has its own **visual trust language, banned clichés, color discipline, and domain terminology**. **Taxonomy Count:** **12 Global Industry Verticals** • **36+ Sector Sub-Types** • **Exact Cliché Bans & Ready Prompt Leaves**.",
+          "sections": [
+            {
+              "level": 2,
+              "title": "01. Corporate, Enterprise B2B & Consulting",
+              "concept": "Replace fake cheesy stock handshakes with **calm architectural clarity, authentic unposed collaboration, and executive poise**.",
+              "prompts": [
+                "candid medium-format editorial photograph of diverse enterprise strategists collaborating calmly around a honed oak conference table in a sunlit glass architectural office, 50mm T2.8, honest natural window light, warm slate and timber palette, zero cheesy stock-photo posing"
+              ],
+              "markdown": "* **Visual Idea:** Replace fake cheesy stock handshakes with **calm architectural clarity, authentic unposed collaboration, and executive poise**.\n* **Sub-Types:** *Annual Report / Investor Editorial* • *Executive Leadership Portrait* • *Enterprise Transformation Case Study* • *Global Campus / Architecture*.\n* **Exact Prompt Terms:** `\"candid medium-format editorial photograph of diverse enterprise strategists collaborating calmly around a honed oak conference table in a sunlit glass architectural office, 50mm T2.8, honest natural window light, warm slate and timber palette, zero cheesy stock-photo posing\"`.\n* **Conflicts:** Never use fake forced smiles staring at camera, glowing holographic handshake clichés, or cramped fluorescent cubicles."
+            },
+            {
+              "level": 2,
+              "title": "02. Finance, Banking, Wealth & Fintech",
+              "concept": "Stability + quiet precision + transparent clarity = instant institutional trust.",
+              "prompts": [
+                "minimalist institutional finance editorial visual in 16:9, monumental architectural limestone colonnade catching calm late-afternoon sunlight with plumb two-point verticals and 55:45 negative space, restrained palette of deep navy (#0F172A), warm stone, and crisp white, zero cheesy coin/dollar-sign clip art"
+              ],
+              "markdown": "* **Visual Idea:** Stability + quiet precision + transparent clarity = instant institutional trust.\n* **Sub-Types:** *Institutional Wealth & Private Banking* (warm stone, tailored calm, timeless heritage) • *Modern Digital Fintech / Payments* (obsidian/crisp white frosted glass, single emerald/cobalt trust accent) • *Market Analytics & Institutional Research*.\n* **Exact Prompt Terms:** `\"minimalist institutional finance editorial visual in 16:9, monumental architectural limestone colonnade catching calm late-afternoon sunlight with plumb two-point verticals and 55:45 negative space, restrained palette of deep navy (#0F172A), warm stone, and crisp white, zero cheesy coin/dollar-sign clip art\"`."
+            },
+            {
+              "level": 2,
+              "title": "03. Healthcare, MedTech, Pharma & Clinical Wellness",
+              "concept": "Balance **sterile scientific precision** (for labs/devices) with **warm, dignified human empathy** (for patient care)—never cold horror-movie hospital green!",
+              "prompts": [
+                "warm editorial healthcare photograph of a clinician consulting attentively with a patient inside a sunlit modern clinic with pale oak accents and soft linen textures, clean 5200K natural window wrap light, 50mm T2.8 shallow focus, dignified genuine human warmth, zero cold green fluorescent hospital cast"
+              ],
+              "markdown": "* **Visual Idea:** Balance **sterile scientific precision** (for labs/devices) with **warm, dignified human empathy** (for patient care)—never cold horror-movie hospital green!\n* **Sub-Types:** *Biotech & Pharmaceutical R&D Macro* • *Medical Device Hardware Hero* • *Empathetic Patient & Clinician Editorial* • *Digital Health / Telemedicine UI*.\n* **Exact Prompt Terms:** `\"warm editorial healthcare photograph of a clinician consulting attentively with a patient inside a sunlit modern clinic with pale oak accents and soft linen textures, clean 5200K natural window wrap light, 50mm T2.8 shallow focus, dignified genuine human warmth, zero cold green fluorescent hospital cast\"`."
+            },
+            {
+              "level": 2,
+              "title": "04. Education, EdTech, Universities & Corporate Upskilling",
+              "concept": "Show **active curiosity, peer mentorship, and modern skill mastery**—never bored lecture rows or cheesy AI classroom robots.",
+              "prompts": [
+                "authentic documentary-style photograph inside a modern sunlit design-engineering studio where adult learners collaborate over laptops and physical prototypes, 35mm cinema prime at T2.8, warm natural daylight, honest absorbed focus, zero synthetic classroom robots"
+              ],
+              "markdown": "* **Visual Idea:** Show **active curiosity, peer mentorship, and modern skill mastery**—never bored lecture rows or cheesy AI classroom robots.\n* **Sub-Types:** *Enterprise IT & Workforce Upskilling* • *University / STEM Innovation Lab* • *Online LMS / Digital Learning Hero* • *Faculty & Campus Documentary*.\n* **Exact Prompt Terms:** `\"authentic documentary-style photograph inside a modern sunlit design-engineering studio where adult learners collaborate over laptops and physical prototypes, 35mm cinema prime at T2.8, warm natural daylight, honest absorbed focus, zero synthetic classroom robots\"`."
+            },
+            {
+              "level": 2,
+              "title": "05. Manufacturing, Aerospace, Industrial & Robotics",
+              "concept": "Showcase **engineering precision, human-robot collaboration, sparks/machining craft, and clean safety discipline**.",
+              "prompts": [
+                "industrial editorial wide-medium shot inside a spotless high-precision aerospace manufacturing bay, brushed titanium turbine assembly lit by calibrated overhead task lighting and warm directional rim light, 35mm lens at T5.6 keeping mechanical craft crisp, clean documentary realism"
+              ],
+              "markdown": "* **Visual Idea:** Showcase **engineering precision, human-robot collaboration, sparks/machining craft, and clean safety discipline**.\n* **Sub-Types:** *Semiconductor / Precision Cleanroom* • *CNC Machining & Aerospace Macro* • *Smart Factory / Cobot Assembly* • *Heavy Industrial Infrastructure*.\n* **Exact Prompt Terms:** `\"industrial editorial wide-medium shot inside a spotless high-precision aerospace manufacturing bay, brushed titanium turbine assembly lit by calibrated overhead task lighting and warm directional rim light, 35mm lens at T5.6 keeping mechanical craft crisp, clean documentary realism\"`."
+            },
+            {
+              "level": 2,
+              "title": "06. Logistics, Aviation, Maritime & Supply Chain",
+              "concept": "Choreographed global scale, geometric rhythm of containers/fleets, and effortless movement across time zones.",
+              "prompts": [
+                "elevated 45-degree golden-hour aerial establishing shot of an orderly modern maritime container terminal, crisp rhythmic geometric grid of vessels and gantry cranes, long warm morning shadows stretching across calm harbor water, 50mm lens at T8 deep clarity"
+              ],
+              "markdown": "* **Visual Idea:** Choreographed global scale, geometric rhythm of containers/fleets, and effortless movement across time zones.\n* **Sub-Types:** *Automated Fulfillment & Robotics Warehouse* • *Maritime Container Port Aerial* • *Air Cargo & Aviation Dawn* • *Last-Mile Electric Fleet*.\n* **Exact Prompt Terms:** `\"elevated 45-degree golden-hour aerial establishing shot of an orderly modern maritime container terminal, crisp rhythmic geometric grid of vessels and gantry cranes, long warm morning shadows stretching across calm harbor water, 50mm lens at T8 deep clarity\"`."
+            },
+            {
+              "level": 2,
+              "title": "07. Energy, CleanTech, Renewables & Climate",
+              "concept": "Monumental harmony between clean modern engineering and unspoiled natural landscapes.",
+              "prompts": [
+                "sweeping 2.39:1 low-horizon architectural wide shot of sleek matte-white offshore wind turbines rising cleanly from calm misty dawn water, 80:20 sky-to-water ratio, soft 3800K sunrise rim light catching turbine blades, crisp 28mm T8 optical clarity"
+              ],
+              "markdown": "* **Visual Idea:** Monumental harmony between clean modern engineering and unspoiled natural landscapes.\n* **Sub-Types:** *Solar & Utility-Scale Wind Architecture* • *EV Charging & Battery Tech Macro* • *Green Hydrogen / Grid Infrastructure* • *Circular Sustainable Materials*.\n* **Exact Prompt Terms:** `\"sweeping 2.39:1 low-horizon architectural wide shot of sleek matte-white offshore wind turbines rising cleanly from calm misty dawn water, 80:20 sky-to-water ratio, soft 3800K sunrise rim light catching turbine blades, crisp 28mm T8 optical clarity\"`."
+            },
+            {
+              "level": 2,
+              "title": "08. Real Estate, Hospitality, Hotels & Travel",
+              "concept": "Sell **livable serenity, tactile warmth, and the feeling of arriving somewhere unforgettable**.",
+              "prompts": [
+                "architectural hospitality editorial photograph of a serene travertine and fluted-oak boutique hotel lounge at blue-hour twilight, strictly plumb 24mm tilt-shift verticals, warm 2700K sculptural table lamps glowing softly against deep cobalt exterior dusk glass"
+              ],
+              "markdown": "* **Visual Idea:** Sell **livable serenity, tactile warmth, and the feeling of arriving somewhere unforgettable**.\n* **Sub-Types:** *Luxury Boutique Hotel Interior* • *Commercial Mixed-Use Architecture* • *Residential Lifestyle Twilight* • *Destination Travel Editorial*.\n* **Exact Prompt Terms:** `\"architectural hospitality editorial photograph of a serene travertine and fluted-oak boutique hotel lounge at blue-hour twilight, strictly plumb 24mm tilt-shift verticals, warm 2700K sculptural table lamps glowing softly against deep cobalt exterior dusk glass\"`."
+            },
+            {
+              "level": 2,
+              "title": "09. Retail, FMCG, D2C & E-Commerce",
+              "concept": "Crisp SKU legibility, joyful tactile unboxing, and effortless category differentiation on crowded digital shelves.",
+              "prompts": [
+                "clean commercial e-commerce hero shot of minimalist matte pastel packaging arranged with rhythmic spacing on a warm sandstone studio surface, calibrated 5600K softbox wrap light, crisp grounded contact shadows, 85mm T5.6 full-edge sharpness"
+              ],
+              "markdown": "* **Visual Idea:** Crisp SKU legibility, joyful tactile unboxing, and effortless category differentiation on crowded digital shelves.\n* **Sub-Types:** *E-Commerce Hero Packshot* • *D2C Unboxing & Flat-Lay* • *Flagship Retail Spatial Design* • *Seasonal Campaign Series*.\n* **Exact Prompt Terms:** `\"clean commercial e-commerce hero shot of minimalist matte pastel packaging arranged with rhythmic spacing on a warm sandstone studio surface, calibrated 5600K softbox wrap light, crisp grounded contact shadows, 85mm T5.6 full-edge sharpness\"`."
+            },
+            {
+              "level": 2,
+              "title": "10. Media, Gaming, Sports & Live Entertainment",
+              "concept": "High kinetic stakes, sweat/adrenaline realism, dramatic rim-lit silhouettes, and bold iconic poster geometry.",
+              "prompts": [
+                "high-contrast athletic action close-up in 16:9, low 24mm upward pitch capturing a sprinter exploding from starting blocks through backlit stadium mist, 1/1000s crisp shutter freezing flying track grit, dual 135-degree stadium rim lights carving athletic silhouette"
+              ],
+              "markdown": "* **Visual Idea:** High kinetic stakes, sweat/adrenaline realism, dramatic rim-lit silhouettes, and bold iconic poster geometry.\n* **Sub-Types:** *Athletic Sportswear Action* • *Esports / Broadcast Studio* • *Concert & Live Stage Lighting* • *Streaming Key Art & Thumbnails*.\n* **Exact Prompt Terms:** `\"high-contrast athletic action close-up in 16:9, low 24mm upward pitch capturing a sprinter exploding from starting blocks through backlit stadium mist, 1/1000s crisp shutter freezing flying track grit, dual 135-degree stadium rim lights carving athletic silhouette\"`."
+            },
+            {
+              "level": 2,
+              "title": "11. Agriculture, FoodTech & Sustainable Supply",
+              "concept": "Honest earth-to-table texture, golden morning dew, and smart precision ag-tech without sterile sci-fi coldness.",
+              "prompts": [
+                "golden-hour macro-to-wide agricultural editorial photograph showing crisp morning dew on vibrant hydroponic greens inside a sunlit glass greenhouse, 50mm T2.8 natural warmth, authentic organic color fidelity"
+              ],
+              "markdown": "* **Visual Idea:** Honest earth-to-table texture, golden morning dew, and smart precision ag-tech without sterile sci-fi coldness.\n* **Sub-Types:** *Precision Ag-Tech & Vertical Farming* • *Harvest & Farmer Documentary* • *Sustainable Ingredient Macro*.\n* **Exact Prompt Terms:** `\"golden-hour macro-to-wide agricultural editorial photograph showing crisp morning dew on vibrant hydroponic greens inside a sunlit glass greenhouse, 50mm T2.8 natural warmth, authentic organic color fidelity\"`."
+            },
+            {
+              "level": 2,
+              "title": "12. Government, Civic Infrastructure & Non-Profit / CSR",
+              "concept": "**Dignity, transparency, and authentic community impact**—documentary honesty over glossy corporate propaganda.",
+              "prompts": [
+                "honest 35mm documentary-style portrait of community workshop trainees smiling naturally in warm afternoon daylight at a clean regional skilling center, eye-level 5.5-foot peer-to-peer framing, natural 3:1 window light, zero patronizing or overly glossy staging"
+              ],
+              "markdown": "* **Visual Idea:** **Dignity, transparency, and authentic community impact**—documentary honesty over glossy corporate propaganda.\n* **Sub-Types:** *Public Infrastructure & Smart Transit* • *Community Skilling & Rural Empowerment* • *Environmental Conservation Documentary*.\n* **Exact Prompt Terms:** `\"honest 35mm documentary-style portrait of community workshop trainees smiling naturally in warm afternoon daylight at a clean regional skilling center, eye-level 5.5-foot peer-to-peer framing, natural 3:1 window light, zero patronizing or overly glossy staging\"`."
             }
           ]
         },
@@ -1828,7 +2106,9 @@
       "id": "14-creative-problem-solving",
       "number": "14",
       "title": "Creative Problem Solving",
-      "zone": "Zone C — Strategy, Ads & Continuity",
+      "zone": "Zone C — Strategy, Industries & Continuity",
+      "section_count": 9,
+      "prompt_count": 0,
       "files": [
         {
           "file": "brief-to-visual-strategy.md",
@@ -1923,7 +2203,9 @@
       "id": "15-consistency-continuity",
       "number": "15",
       "title": "Consistency & ControlNet",
-      "zone": "Zone C — Strategy, Ads & Continuity",
+      "zone": "Zone C — Strategy, Industries & Continuity",
+      "section_count": 7,
+      "prompt_count": 3,
       "files": [
         {
           "file": "locks-and-controlnet.md",

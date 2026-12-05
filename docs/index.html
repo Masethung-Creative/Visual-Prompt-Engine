@@ -172,8 +172,10 @@
       document.getElementById("version-badge").textContent = "v" + CATALOG.version;
       document.getElementById("stats-bar").innerHTML = `
         <div class="stat-pill"><strong>${s.pillars}</strong> Pillars (${s.pillar_files} files)</div>
+        <div class="stat-pill"><strong>${s.sections || 0}</strong> Categories &amp; Sub-Types</div>
+        <div class="stat-pill"><strong>${s.prompt_terms || 0}</strong> Copyable Prompt Terms</div>
         <div class="stat-pill"><strong>${s.modes}</strong> Modes</div>
-        <div class="stat-pill"><strong>${s.dictionary_entries}</strong> Emotion/Intent Mappings</div>
+        <div class="stat-pill"><strong>${s.dictionary_entries}</strong> Telemetry Mappings</div>
         <div class="stat-pill"><strong>${s.examples}</strong> Worked Examples</div>
         <div class="stat-pill"><a href="${esc(CATALOG.repository)}" target="_blank" rel="noopener">GitHub Repo &rarr;</a></div>
       `;
@@ -215,7 +217,8 @@
         ${items.map(p => `
           <button class="pillar-btn ${p.id === pillar.id ? "active" : ""}" data-pillar="${esc(p.id)}">
             <span class="pillar-num">${esc(p.number)}</span>
-            <span>${esc(p.title)}</span>
+            <span style="flex:1;">${esc(p.title)}</span>
+            <span style="font-size:0.72rem;color:#94a3b8;">${p.section_count || 0}</span>
           </button>
         `).join("")}
       `).join("");
@@ -230,7 +233,7 @@
           <aside class="sidebar">${sidebarHTML}</aside>
           <section class="content">
             <div class="card">
-              <h2>${esc(pillar.number)}. ${esc(pillar.title)}</h2>
+              <h2>${esc(pillar.number)}. ${esc(pillar.title)} <span class="badge" style="vertical-align:middle;margin-left:6px;">${pillar.files.length} files · ${pillar.section_count || 0} sections · ${pillar.prompt_count || 0} prompt terms</span></h2>
               <p class="summary">${esc(file.summary || file.title)}</p>
               ${fileTabs}
               ${file.sections.map(sec => renderSectionHTML(sec)).join("")}

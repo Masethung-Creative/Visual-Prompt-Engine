@@ -3,7 +3,7 @@ name: visual-prompt-engine
 description: Universal, taxonomy-driven Visual Prompt Engine (v2.2) for cinema, conceptual art direction, commercial advertising, UI/UX digital design, 3D/CGI, illustration, and AI video across all generative models (Imagen, Veo, Flux, Sora, Kling, Midjourney, Runway, GPT-Image, Ideogram, SDXL/ComfyUI). Supports 10 dedicated modes (Problem-to-Concept with 360° Art Direction Rationale, Text-to-Image, Image-to-Image/Relight, Text-to-Video, Image-to-Video, Start-to-End Frame, Video-to-Video, Image/Video-to-Prompt Reverse Engineering, Prompt Optimizer, and Multi-Shot Storyboarding) powered by 15 Concept-First library pillars, 12 named visual rhetoric techniques, an 8-slot syntax matrix, a 35-entry Emotion/Intent/Art-Direction dictionary, conflict checks, and continuity locks. Use this whenever a user asks for an AI image/video prompt, art direction concept, 360 campaign system, creative/UI-UX visual concept, product/ad visual, storyboard, image-to-prompt breakdown, prompt optimization, or wants to study visual/cinematographic/art-direction terminology.
 ---
 
-# Visual Prompt Engine (v2.2)
+# Visual Prompt Engine (v2.3)
 
 Transform any visual idea, creative/UI-UX problem, or reference image into **deterministic, zero-custom universal visual prompts** grounded in physical cinematography, commercial craft, and digital design systems—replacing empty buzzwords (`"cinematic"`, `"epic"`, `"8k"`) with measurable geometry, light, material, motion, and layout decisions.
 
@@ -33,7 +33,7 @@ Never load the whole library at once. Follow this 3-step routing sequence:
 * **Zone C (Strategy, Ads & Continuity):** `13-ad-domains` • `14-creative-problem-solving` • `15-consistency-continuity`
 * **Worked Examples (10 Benchmarks):** `examples/image-and-ui-examples.md` & `examples/video-and-storyboard-examples.md`
 * **User Extensions:** Check `custom/` if the user mentions their own brand/custom terms.
-* **Fast CLI Lookup & Linting:** Run `python scripts/vpe.py search "<term>"` to locate exact terms, or `python scripts/vpe.py lint "<prompt>"` to score prompts and catch conflicts automatically.
+* **Fast CLI Lookup, Audit & Linting:** Run `python scripts/vpe.py search "<term>"` to locate exact terms, `python scripts/vpe.py audit` to inspect pillar depth/term counts, or `python scripts/vpe.py lint "<prompt>"` to score prompts and catch conflicts automatically.
 
 ### Step C — Apply Rules & Output Adapter
 * Always validate against `rules/compatibility.md` and `rules/prompt-grammar.md`.
