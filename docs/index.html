@@ -1,324 +1,539 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visual Prompt Engine — Interactive Taxonomy Explorer</title>
+  <title>Visual Prompt Engine — Node-Based Taxonomy Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0b0f19;
-      --surface: #111827;
-      --surface-2: #172033;
-      --border: rgba(148, 163, 184, 0.16);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #3b82f6;
-      --accent-soft: rgba(59, 130, 246, 0.14);
-      --ok: #10b981;
-      --warn: #f59e0b;
-      --err: #ef4444;
-      --radius: 12px;
+    /* Xsenze UI Design Tokens — Dark (Default) & Light Mode */
+    :root,
+    [data-theme="light"] {
+      color-scheme: light;
+      --xz-bg: #fafafa;
+      --xz-surface: #ffffff;
+      --xz-surface-2: #f5f5f5;
+      --xz-surface-3: #e5e5e5;
+      --xz-text: #0a0a0a;
+      --xz-text-muted: #525252;
+      --xz-text-subtle: #666666;
+      --xz-border: #d4d4d4;
+      --xz-border-control: #8a8a8a;
+      --xz-border-strong: #0a0a0a;
+      --xz-accent: #171717;
+      --xz-accent-hover: #404040;
+      --xz-on-accent: #fafafa;
+      --xz-accent-soft: #f5f5f5;
+      --xz-accent-2: #ff6300;
+      --xz-accent-2-text: #a83e00;
+      --xz-accent-2-soft: #fff5eb;
+      --xz-accent-2-border: #ffcfa3;
+      --xz-dot: rgba(10, 10, 10, 0.14);
+      --xz-shadow: rgba(10, 10, 10, 0.08);
+      --xz-viz-a: #db5200;
+      --xz-viz-b: #2563eb;
+      --xz-viz-c: #16a34a;
+      --xz-viz-d: #9333ea;
+      --xz-ok: #15803d;
+      --xz-warn: #b45309;
+      --xz-err: #e11d48;
+      --xz-radius: 4px;
+      --xz-font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --xz-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
     }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --xz-bg: #0a0a0a;
+      --xz-surface: #171717;
+      --xz-surface-2: #262626;
+      --xz-surface-3: #404040;
+      --xz-text: #fafafa;
+      --xz-text-muted: #a3a3a3;
+      --xz-text-subtle: #9a9a9a;
+      --xz-border: rgba(255, 255, 255, 0.12);
+      --xz-border-control: #737373;
+      --xz-border-strong: #fafafa;
+      --xz-accent: #fafafa;
+      --xz-accent-hover: #e5e5e5;
+      --xz-on-accent: #171717;
+      --xz-accent-soft: rgba(255, 255, 255, 0.08);
+      --xz-accent-2: #ff6300;
+      --xz-accent-2-text: #ff8a33;
+      --xz-accent-2-soft: rgba(255, 99, 0, 0.16);
+      --xz-accent-2-border: rgba(255, 99, 0, 0.45);
+      --xz-dot: rgba(255, 255, 255, 0.13);
+      --xz-shadow: rgba(0, 0, 0, 0.55);
+      --xz-viz-a: #ff8a33;
+      --xz-viz-b: #60a5fa;
+      --xz-viz-c: #4ade80;
+      --xz-viz-d: #c084fc;
+      --xz-ok: #22c55e;
+      --xz-warn: #f59e0b;
+      --xz-err: #f43f5e;
+    }
+
     * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
     body {
-      margin: 0;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
+      font-family: var(--xz-font-sans);
+      background: var(--xz-bg);
+      color: var(--xz-text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(11, 15, 25, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between;
+
+    /* Sticky Xsenze Navbar */
+    .xz-navbar {
+      position: sticky; top: 0; z-index: 100;
+      min-height: 56px;
+      background: var(--xz-bg);
+      border-bottom: 1px solid var(--xz-border);
+      padding: 8px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px; justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
-    .badge { font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: #93c5fd; border: 1px solid rgba(59,130,246,0.3); }
-    .nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
-    .tab-btn {
-      background: transparent; color: var(--muted); border: 1px solid transparent;
-      padding: 7px 13px; border-radius: 8px; cursor: pointer; font-size: 0.86rem; font-weight: 500;
-      transition: all 0.15s ease;
+    .xz-brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 0.98rem; letter-spacing: -0.02em;
+      cursor: pointer;
     }
-    .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
-    .tab-btn.active { color: #fff; background: var(--accent-soft); border-color: rgba(59,130,246,0.4); }
-    .search-box {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 8px 14px; border-radius: 8px; width: 260px; max-width: 100%; font-size: 0.86rem;
+    .xz-brand-mark {
+      width: 24px; height: 24px; border-radius: var(--xz-radius);
+      background: var(--xz-accent-2); color: #0a0a0a;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--xz-font-mono); font-size: 0.72rem; font-weight: 700;
     }
-    .search-box:focus { outline: none; border-color: var(--accent); }
-    main { max-width: 1320px; margin: 0 auto; padding: 24px; }
-    .stats-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
-    .stat-pill {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 16px; font-size: 0.84rem; color: var(--muted);
+    .xz-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      min-height: 22px; padding: 0 8px;
+      background: var(--xz-surface-2); border: 1px solid var(--xz-border);
+      border-radius: var(--xz-radius); font-size: 0.72rem; font-weight: 600;
+      font-family: var(--xz-font-mono); color: var(--xz-text-muted);
     }
-    .stat-pill strong { color: var(--text); font-size: 1rem; margin-right: 4px; }
-    .layout { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
-    @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } }
-    .sidebar {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px; position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto;
+    .xz-badge--orange {
+      background: var(--xz-accent-2-soft);
+      border-color: var(--xz-accent-2-border);
+      color: var(--xz-accent-2-text);
     }
-    .zone-title { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 14px 8px 6px; font-weight: 700; }
-    .zone-title:first-child { margin-top: 2px; }
-    .pillar-btn {
-      width: 100%; text-align: left; background: transparent; border: 1px solid transparent;
-      color: var(--text); padding: 8px 10px; border-radius: 8px; cursor: pointer;
-      display: flex; align-items: center; gap: 8px; font-size: 0.85rem; margin-bottom: 2px;
+
+    .xz-nav-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .xz-tab {
+      background: transparent; color: var(--xz-text-muted);
+      border: 1px solid transparent; border-radius: var(--xz-radius);
+      padding: 6px 11px; font-family: var(--xz-font-sans);
+      font-size: 0.84rem; font-weight: 500; cursor: pointer;
+      transition: all 120ms cubic-bezier(0.25, 1, 0.5, 1);
     }
-    .pillar-btn:hover { background: rgba(255,255,255,0.04); }
-    .pillar-btn.active { background: var(--accent-soft); border-color: rgba(59,130,246,0.4); color: #bfdbfe; }
-    .pillar-num { font-family: ui-monospace, monospace; font-size: 0.74rem; color: #60a5fa; opacity: 0.9; }
-    .content { display: flex; flex-direction: column; gap: 16px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 20px;
+    .xz-tab:hover { color: var(--xz-text); background: var(--xz-surface); border-color: var(--xz-border); }
+    .xz-tab.active {
+      color: var(--xz-on-accent); background: var(--xz-accent);
+      border-color: var(--xz-accent); font-weight: 600;
     }
-    .card h2 { margin: 0 0 8px; font-size: 1.2rem; }
-    .card h3 { margin: 0 0 6px; font-size: 1rem; color: #bfdbfe; }
-    .summary { color: var(--muted); font-size: 0.9rem; margin: 0 0 14px; }
-    .file-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .file-pill {
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
-      padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; cursor: pointer;
+
+    .xz-nav-right { display: flex; align-items: center; gap: 8px; }
+    .xz-search-wrap { position: relative; display: flex; align-items: center; }
+    .xz-search {
+      height: 34px; width: 240px; max-width: 100%;
+      background: var(--xz-surface); color: var(--xz-text);
+      border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius);
+      padding: 0 54px 0 10px; font-family: var(--xz-font-sans); font-size: 0.82rem;
     }
-    .file-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .section-card {
-      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
-      padding: 15px; margin-bottom: 12px;
+    .xz-search:focus { outline: none; border-color: var(--xz-accent-2); }
+    .xz-kbd {
+      position: absolute; right: 6px; pointer-events: none;
+      font-family: var(--xz-font-mono); font-size: 0.68rem; color: var(--xz-text-muted);
+      background: var(--xz-surface-2); border: 1px solid var(--xz-border);
+      border-radius: 3px; padding: 1px 5px;
     }
-    .prompt-chip {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: rgba(11, 15, 25, 0.75); border: 1px solid rgba(59,130,246,0.28);
-      border-radius: 8px; padding: 9px 12px; margin-top: 8px; font-family: ui-monospace, monospace; font-size: 0.8rem; color: #dbeafe;
+    .xz-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 34px; padding: 0 12px;
+      background: var(--xz-surface); color: var(--xz-text);
+      border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius);
+      font-family: var(--xz-font-sans); font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; transition: all 120ms cubic-bezier(0.25, 1, 0.5, 1);
+      text-decoration: none;
     }
-    .copy-btn {
-      background: var(--accent); color: #fff; border: none; border-radius: 6px;
-      padding: 5px 10px; font-size: 0.75rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+    .xz-btn:hover { background: var(--xz-surface-2); border-color: var(--xz-border-strong); }
+    .xz-btn--primary {
+      background: var(--xz-accent); color: var(--xz-on-accent); border-color: var(--xz-accent);
     }
-    .copy-btn:hover { filter: brightness(1.1); }
-    .md-pre {
-      white-space: pre-wrap; font-family: inherit; font-size: 0.87rem; color: #cbd5e1;
-      margin: 8px 0 0; line-height: 1.6;
+    .xz-btn--primary:hover { background: var(--xz-accent-hover); }
+    .xz-btn--orange {
+      background: var(--xz-accent-2); color: #0a0a0a; border-color: var(--xz-accent-2);
     }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
-    .dict-row {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    .xz-btn--orange:hover { filter: brightness(1.08); }
+    .xz-btn--sm { min-height: 26px; padding: 0 8px; font-size: 0.72rem; }
+
+    /* Sub-header Telemetry Strip */
+    .xz-strip {
+      border-bottom: 1px solid var(--xz-border);
+      background: var(--xz-surface);
+      padding: 8px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      font-size: 0.78rem; color: var(--xz-text-muted);
     }
-    .dict-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    textarea {
-      width: 100%; min-height: 140px; background: var(--surface-2); color: var(--text);
-      border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: inherit; font-size: 0.92rem;
+    .xz-strip-stats { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .xz-strip-stats strong { color: var(--xz-text); font-family: var(--xz-font-mono); }
+    .xz-view-toggle { display: inline-flex; border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius); overflow: hidden; }
+    .xz-view-toggle button {
+      background: var(--xz-surface); color: var(--xz-text-muted); border: none;
+      padding: 4px 10px; font-family: var(--xz-font-sans); font-size: 0.75rem; font-weight: 600; cursor: pointer;
     }
-    .lint-score { font-size: 1.5rem; font-weight: 700; margin: 12px 0 8px; }
-    .issue { padding: 10px 12px; border-radius: 8px; margin-top: 8px; font-size: 0.86rem; border: 1px solid var(--border); }
-    .issue.ERROR { border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.09); }
-    .issue.WARN { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.09); }
-    .issue.INFO { border-color: rgba(59,130,246,0.4); background: rgba(59,130,246,0.08); }
-    .issue.OK { border-color: rgba(16,185,129,0.45); background: rgba(16,185,129,0.09); }
-    a { color: #60a5fa; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .empty { color: var(--muted); padding: 28px; text-align: center; }
+    .xz-view-toggle button.active { background: var(--xz-accent-2); color: #0a0a0a; }
+
+    /* Dotted Swiss Node Canvas */
+    .xz-main { padding: 18px 20px 100px; max-width: 1520px; margin: 0 auto; }
+    .node-canvas-shell {
+      position: relative;
+      background-color: var(--xz-bg);
+      background-image: radial-gradient(var(--xz-dot) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1px solid var(--xz-border);
+      border-radius: var(--xz-radius);
+      overflow: hidden;
+    }
+
+    /* Breadcrumb Path Bar inside Node Canvas */
+    .path-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 16px;
+      background: var(--xz-surface);
+      border-bottom: 1px solid var(--xz-border);
+      font-size: 0.78rem;
+    }
+    .path-trail { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: var(--xz-font-mono); }
+    .path-step {
+      padding: 2px 7px; border-radius: var(--xz-radius);
+      background: var(--xz-surface-2); border: 1px solid var(--xz-border); color: var(--xz-text);
+    }
+    .path-sep { color: var(--xz-accent-2-text); font-weight: 700; }
+    .zone-filters { display: flex; gap: 6px; flex-wrap: wrap; }
+    .zone-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 3px 9px; border-radius: var(--xz-radius);
+      border: 1px solid var(--xz-border); background: var(--xz-surface-2);
+      color: var(--xz-text-muted); font-size: 0.73rem; font-weight: 600; cursor: pointer;
+    }
+    .zone-chip.active { border-color: var(--xz-border-strong); color: var(--xz-text); background: var(--xz-surface-3); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* 4-Tier Interactive Flow Tree */
+    .flow-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: 205px 255px 290px 1fr;
+      gap: 44px;
+      padding: 22px 20px;
+      min-height: 620px;
+      align-items: start;
+    }
+    @media (max-width: 1180px) {
+      .flow-stage { grid-template-columns: 1fr 1fr; gap: 18px; }
+      .flow-svg { display: none; }
+    }
+    @media (max-width: 720px) {
+      .flow-stage { grid-template-columns: 1fr; }
+    }
+    .flow-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1;
+    }
+    .flow-col { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 8px; }
+    .col-label {
+      font-family: var(--xz-font-mono); font-size: 0.68rem; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--xz-text-muted);
+      margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between;
+    }
+
+    /* Node Cards (Xsenze crisp 4px geometry) */
+    .xnode {
+      position: relative;
+      width: 100%; text-align: left;
+      background: var(--xz-surface);
+      border: 1px solid var(--xz-border);
+      border-radius: var(--xz-radius);
+      padding: 10px 12px;
+      color: var(--xz-text);
+      cursor: pointer;
+      transition: border-color 120ms ease, transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+    }
+    .xnode:hover {
+      border-color: var(--xz-border-strong);
+      background: var(--xz-surface-2);
+    }
+    .xnode.active {
+      border-color: var(--xz-accent-2);
+      background: var(--xz-surface-2);
+      box-shadow: 4px 4px 0 var(--xz-accent-2);
+    }
+    .xnode--root {
+      border-color: var(--xz-border-strong);
+      background: var(--xz-surface);
+      padding: 14px;
+      box-shadow: 4px 4px 0 var(--xz-accent-2);
+      cursor: default;
+    }
+    .xnode-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .xnode-title { font-size: 0.84rem; font-weight: 600; line-height: 1.25; }
+    .xnode-num { font-family: var(--xz-font-mono); font-size: 0.72rem; font-weight: 700; }
+    .xnode-sub { font-size: 0.72rem; color: var(--xz-text-muted); margin-top: 4px; font-family: var(--xz-font-mono); }
+    .port-dot {
+      position: absolute; width: 8px; height: 8px; border-radius: 50%;
+      background: var(--xz-surface); border: 2px solid var(--xz-border-control);
+      top: 50%; transform: translateY(-50%);
+    }
+    .port-dot.left { left: -5px; }
+    .port-dot.right { right: -5px; }
+    .xnode.active .port-dot { border-color: var(--xz-accent-2); background: var(--xz-accent-2); }
+
+    .pillar-scroll { max-height: 580px; overflow-y: auto; padding: 2px 6px 6px 2px; display: flex; flex-direction: column; gap: 6px; }
+    .sub-scroll { max-height: 580px; overflow-y: auto; padding: 2px 6px 6px 2px; display: flex; flex-direction: column; gap: 7px; }
+
+    /* Animated SVG Bezier Connections */
+    .edge-path {
+      fill: none;
+      stroke-linecap: round;
+      transition: stroke 160ms ease, opacity 160ms ease, stroke-width 160ms ease;
+    }
+    .edge-draw {
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawEdge 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawEdge { to { stroke-dashoffset: 0; } }
+
+    /* Leaf Inspector Panel (Col 4) */
+    .leaf-panel {
+      background: var(--xz-surface);
+      border: 1px solid var(--xz-border);
+      border-radius: var(--xz-radius);
+      padding: 18px;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+    .leaf-panel h2 { margin: 0 0 6px; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .leaf-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .prompt-leaf {
+      background: var(--xz-bg);
+      border: 1px solid var(--xz-border);
+      border-left: 3px solid var(--xz-accent-2);
+      border-radius: var(--xz-radius);
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+    .prompt-leaf-text {
+      font-family: var(--xz-font-mono); font-size: 0.77rem; color: var(--xz-text);
+      line-height: 1.5; word-break: break-word;
+    }
+    .prompt-leaf-actions { display: flex; gap: 6px; margin-top: 8px; }
+    .md-body { font-size: 0.84rem; color: var(--xz-text-muted); line-height: 1.6; }
+    .md-body strong { color: var(--xz-text); }
+    .md-body ul { padding-left: 18px; margin: 6px 0; }
+    .md-body li { margin-bottom: 4px; }
+    .md-body code {
+      font-family: var(--xz-font-mono); font-size: 0.76rem;
+      background: var(--xz-surface-2); border: 1px solid var(--xz-border);
+      padding: 1px 4px; border-radius: 3px; color: var(--xz-text);
+    }
+    .md-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.78rem; }
+    .md-table th, .md-table td {
+      border: 1px solid var(--xz-border); padding: 6px 8px; text-align: left; vertical-align: top;
+    }
+    .md-table th { background: var(--xz-surface-2); color: var(--xz-text); font-weight: 600; }
+
+    /* Radial Constellation SVG View */
+    .radial-wrap { position: relative; width: 100%; min-height: 660px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; }
+    .radial-svg { width: 100%; max-width: 1120px; height: auto; display: block; }
+    .radial-node { cursor: pointer; transition: transform 150ms ease, opacity 150ms ease; transform-box: fill-box; transform-origin: center; }
+    .radial-node:hover { transform: scale(1.12); }
+    .radial-tooltip {
+      position: absolute; bottom: 16px; left: 16px; right: 16px; max-width: 560px;
+      background: var(--xz-surface); border: 1px solid var(--xz-accent-2);
+      border-radius: var(--xz-radius); padding: 10px 14px; font-size: 0.82rem;
+      box-shadow: 4px 4px 0 var(--xz-accent-2);
+    }
+
+    /* Standard Cards & Grids for Secondary Tabs */
+    .xz-card {
+      background: var(--xz-surface); border: 1px solid var(--xz-border);
+      border-radius: var(--xz-radius); padding: 18px;
+    }
+    .xz-grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 14px; }
+    .xz-textarea {
+      width: 100%; min-height: 130px; background: var(--xz-bg); color: var(--xz-text);
+      border: 1px solid var(--xz-border-control); border-radius: var(--xz-radius);
+      padding: 12px; font-family: var(--xz-font-mono); font-size: 0.84rem;
+    }
+    .xz-textarea:focus { outline: none; border-color: var(--xz-accent-2); }
+    .lint-issue {
+      padding: 10px 12px; border-radius: var(--xz-radius); margin-top: 8px;
+      border: 1px solid var(--xz-border); background: var(--xz-surface-2); font-size: 0.83rem;
+    }
+    .lint-issue.ERROR { border-left: 3px solid var(--xz-err); }
+    .lint-issue.WARN { border-left: 3px solid var(--xz-warn); }
+    .lint-issue.INFO { border-left: 3px solid var(--xz-viz-b); }
+    .lint-issue.OK { border-left: 3px solid var(--xz-ok); }
+
+    /* Bottom Floating Node-to-Prompt Composer Dock */
+    .composer-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 95;
+      background: var(--xz-surface);
+      border-top: 2px solid var(--xz-accent-2);
+      padding: 10px 20px;
+      box-shadow: 0 -8px 28px var(--xz-shadow);
+      display: none;
+      align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap;
+    }
+    .composer-dock.open { display: flex; }
+    .composer-chips { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; max-height: 68px; overflow-y: auto; }
+    .composer-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--xz-surface-2); border: 1px solid var(--xz-border);
+      border-radius: var(--xz-radius); padding: 3px 8px;
+      font-family: var(--xz-font-mono); font-size: 0.72rem; max-width: 280px;
+    }
+    .composer-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .composer-chip button {
+      background: none; border: none; color: var(--xz-text-muted); cursor: pointer; font-weight: 700; padding: 0 2px;
+    }
+    .composer-chip button:hover { color: var(--xz-err); }
+    .composer-actions { display: flex; align-items: center; gap: 8px; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
+  <header class="xz-navbar">
+    <div class="xz-brand" id="brand-home">
+      <span class="xz-brand-mark">VP</span>
       <span>Visual Prompt Engine</span>
-      <span class="badge" id="version-badge">v2.1</span>
+      <span class="xz-badge xz-badge--orange" id="version-badge">v2.3.0</span>
     </div>
-    <nav class="nav-tabs" id="nav-tabs">
-      <button class="tab-btn active" data-tab="pillars">15 Pillars</button>
-      <button class="tab-btn" data-tab="modes">10 Modes</button>
-      <button class="tab-btn" data-tab="dictionary">Telemetry Dictionary</button>
-      <button class="tab-btn" data-tab="examples">10 Worked Examples</button>
-      <button class="tab-btn" data-tab="linter">Prompt Linter</button>
+
+    <nav class="xz-nav-tabs" id="nav-tabs">
+      <button class="xz-tab active" data-tab="nodemap">Node Map</button>
+      <button class="xz-tab" data-tab="modes">10 Modes</button>
+      <button class="xz-tab" data-tab="dictionary">Telemetry Dictionary</button>
+      <button class="xz-tab" data-tab="examples">10 Examples</button>
+      <button class="xz-tab" data-tab="linter">Prompt Linter</button>
     </nav>
-    <input id="search-input" class="search-box" type="search" placeholder="Search terms (choker, bento, dolly)..." />
+
+    <div class="xz-nav-right">
+      <div class="xz-search-wrap">
+        <input id="search-input" class="xz-search" type="search" placeholder="Search nodes & terms..." />
+        <span class="xz-kbd">Ctrl K</span>
+      </div>
+      <button id="theme-toggle" class="xz-btn" title="Toggle Light / Dark Theme">Light</button>
+      <a id="repo-link" class="xz-btn" href="https://github.com/Masethung-Creative/Visual-Prompt-Engine" target="_blank" rel="noopener">GitHub</a>
+    </div>
   </header>
 
-  <main>
-    <div class="stats-bar" id="stats-bar"></div>
-    <div id="view-root"><div class="empty">Loading Visual Prompt Engine taxonomy...</div></div>
+  <div class="xz-strip">
+    <div class="xz-strip-stats" id="stats-bar">Loading taxonomy telemetry...</div>
+    <div class="xz-view-toggle" id="graph-mode-toggle">
+      <button class="active" data-gmode="flow">Flow Tree</button>
+      <button data-gmode="radial">Radial Map</button>
+    </div>
+  </div>
+
+  <main class="xz-main">
+    <div id="view-root"><div class="xz-card" style="text-align:center;color:var(--xz-text-muted);">Loading Visual Prompt Engine node catalog...</div></div>
   </main>
+
+  <!-- Live Node-to-Prompt Composer Dock -->
+  <div class="composer-dock" id="composer-dock">
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="xz-badge xz-badge--orange">Prompt Composer</span>
+      <span class="xz-badge" id="composer-score">Score: --</span>
+    </div>
+    <div class="composer-chips" id="composer-chips"></div>
+    <div class="composer-actions">
+      <button class="xz-btn xz-btn--sm" id="composer-lint-btn">Inspect in Linter</button>
+      <button class="xz-btn xz-btn--orange xz-btn--sm" id="composer-copy-btn">Copy Full Prompt</button>
+      <button class="xz-btn xz-btn--sm" id="composer-clear-btn">Clear</button>
+    </div>
+  </div>
 
   <script>
     let CATALOG = null;
-    let ACTIVE_TAB = "pillars";
-    let ACTIVE_PILLAR = "01-shots";
+    let ACTIVE_TAB = "nodemap";
+    let GRAPH_MODE = "flow"; // "flow" | "radial"
+    let ZONE_FILTER = "ALL";
+    let ACTIVE_PILLAR_ID = "01-shots";
     let ACTIVE_FILE_IDX = 0;
+    let ACTIVE_SEC_IDX = 0;
     let QUERY = "";
+    let COMPOSER = [];
 
+    const ZONE_COLORS = {
+      "Zone A — Cinema & Motion Core": "var(--xz-viz-a)",
+      "Zone B — Craft & Digital Design": "var(--xz-viz-b)",
+      "Zone C — Strategy, Industries & Continuity": "var(--xz-viz-c)",
+    };
+
+    function zoneColor(zone) { return ZONE_COLORS[zone] || "var(--xz-viz-a)"; }
     function esc(s) {
       return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
     }
 
+    /* Clean lightweight markdown-to-HTML formatter for Term Cards */
+    function renderMd(md) {
+      if (!md) return "";
+      const lines = md.split("\n");
+      let html = "", inList = false, inTable = false, tableHeaderDone = false;
+      const inline = s => esc(s)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) {
+          if (inList) { html += "</ul>"; inList = false; }
+          if (inTable) { html += "</tbody></table>"; inTable = false; tableHeaderDone = false; }
+          continue;
+        }
+        if (line.startsWith("|") && line.endsWith("|")) {
+          if (inList) { html += "</ul>"; inList = false; }
+          const cells = line.slice(1, -1).split("|").map(c => c.trim());
+          if (cells.every(c => /^:?-{2,}:?$/.test(c))) continue;
+          if (!inTable) {
+            html += '<table class="md-table"><thead><tr>' + cells.map(c => `<th>${inline(c)}</th>`).join("") + "</tr></thead><tbody>";
+            inTable = true; tableHeaderDone = true;
+          } else {
+            html += "<tr>" + cells.map(c => `<td>${inline(c)}</td>`).join("") + "</tr>";
+          }
+          continue;
+        }
+        if (inTable) { html += "</tbody></table>"; inTable = false; tableHeaderDone = false; }
+        if (/^(\*|-|\d+\.)\s+/.test(line)) {
+          if (!inList) { html += "<ul>"; inList = true; }
+          html += `<li>${inline(line.replace(/^(\*|-|\d+\.)\s+/, ""))}</li>`;
+        } else {
+          if (inList) { html += "</ul>"; inList = false; }
+          if (line.startsWith(">")) {
+            html += `<p style="border-left:2px solid var(--xz-accent-2);padding-left:10px;color:var(--xz-text);margin:6px 0;">${inline(line.replace(/^>\s*/, ""))}</p>`;
+          } else {
+            html += `<p style="margin:6px 0;">${inline(line)}</p>`;
+          }
+        }
+      }
+      if (inList) html += "</ul>";
+      if (inTable) html += "</tbody></table>";
+      return html;
+    }
+
     function copyText(text, btn) {
       navigator.clipboard.writeText(text).then(() => {
+        if (!btn) return;
         const orig = btn.textContent;
         btn.textContent = "Copied!";
-        setTimeout(() => { btn.textContent = orig; }, 1100);
+        setTimeout(() => { btn.textContent = orig; }, 1000);
       });
     }
 
-    function renderStats() {
-      if (!CATALOG) return;
-      const s = CATALOG.stats;
-      document.getElementById("version-badge").textContent = "v" + CATALOG.version;
-      document.getElementById("stats-bar").innerHTML = `
-        <div class="stat-pill"><strong>${s.pillars}</strong> Pillars (${s.pillar_files} files)</div>
-        <div class="stat-pill"><strong>${s.sections || 0}</strong> Categories &amp; Sub-Types</div>
-        <div class="stat-pill"><strong>${s.prompt_terms || 0}</strong> Copyable Prompt Terms</div>
-        <div class="stat-pill"><strong>${s.modes}</strong> Modes</div>
-        <div class="stat-pill"><strong>${s.dictionary_entries}</strong> Telemetry Mappings</div>
-        <div class="stat-pill"><strong>${s.examples}</strong> Worked Examples</div>
-        <div class="stat-pill"><a href="${esc(CATALOG.repository)}" target="_blank" rel="noopener">GitHub Repo &rarr;</a></div>
-      `;
-    }
-
-    function renderPillars() {
-      const root = document.getElementById("view-root");
-      if (QUERY) {
-        const q = QUERY.toLowerCase();
-        const matches = [];
-        CATALOG.pillars.forEach(p => {
-          p.files.forEach(f => {
-            f.sections.forEach(sec => {
-              const hay = (p.title + " " + sec.title + " " + sec.markdown).toLowerCase();
-              if (hay.includes(q)) matches.push({ pillar: p, file: f, sec });
-            });
-          });
-        });
-        if (!matches.length) {
-          root.innerHTML = `<div class="card empty">No matching taxonomy terms found for "<strong>${esc(QUERY)}</strong>".</div>`;
-          return;
-        }
-        root.innerHTML = `<div class="card"><h2>Search Results (${matches.length})</h2>` + matches.slice(0, 40).map(m => renderSectionHTML(m.sec, `${m.pillar.number}. ${m.pillar.title} · ${m.file.file}`)).join("") + `</div>`;
-        bindCopyButtons();
-        return;
-      }
-
-      const zones = {};
-      CATALOG.pillars.forEach(p => {
-        if (!zones[p.zone]) zones[p.zone] = [];
-        zones[p.zone].push(p);
-      });
-
-      const pillar = CATALOG.pillars.find(p => p.id === ACTIVE_PILLAR) || CATALOG.pillars[0];
-      const file = pillar.files[ACTIVE_FILE_IDX] || pillar.files[0];
-
-      const sidebarHTML = Object.entries(zones).map(([zone, items]) => `
-        <div class="zone-title">${esc(zone)}</div>
-        ${items.map(p => `
-          <button class="pillar-btn ${p.id === pillar.id ? "active" : ""}" data-pillar="${esc(p.id)}">
-            <span class="pillar-num">${esc(p.number)}</span>
-            <span style="flex:1;">${esc(p.title)}</span>
-            <span style="font-size:0.72rem;color:#94a3b8;">${p.section_count || 0}</span>
-          </button>
-        `).join("")}
-      `).join("");
-
-      const fileTabs = pillar.files.length > 1 ? `
-        <div class="file-pills">
-          ${pillar.files.map((f, i) => `<button class="file-pill ${i === ACTIVE_FILE_IDX ? "active" : ""}" data-file-idx="${i}">${esc(f.file)}</button>`).join("")}
-        </div>` : "";
-
-      root.innerHTML = `
-        <div class="layout">
-          <aside class="sidebar">${sidebarHTML}</aside>
-          <section class="content">
-            <div class="card">
-              <h2>${esc(pillar.number)}. ${esc(pillar.title)} <span class="badge" style="vertical-align:middle;margin-left:6px;">${pillar.files.length} files · ${pillar.section_count || 0} sections · ${pillar.prompt_count || 0} prompt terms</span></h2>
-              <p class="summary">${esc(file.summary || file.title)}</p>
-              ${fileTabs}
-              ${file.sections.map(sec => renderSectionHTML(sec)).join("")}
-            </div>
-          </section>
-        </div>
-      `;
-
-      root.querySelectorAll("[data-pillar]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          ACTIVE_PILLAR = btn.dataset.pillar;
-          ACTIVE_FILE_IDX = 0;
-          render();
-        });
-      });
-      root.querySelectorAll("[data-file-idx]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          ACTIVE_FILE_IDX = Number(btn.dataset.fileIdx);
-          render();
-        });
-      });
-      bindCopyButtons();
-    }
-
-    function renderSectionHTML(sec, subtitle) {
-      const prompts = (sec.prompts || []).map(p => `
-        <div class="prompt-chip">
-          <span>"${esc(p)}"</span>
-          <button class="copy-btn" data-copy="${esc(p)}">Copy Term</button>
-        </div>
-      `).join("");
-      return `
-        <div class="section-card">
-          ${subtitle ? `<div style="font-size:0.75rem;color:#60a5fa;margin-bottom:4px;">${esc(subtitle)}</div>` : ""}
-          <h3>${esc(sec.title)}</h3>
-          ${prompts}
-          <details style="margin-top:10px;">
-            <summary style="cursor:pointer;font-size:0.82rem;color:#94a3b8;">Read full depth & specs</summary>
-            <div class="md-pre">${esc(sec.markdown)}</div>
-          </details>
-        </div>
-      `;
-    }
-
-    function renderModes() {
-      const q = QUERY.toLowerCase();
-      const items = CATALOG.modes.filter(m => !q || (m.title + m.use_when + m.markdown).toLowerCase().includes(q));
-      document.getElementById("view-root").innerHTML = `<div class="grid-2">` + items.map(m => `
-        <div class="card">
-          <h3>${esc(m.title)}</h3>
-          <p class="summary">${esc(m.use_when)}</p>
-          <details>
-            <summary style="cursor:pointer;font-size:0.82rem;color:#93c5fd;">Open workflow steps</summary>
-            <div class="md-pre">${esc(m.markdown)}</div>
-          </details>
-        </div>
-      `).join("") + `</div>`;
-    }
-
-    function renderDictionary() {
-      const q = QUERY.toLowerCase();
-      const items = CATALOG.dictionary.filter(d => !q || (d.intent + d.telemetry).toLowerCase().includes(q));
-      document.getElementById("view-root").innerHTML = `<div class="grid-2">` + items.map(d => `
-        <div class="dict-row">
-          <div class="dict-head">
-            <strong>#${esc(d.id)} · ${esc(d.intent)}</strong>
-            <button class="copy-btn" data-copy="${esc(d.telemetry)}">Copy Telemetry</button>
-          </div>
-          <div style="font-size:0.84rem;color:#cbd5e1;">${esc(d.telemetry)}</div>
-        </div>
-      `).join("") + `</div>`;
-      bindCopyButtons();
-    }
-
-    function renderExamples() {
-      const q = QUERY.toLowerCase();
-      const items = CATALOG.examples.filter(e => !q || (e.title + e.markdown).toLowerCase().includes(q));
-      document.getElementById("view-root").innerHTML = `<div class="content">` + items.map(e => `
-        <div class="card">
-          <h3>${esc(e.title)}</h3>
-          <div class="md-pre">${esc(e.markdown)}</div>
-        </div>
-      `).join("") + `</div>`;
-    }
-
+    /* Prompt Linter (shared by Linter tab + Composer dock) */
     function runBrowserLint(prompt) {
       const low = prompt.toLowerCase();
       const words = prompt.trim() ? prompt.trim().split(/\s+/).length : 0;
@@ -328,15 +543,15 @@
       const foundBuzz = buzz.filter(b => new RegExp("\\b" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(low));
       if (foundBuzz.length) {
         score -= Math.min(25, foundBuzz.length * 6);
-        issues.push({ sev:"WARN", msg:`Empty buzzwords: ${foundBuzz.join(", ")}`, fix:"Replace hype adjectives with concrete lens mm, lighting ratio, and material micro-textures." });
+        issues.push({ sev:"WARN", msg:`Empty buzzwords: ${foundBuzz.join(", ")}`, fix:"Replace hype adjectives with measurable lens mm, lighting ratio, and material micro-textures." });
       }
       const conflicts = [
         ["Macro + Extreme Wide", /\b(macro|1[:\-]to[:\-]1|ecu)\b/, /\b(extreme wide|ews|aerial vista)\b/, "Pick either tight macro or wide environmental scale."],
-        ["T1.4 Shallow Bokeh + Everything Sharp", /\b(t1\.4|f\/1\.4|shallow bokeh|razor[- ]thin focus)\b/, /\b(everything sharp|deep focus|t11|t16)\b/, "Choose shallow isolation or deep focus (or use a split-diopter)."],
+        ["T1.4 Shallow Bokeh + Everything Sharp", /\b(t1\.4|f\/1\.4|shallow bokeh|razor[- ]thin focus)\b/, /\b(everything sharp|deep focus|t11|t16)\b/, "Choose shallow isolation or deep focus (or a split-diopter)."],
         ["Ultra-Wide 14mm-18mm + Flattering Glamour Portrait", /\b(12mm|14mm|16mm|18mm)\b/, /\b(flattering portrait|glamour|beauty close[- ]?up)\b/, "Use 65-105mm for flattering portraits."],
         ["High-Key + Noir Chiaroscuro", /\b(high[- ]key|1:1|2:1|shadowless)\b/, /\b(noir|chiaroscuro|16:1|deep shadows)\b/, "Commit to either high-key or low-key contrast."],
         ["Cold Fluorescent + Food Appetite", /\b(4300k|4500k|fluorescent)\b/, /\b(food|espresso|burger|appetizing|culinary)\b/, "Use warm 3200K-5200K + 3/4 backlight for food."],
-        ["Low Angle + Looking Down", /\b(low[- ]angle|upward pitch|ankle[- ]height)\b/, /\b(looking down|high[- ]angle|top[- ]down|overhead)\b/, "Pick one vertical pitch direction."],
+        ["Low Angle + Looking Down", /\b(low[- ]angle|upward pitch|ankle[- ]height)\b/, /\b(looking down|high[- ]angle|top[- ]down|overhead)\b/, "Pick one vertical pitch vector."],
         ["Banned Joint Cut-Line", /\b(cropped at (the )?(knees?|ankles?|wrists?|elbows?|chin))\b/, /.*/, "Move crop to mid-calf, mid-thigh, waist, sternum, or collarbone."]
       ];
       conflicts.forEach(([name, a, b, fix]) => {
@@ -352,19 +567,469 @@
       const missing = slots.filter(([, re]) => !re.test(low)).map(([n]) => n);
       if (missing.length) {
         score -= Math.min(30, missing.length * 6);
-        issues.push({ sev:"INFO", msg:`Missing slots: ${missing.join(", ")}`, fix:"Lock missing slots so the AI doesn't fall back to flat defaults." });
+        issues.push({ sev:"INFO", msg:`Missing slots: ${missing.join(", ")}`, fix:"Add nodes from missing pillars for director-grade completeness." });
       }
-      if (words < 18) { score -= 12; issues.push({ sev:"INFO", msg:`Prompt is very short (${words} words)`, fix:"Aim for 60-180 words of physical geometry, light, and surface craft." }); }
-      score = Math.max(0, score);
-      return { score, words, issues };
+      if (words < 18) { score -= 12; issues.push({ sev:"INFO", msg:`Short prompt (${words} words)`, fix:"Combine 3-5 connected nodes across framing, light, material, and optics." }); }
+      return { score: Math.max(0, score), words, issues };
     }
 
-    function renderLinter() {
+    function addToComposer(term) {
+      if (!COMPOSER.includes(term)) COMPOSER.push(term);
+      renderComposer();
+    }
+
+    function renderComposer() {
+      const dock = document.getElementById("composer-dock");
+      if (!COMPOSER.length) { dock.classList.remove("open"); return; }
+      dock.classList.add("open");
+      const full = COMPOSER.join(", ");
+      const res = runBrowserLint(full);
+      const badge = document.getElementById("composer-score");
+      badge.textContent = `Lint: ${res.score}/100 · ${res.words}w`;
+      badge.style.color = res.score >= 85 ? "var(--xz-ok)" : res.score >= 60 ? "var(--xz-warn)" : "var(--xz-err)";
+      document.getElementById("composer-chips").innerHTML = COMPOSER.map((t, i) => `
+        <div class="composer-chip" title="${esc(t)}">
+          <span>${esc(t)}</span>
+          <button data-rm-comp="${i}" title="Remove">&times;</button>
+        </div>
+      `).join("");
+      document.querySelectorAll("[data-rm-comp]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          COMPOSER.splice(Number(btn.dataset.rmComp), 1);
+          renderComposer();
+        });
+      });
+    }
+
+    function renderStats() {
+      if (!CATALOG) return;
+      const s = CATALOG.stats;
+      document.getElementById("version-badge").textContent = "v" + CATALOG.version;
+      document.getElementById("repo-link").href = CATALOG.repository;
+      document.getElementById("stats-bar").innerHTML = `
+        <span><strong>${s.pillars}</strong> Pillars</span>
+        <span><strong>${s.pillar_files}</strong> Files</span>
+        <span><strong>${s.sections || 0}</strong> Connected Nodes</span>
+        <span><strong>${s.prompt_terms || 0}</strong> Prompt Terms</span>
+        <span><strong>${s.modes}</strong> Modes</span>
+        <span><strong>${s.dictionary_entries}</strong> Telemetry Entries</span>
+      `;
+    }
+
+    /* Draw Smooth Cubic Bezier SVG Connections Between Active 4-Tier Columns */
+    function drawFlowEdges() {
+      const stage = document.getElementById("flow-stage");
+      const svg = document.getElementById("flow-svg");
+      if (!stage || !svg) return;
+      const sRect = stage.getBoundingClientRect();
+      if (sRect.width < 100) return;
+      svg.setAttribute("viewBox", `0 0 ${sRect.width} ${sRect.height}`);
+
+      const paths = [];
+      const cubic = (x1, y1, x2, y2) => {
+        const dx = Math.max(36, (x2 - x1) * 0.52);
+        return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      };
+      const anchor = (el, side) => {
+        const r = el.getBoundingClientRect();
+        return {
+          x: (side === "right" ? r.right : r.left) - sRect.left,
+          y: (r.top + r.height / 2) - sRect.top,
+        };
+      };
+
+      const rootEl = stage.querySelector("[data-node-root]");
+      const activePillarEl = stage.querySelector(".xnode[data-pillar].active");
+      const activeSecEl = stage.querySelector(".xnode[data-sec].active");
+      const leafPanel = stage.querySelector("[data-leaf-panel]");
+      const pillar = CATALOG.pillars.find(p => p.id === ACTIVE_PILLAR_ID) || CATALOG.pillars[0];
+      const activeColor = zoneColor(pillar.zone);
+
+      /* 1. Root -> Visible Pillar Nodes */
+      if (rootEl) {
+        const p1 = anchor(rootEl, "right");
+        stage.querySelectorAll(".xnode[data-pillar]").forEach(el => {
+          const isAct = el.classList.contains("active");
+          const p2 = anchor(el, "left");
+          const col = el.dataset.zcolor || "var(--xz-viz-a)";
+          paths.push(`<path class="edge-path ${isAct ? "edge-draw" : ""}" d="${cubic(p1.x, p1.y, p2.x, p2.y)}" stroke="${isAct ? col : "var(--xz-border-control)"}" stroke-width="${isAct ? 2.4 : 1.1}" opacity="${isAct ? 0.95 : 0.25}" />`);
+        });
+      }
+
+      /* 2. Active Pillar -> Visible Section/Sub-Type Nodes */
+      if (activePillarEl) {
+        const p1 = anchor(activePillarEl, "right");
+        stage.querySelectorAll(".xnode[data-sec]").forEach(el => {
+          const isAct = el.classList.contains("active");
+          const p2 = anchor(el, "left");
+          paths.push(`<path class="edge-path edge-draw" d="${cubic(p1.x, p1.y, p2.x, p2.y)}" stroke="${isAct ? "var(--xz-accent-2)" : activeColor}" stroke-width="${isAct ? 2.5 : 1.25}" opacity="${isAct ? 1 : 0.35}" />`);
+        });
+      }
+
+      /* 3. Active Section -> Leaf Inspector Panel */
+      if (activeSecEl && leafPanel) {
+        const p1 = anchor(activeSecEl, "right");
+        const r = leafPanel.getBoundingClientRect();
+        const p2 = { x: r.left - sRect.left, y: Math.min(Math.max(p1.y, r.top - sRect.top + 36), r.bottom - sRect.top - 36) };
+        paths.push(`<path class="edge-path edge-draw" d="${cubic(p1.x, p1.y, p2.x, p2.y)}" stroke="var(--xz-accent-2)" stroke-width="2.6" opacity="0.98" />`);
+      }
+
+      svg.innerHTML = paths.join("");
+    }
+
+    function renderFlowTree() {
+      const root = document.getElementById("view-root");
+      const visiblePillars = CATALOG.pillars.filter(p => ZONE_FILTER === "ALL" || p.zone === ZONE_FILTER);
+      let pillar = visiblePillars.find(p => p.id === ACTIVE_PILLAR_ID) || visiblePillars[0];
+      ACTIVE_PILLAR_ID = pillar.id;
+      const file = pillar.files[ACTIVE_FILE_IDX] || pillar.files[0];
+      if (!pillar.files[ACTIVE_FILE_IDX]) ACTIVE_FILE_IDX = 0;
+      const sec = file.sections[ACTIVE_SEC_IDX] || file.sections[0];
+      if (!file.sections[ACTIVE_SEC_IDX]) ACTIVE_SEC_IDX = 0;
+
+      const zones = [...new Set(CATALOG.pillars.map(p => p.zone))];
+
+      const filePills = pillar.files.length > 1 ? `
+        <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px;">
+          ${pillar.files.map((f, idx) => `
+            <button class="zone-chip ${idx === ACTIVE_FILE_IDX ? "active" : ""}" data-file-idx="${idx}" style="font-family:var(--xz-font-mono);font-size:0.7rem;">
+              ${esc(f.file.replace(".md",""))} (${f.sections.length})
+            </button>
+          `).join("")}
+        </div>` : "";
+
+      const promptLeavesHTML = (sec && sec.prompts && sec.prompts.length) ? `
+        <div style="margin:12px 0;">
+          <div class="col-label" style="margin-bottom:6px;"><span>Level 3 · Copyable Prompt Leaves (${sec.prompts.length})</span></div>
+          ${sec.prompts.map((p, idx) => `
+            <div class="prompt-leaf">
+              <div class="prompt-leaf-text">"${esc(p)}"</div>
+              <div class="prompt-leaf-actions">
+                <button class="xz-btn xz-btn--primary xz-btn--sm" data-copy="${esc(p)}">Copy Term</button>
+                <button class="xz-btn xz-btn--orange xz-btn--sm" data-add="${esc(p)}">+ Add to Composer</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>` : "";
+
+      root.innerHTML = `
+        <div class="node-canvas-shell">
+          <div class="path-bar">
+            <div class="path-trail">
+              <span class="path-step">VPE v${esc(CATALOG.version)}</span>
+              <span class="path-sep">&rarr;</span>
+              <span class="path-step" style="border-color:${zoneColor(pillar.zone)};">${esc(pillar.number)}. ${esc(pillar.title)}</span>
+              <span class="path-sep">&rarr;</span>
+              <span class="path-step">${esc(file.file.replace(".md",""))}</span>
+              ${sec ? `<span class="path-sep">&rarr;</span><span class="path-step" style="border-color:var(--xz-accent-2);color:var(--xz-accent-2-text);">${esc(sec.title)}</span>` : ""}
+            </div>
+            <div class="zone-filters">
+              <button class="zone-chip ${ZONE_FILTER === "ALL" ? "active" : ""}" data-zfilter="ALL">All Zones (15)</button>
+              ${zones.map(z => `
+                <button class="zone-chip ${ZONE_FILTER === z ? "active" : ""}" data-zfilter="${esc(z)}">
+                  <span class="dot" style="background:${zoneColor(z)};"></span>${esc(z.split("—")[0].trim())}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="flow-stage" id="flow-stage">
+            <svg class="flow-svg" id="flow-svg"></svg>
+
+            <!-- Col 1: Root Engine Hub -->
+            <div class="flow-col">
+              <div class="col-label"><span>Level 0 · Engine Root</span></div>
+              <div class="xnode xnode--root" data-node-root>
+                <span class="port-dot right"></span>
+                <div style="font-family:var(--xz-font-mono);font-size:0.7rem;color:var(--xz-accent-2-text);margin-bottom:4px;">TAXONOMY GRAPH</div>
+                <div style="font-size:1rem;font-weight:700;letter-spacing:-0.02em;">Visual Prompt Engine</div>
+                <div class="xnode-sub" style="margin-top:8px;">
+                  15 Pillars · ${CATALOG.stats.pillar_files} Files<br/>
+                  ${CATALOG.stats.sections} Categories &amp; Sub-Types<br/>
+                  ${CATALOG.stats.prompt_terms} Prompt Leaves
+                </div>
+                <div style="margin-top:12px;display:flex;flex-direction:column;gap:5px;font-size:0.73rem;">
+                  <div><span class="dot" style="background:var(--xz-viz-a);margin-right:6px;"></span>Zone A: Cinema &amp; Motion</div>
+                  <div><span class="dot" style="background:var(--xz-viz-b);margin-right:6px;"></span>Zone B: Craft &amp; UI/UX</div>
+                  <div><span class="dot" style="background:var(--xz-viz-c);margin-right:6px;"></span>Zone C: Industries &amp; Strategy</div>
+                </div>
+              </div>
+              <div class="xz-card" style="padding:12px;font-size:0.76rem;color:var(--xz-text-muted);margin-top:6px;">
+                <strong style="color:var(--xz-text);display:block;margin-bottom:4px;">How to Read the Graph</strong>
+                Click any <strong>Pillar</strong> &rarr; drill into its <strong>Sub-Type Nodes</strong> &rarr; click <strong>+ Add to Composer</strong> to chain terms across pillars into one linted prompt.
+              </div>
+            </div>
+
+            <!-- Col 2: 15 Pillar Nodes -->
+            <div class="flow-col">
+              <div class="col-label"><span>Level 1 · Pillars</span><span>${visiblePillars.length}</span></div>
+              <div class="pillar-scroll" id="pillar-scroll">
+                ${visiblePillars.map(p => `
+                  <button class="xnode ${p.id === pillar.id ? "active" : ""}" data-pillar="${esc(p.id)}" data-zcolor="${zoneColor(p.zone)}">
+                    <span class="port-dot left"></span>
+                    <span class="port-dot right"></span>
+                    <div class="xnode-head">
+                      <span class="xnode-title"><span class="dot" style="background:${zoneColor(p.zone)};margin-right:6px;"></span>${esc(p.title)}</span>
+                      <span class="xnode-num" style="color:${zoneColor(p.zone)};">${esc(p.number)}</span>
+                    </div>
+                    <div class="xnode-sub">${p.files.length} files · ${p.section_count} nodes · ${p.prompt_count} prompts</div>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Col 3: Category / Sub-Type Nodes -->
+            <div class="flow-col">
+              <div class="col-label"><span>Level 2 · Categories &amp; Sub-Types</span><span>${file.sections.length}</span></div>
+              ${filePills}
+              <div class="sub-scroll" id="sub-scroll">
+                ${file.sections.map((s, idx) => `
+                  <button class="xnode ${idx === ACTIVE_SEC_IDX ? "active" : ""}" data-sec="${idx}">
+                    <span class="port-dot left"></span>
+                    <span class="port-dot right"></span>
+                    <div class="xnode-head">
+                      <span class="xnode-title">${esc(s.title)}</span>
+                      <span class="xz-badge" style="min-height:18px;padding:0 5px;font-size:0.66rem;">${(s.prompts || []).length}p</span>
+                    </div>
+                    ${s.concept ? `<div class="xnode-sub" style="font-family:var(--xz-font-sans);margin-top:4px;">${esc(s.concept.slice(0, 82))}${s.concept.length > 82 ? "..." : ""}</div>` : ""}
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <!-- Col 4: Level 3 Leaf Inspector -->
+            <div class="flow-col">
+              <div class="col-label"><span>Level 3 · Concept &amp; Prompt Inspector</span><span>${esc(file.path)}</span></div>
+              <div class="leaf-panel" data-leaf-panel>
+                ${sec ? `
+                  <div class="leaf-meta">
+                    <span class="xz-badge xz-badge--orange">${esc(pillar.number)}. ${esc(pillar.title)}</span>
+                    <span class="xz-badge">${esc(file.file)}</span>
+                    <span class="xz-badge">${(sec.prompts || []).length} Prompt Terms</span>
+                  </div>
+                  <h2>${esc(sec.title)}</h2>
+                  ${promptLeavesHTML}
+                  <div class="md-body">${renderMd(sec.markdown)}</div>
+                ` : `<div style="color:var(--xz-text-muted);">Select a node to inspect its concept and prompt leaves.</div>`}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      /* Bind Events */
+      root.querySelectorAll("[data-zfilter]").forEach(btn => {
+        btn.addEventListener("click", () => { ZONE_FILTER = btn.dataset.zfilter; ACTIVE_FILE_IDX = 0; ACTIVE_SEC_IDX = 0; render(); });
+      });
+      root.querySelectorAll("[data-pillar]").forEach(btn => {
+        btn.addEventListener("click", () => { ACTIVE_PILLAR_ID = btn.dataset.pillar; ACTIVE_FILE_IDX = 0; ACTIVE_SEC_IDX = 0; render(); });
+      });
+      root.querySelectorAll("[data-file-idx]").forEach(btn => {
+        btn.addEventListener("click", () => { ACTIVE_FILE_IDX = Number(btn.dataset.fileIdx); ACTIVE_SEC_IDX = 0; render(); });
+      });
+      root.querySelectorAll("[data-sec]").forEach(btn => {
+        btn.addEventListener("click", () => { ACTIVE_SEC_IDX = Number(btn.dataset.sec); render(); });
+      });
+      bindActionButtons();
+
+      const pScroll = document.getElementById("pillar-scroll");
+      const sScroll = document.getElementById("sub-scroll");
+      if (pScroll) pScroll.addEventListener("scroll", () => requestAnimationFrame(drawFlowEdges));
+      if (sScroll) sScroll.addEventListener("scroll", () => requestAnimationFrame(drawFlowEdges));
+      requestAnimationFrame(drawFlowEdges);
+    }
+
+    /* Concentric Radial SVG Constellation Overview */
+    function renderRadialMap() {
+      const root = document.getElementById("view-root");
+      const cx = 560, cy = 350;
+      const rPillar = 195, rFile = 300;
+      const pillars = CATALOG.pillars;
+      const edges = [], nodes = [];
+
+      pillars.forEach((p, i) => {
+        const ang = (i / pillars.length) * Math.PI * 2 - Math.PI / 2;
+        const px = cx + Math.cos(ang) * rPillar;
+        const py = cy + Math.sin(ang) * rPillar;
+        const col = zoneColor(p.zone);
+        const isAct = p.id === ACTIVE_PILLAR_ID;
+
+        /* Curved Bezier from center to Pillar */
+        const c1x = cx + Math.cos(ang - 0.14) * (rPillar * 0.52);
+        const c1y = cy + Math.sin(ang - 0.14) * (rPillar * 0.52);
+        edges.push(`<path class="edge-path edge-draw" d="M ${cx} ${cy} Q ${c1x.toFixed(1)} ${c1y.toFixed(1)} ${px.toFixed(1)} ${py.toFixed(1)}" stroke="${col}" stroke-width="${isAct ? 2.8 : 1.5}" opacity="${isAct ? 0.95 : 0.45}" />`);
+
+        /* Branch out to Pillar's File Leaves */
+        const fCount = p.files.length;
+        p.files.forEach((f, fi) => {
+          const spread = fCount === 1 ? 0 : ((fi / (fCount - 1)) - 0.5) * 0.24;
+          const fang = ang + spread;
+          const fx = cx + Math.cos(fang) * rFile;
+          const fy = cy + Math.sin(fang) * rFile;
+          const midx = (px + fx) / 2, midy = (py + fy) / 2;
+          edges.push(`<path class="edge-path" d="M ${px.toFixed(1)} ${py.toFixed(1)} Q ${midx.toFixed(1)} ${midy.toFixed(1)} ${fx.toFixed(1)} ${fy.toFixed(1)}" stroke="${col}" stroke-width="1.1" opacity="0.35" />`);
+          nodes.push(`
+            <g class="radial-node" data-r-pillar="${esc(p.id)}" data-r-file="${fi}" data-r-info="${esc(p.number + '. ' + p.title + ' → ' + f.file + ' (' + f.sections.length + ' nodes)')}">
+              <rect x="${(fx - 7).toFixed(1)}" y="${(fy - 7).toFixed(1)}" width="14" height="14" rx="3" fill="var(--xz-surface)" stroke="${col}" stroke-width="1.5" />
+            </g>
+          `);
+        });
+
+        /* Pillar Hub Node */
+        nodes.push(`
+          <g class="radial-node" data-r-pillar="${esc(p.id)}" data-r-file="0" data-r-info="${esc(p.number + '. ' + p.title + ' — ' + p.files.length + ' files · ' + p.section_count + ' nodes · ' + p.prompt_count + ' prompt terms')}">
+            <rect x="${(px - 28).toFixed(1)}" y="${(py - 14).toFixed(1)}" width="56" height="28" rx="4" fill="${isAct ? col : "var(--xz-surface)"}" stroke="${col}" stroke-width="1.8" />
+            <text x="${px.toFixed(1)}" y="${(py + 4).toFixed(1)}" text-anchor="middle" fill="${isAct ? "#0a0a0a" : "var(--xz-text)"}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">${esc(p.number)}</text>
+          </g>
+        `);
+      });
+
+      root.innerHTML = `
+        <div class="node-canvas-shell">
+          <div class="radial-wrap">
+            <svg class="radial-svg" viewBox="0 0 1120 700">
+              <circle cx="${cx}" cy="${cy}" r="${rPillar}" fill="none" stroke="var(--xz-border)" stroke-dasharray="4 6" />
+              <circle cx="${cx}" cy="${cy}" r="${rFile}" fill="none" stroke="var(--xz-border)" stroke-dasharray="2 8" opacity="0.7" />
+              ${edges.join("")}
+              ${nodes.join("")}
+              <g>
+                <rect x="${cx - 72}" y="${cy - 30}" width="144" height="60" rx="4" fill="var(--xz-surface)" stroke="var(--xz-accent-2)" stroke-width="2" />
+                <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="var(--xz-text)" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700">Visual Prompt Engine</text>
+                <text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="var(--xz-accent-2-text)" font-family="JetBrains Mono, monospace" font-size="10">15 PILLARS · ${CATALOG.stats.prompt_terms} TERMS</text>
+              </g>
+            </svg>
+            <div class="radial-tooltip" id="radial-tooltip">
+              <strong>Constellation Overview:</strong> Hover any numbered Pillar node (01–15) or outer file node to inspect; <strong>click any node</strong> to open its full connected Flow Tree.
+            </div>
+          </div>
+        </div>
+      `;
+
+      const tip = document.getElementById("radial-tooltip");
+      root.querySelectorAll("[data-r-pillar]").forEach(g => {
+        g.addEventListener("mouseenter", () => { tip.innerHTML = `<strong>${esc(g.dataset.rInfo)}</strong> — Click to open in Flow Tree.`; });
+        g.addEventListener("click", () => {
+          ACTIVE_PILLAR_ID = g.dataset.rPillar;
+          ACTIVE_FILE_IDX = Number(g.dataset.rFile || 0);
+          ACTIVE_SEC_IDX = 0;
+          GRAPH_MODE = "flow";
+          syncGraphToggle();
+          render();
+        });
+      });
+    }
+
+    function renderSearchResults() {
+      const q = QUERY.toLowerCase();
+      const hits = [];
+      CATALOG.pillars.forEach(p => {
+        p.files.forEach((f, fi) => {
+          f.sections.forEach((s, si) => {
+            if ((p.title + " " + s.title + " " + s.markdown).toLowerCase().includes(q)) {
+              hits.push({ p, f, fi, s, si });
+            }
+          });
+        });
+      });
+      const root = document.getElementById("view-root");
+      if (!hits.length) {
+        root.innerHTML = `<div class="xz-card" style="text-align:center;color:var(--xz-text-muted);">No nodes matched "<strong>${esc(QUERY)}</strong>".</div>`;
+        return;
+      }
+      root.innerHTML = `
+        <div class="xz-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <h2 style="margin:0;font-size:1.1rem;">Connected Node Matches (${hits.length}) for "${esc(QUERY)}"</h2>
+            <button class="xz-btn xz-btn--sm" id="clear-search-btn">Clear Search</button>
+          </div>
+          <div class="xz-grid-2">
+            ${hits.slice(0, 36).map(h => `
+              <div class="xnode" style="cursor:default;">
+                <div class="xnode-head" style="margin-bottom:6px;">
+                  <span class="xz-badge" style="border-color:${zoneColor(h.p.zone)};color:${zoneColor(h.p.zone)};">${esc(h.p.number)}. ${esc(h.p.title)}</span>
+                  <button class="xz-btn xz-btn--sm" data-jump-p="${esc(h.p.id)}" data-jump-f="${h.fi}" data-jump-s="${h.si}">Open in Graph &rarr;</button>
+                </div>
+                <div class="xnode-title" style="margin-bottom:6px;">${esc(h.s.title)}</div>
+                ${(h.s.prompts || []).slice(0, 2).map(pr => `
+                  <div class="prompt-leaf" style="padding:7px 9px;">
+                    <div class="prompt-leaf-text">"${esc(pr)}"</div>
+                    <div class="prompt-leaf-actions">
+                      <button class="xz-btn xz-btn--primary xz-btn--sm" data-copy="${esc(pr)}">Copy</button>
+                      <button class="xz-btn xz-btn--orange xz-btn--sm" data-add="${esc(pr)}">+ Compose</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      document.getElementById("clear-search-btn").addEventListener("click", () => {
+        QUERY = ""; document.getElementById("search-input").value = ""; render();
+      });
+      root.querySelectorAll("[data-jump-p]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          ACTIVE_PILLAR_ID = btn.dataset.jumpP;
+          ACTIVE_FILE_IDX = Number(btn.dataset.jumpF);
+          ACTIVE_SEC_IDX = Number(btn.dataset.jumpS);
+          QUERY = ""; document.getElementById("search-input").value = "";
+          ACTIVE_TAB = "nodemap"; GRAPH_MODE = "flow";
+          syncTabs(); syncGraphToggle(); render();
+        });
+      });
+      bindActionButtons();
+    }
+
+    function renderModes() {
+      const q = QUERY.toLowerCase();
+      const items = CATALOG.modes.filter(m => !q || (m.title + m.use_when + m.markdown).toLowerCase().includes(q));
+      document.getElementById("view-root").innerHTML = `<div class="xz-grid-2">` + items.map(m => `
+        <div class="xz-card">
+          <div style="font-size:0.98rem;font-weight:700;margin-bottom:6px;">${esc(m.title)}</div>
+          <p style="font-size:0.83rem;color:var(--xz-text-muted);margin:0 0 10px;">${esc(m.use_when)}</p>
+          <details>
+            <summary style="cursor:pointer;font-size:0.78rem;font-family:var(--xz-font-mono);color:var(--xz-accent-2-text);">View Mode Workflow</summary>
+            <div class="md-body" style="margin-top:8px;">${renderMd(m.markdown)}</div>
+          </details>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function renderDictionary() {
+      const q = QUERY.toLowerCase();
+      const items = CATALOG.dictionary.filter(d => !q || (d.intent + d.telemetry).toLowerCase().includes(q));
+      document.getElementById("view-root").innerHTML = `<div class="xz-grid-2">` + items.map(d => `
+        <div class="xz-card" style="padding:14px;">
+          <div class="xnode-head" style="margin-bottom:8px;">
+            <strong style="font-size:0.9rem;"><span style="font-family:var(--xz-font-mono);color:var(--xz-accent-2-text);">#${esc(d.id)}</span> ${esc(d.intent)}</strong>
+            <div style="display:flex;gap:5px;">
+              <button class="xz-btn xz-btn--primary xz-btn--sm" data-copy="${esc(d.telemetry)}">Copy</button>
+              <button class="xz-btn xz-btn--orange xz-btn--sm" data-add="${esc(d.telemetry)}">+ Add</button>
+            </div>
+          </div>
+          <div style="font-family:var(--xz-font-mono);font-size:0.77rem;color:var(--xz-text-muted);">${esc(d.telemetry)}</div>
+        </div>
+      `).join("") + `</div>`;
+      bindActionButtons();
+    }
+
+    function renderExamples() {
+      const q = QUERY.toLowerCase();
+      const items = CATALOG.examples.filter(e => !q || (e.title + e.markdown).toLowerCase().includes(q));
+      document.getElementById("view-root").innerHTML = `<div style="display:flex;flex-direction:column;gap:14px;">` + items.map(e => `
+        <div class="xz-card">
+          <h3 style="margin:0 0 10px;font-size:1.02rem;color:var(--xz-accent-2-text);">${esc(e.title)}</h3>
+          <div class="md-body">${renderMd(e.markdown)}</div>
+        </div>
+      `).join("") + `</div>`;
+    }
+
+    function renderLinter(prefill) {
       document.getElementById("view-root").innerHTML = `
-        <div class="card">
-          <h2>Live Prompt Conflict Linter</h2>
-          <p class="summary">Paste any image or video prompt below to score it (0–100) and automatically catch buzzword spam, optical/tonal conflicts, banned joint cuts, and missing visual slots.</p>
-          <textarea id="lint-input" placeholder="Paste your prompt here... e.g. 'epic cinematic 14mm flattering beauty portrait, T1.4 blurry bokeh everything sharp, 8k masterpiece'"></textarea>
+        <div class="xz-card">
+          <h2 style="margin:0 0 6px;font-size:1.15rem;">Live Prompt Conflict Linter</h2>
+          <p style="font-size:0.84rem;color:var(--xz-text-muted);margin:0 0 12px;">Paste any prompt (or send your composed node prompt here) to score it 0–100 and detect buzzwords, optical/tonal conflicts, banned joint cuts, and missing visual slots.</p>
+          <textarea id="lint-input" class="xz-textarea" placeholder="Paste your prompt here...">${esc(prefill || "")}</textarea>
           <div id="lint-output"></div>
         </div>
       `;
@@ -373,46 +1038,108 @@
       const update = () => {
         if (!input.value.trim()) { out.innerHTML = ""; return; }
         const res = runBrowserLint(input.value);
-        const color = res.score >= 90 ? "var(--ok)" : res.score >= 75 ? "#60a5fa" : res.score >= 55 ? "var(--warn)" : "var(--err)";
-        out.innerHTML = `<div class="lint-score" style="color:${color}">${res.score}/100 <span style="font-size:0.9rem;color:var(--muted);">(${res.words} words)</span></div>` +
-          (res.issues.length ? res.issues.map(i => `<div class="issue ${i.sev}"><strong>[${i.sev}] ${esc(i.msg)}</strong><div style="color:var(--muted);margin-top:4px;">Fix: ${esc(i.fix)}</div></div>`).join("")
-          : `<div class="issue OK"><strong>Director-Grade!</strong> Zero conflicts, zero buzzword spam, strong multi-slot coverage.</div>`);
+        const col = res.score >= 85 ? "var(--xz-ok)" : res.score >= 60 ? "var(--xz-warn)" : "var(--xz-err)";
+        out.innerHTML = `<div style="font-size:1.4rem;font-weight:700;font-family:var(--xz-font-mono);margin:14px 0 6px;color:${col};">${res.score}/100 <span style="font-size:0.82rem;color:var(--xz-text-muted);">(${res.words} words)</span></div>` +
+          (res.issues.length ? res.issues.map(i => `<div class="lint-issue ${i.sev}"><strong>[${i.sev}] ${esc(i.msg)}</strong><div style="color:var(--xz-text-muted);margin-top:3px;">Fix: ${esc(i.fix)}</div></div>`).join("")
+          : `<div class="lint-issue OK"><strong>Director-Grade!</strong> Zero conflicts, zero buzzwords, strong multi-slot coverage.</div>`);
       };
       input.addEventListener("input", update);
+      if (prefill) update();
     }
 
-    function bindCopyButtons() {
+    function bindActionButtons() {
       document.querySelectorAll("[data-copy]").forEach(btn => {
-        btn.addEventListener("click", () => copyText(btn.dataset.copy, btn));
+        btn.addEventListener("click", e => { e.stopPropagation(); copyText(btn.dataset.copy, btn); });
+      });
+      document.querySelectorAll("[data-add]").forEach(btn => {
+        btn.addEventListener("click", e => {
+          e.stopPropagation();
+          addToComposer(btn.dataset.add);
+          const orig = btn.textContent;
+          btn.textContent = "Added!";
+          setTimeout(() => { btn.textContent = orig; }, 900);
+        });
       });
     }
 
-    function render() {
-      if (!CATALOG) return;
-      if (ACTIVE_TAB === "pillars") renderPillars();
-      else if (ACTIVE_TAB === "modes") renderModes();
-      else if (ACTIVE_TAB === "dictionary") renderDictionary();
-      else if (ACTIVE_TAB === "examples") renderExamples();
-      else if (ACTIVE_TAB === "linter") renderLinter();
+    function syncTabs() {
+      document.querySelectorAll(".xz-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === ACTIVE_TAB));
+      document.getElementById("graph-mode-toggle").style.display = ACTIVE_TAB === "nodemap" ? "inline-flex" : "none";
+    }
+    function syncGraphToggle() {
+      document.querySelectorAll("#graph-mode-toggle button").forEach(b => b.classList.toggle("active", b.dataset.gmode === GRAPH_MODE));
     }
 
+    function render(prefillLint) {
+      if (!CATALOG) return;
+      syncTabs();
+      if (ACTIVE_TAB === "nodemap") {
+        if (QUERY) renderSearchResults();
+        else if (GRAPH_MODE === "radial") renderRadialMap();
+        else renderFlowTree();
+      } else if (ACTIVE_TAB === "modes") renderModes();
+      else if (ACTIVE_TAB === "dictionary") renderDictionary();
+      else if (ACTIVE_TAB === "examples") renderExamples();
+      else if (ACTIVE_TAB === "linter") renderLinter(prefillLint);
+    }
+
+    /* Theme Toggle (Xsenze Dark / Light persistence) */
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("vpe-theme", theme);
+      document.getElementById("theme-toggle").textContent = theme === "dark" ? "Light" : "Dark";
+    }
+    setTheme(localStorage.getItem("vpe-theme") || "dark");
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      setTheme(next);
+    });
+
+    /* Navigation & Keyboard Shortcuts */
     document.getElementById("nav-tabs").addEventListener("click", e => {
-      const btn = e.target.closest("[data-tab]");
+      const btn = e.target.closest(".xz-tab");
       if (!btn) return;
       ACTIVE_TAB = btn.dataset.tab;
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b === btn));
       render();
+    });
+    document.getElementById("brand-home").addEventListener("click", () => {
+      ACTIVE_TAB = "nodemap"; GRAPH_MODE = "flow"; QUERY = "";
+      document.getElementById("search-input").value = "";
+      syncGraphToggle(); render();
+    });
+    document.getElementById("graph-mode-toggle").addEventListener("click", e => {
+      const btn = e.target.closest("button[data-gmode]");
+      if (!btn) return;
+      GRAPH_MODE = btn.dataset.gmode;
+      syncGraphToggle(); render();
     });
     document.getElementById("search-input").addEventListener("input", e => {
       QUERY = e.target.value.trim();
       render();
+    });
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        document.getElementById("search-input").focus();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (ACTIVE_TAB === "nodemap" && GRAPH_MODE === "flow" && !QUERY) requestAnimationFrame(drawFlowEdges);
+    });
+
+    /* Composer Dock Buttons */
+    document.getElementById("composer-copy-btn").addEventListener("click", e => copyText(COMPOSER.join(", "), e.target));
+    document.getElementById("composer-clear-btn").addEventListener("click", () => { COMPOSER = []; renderComposer(); });
+    document.getElementById("composer-lint-btn").addEventListener("click", () => {
+      ACTIVE_TAB = "linter";
+      render(COMPOSER.join(", "));
     });
 
     fetch("./catalog.json")
       .then(r => r.json())
       .then(data => { CATALOG = data; renderStats(); render(); })
       .catch(() => {
-        document.getElementById("view-root").innerHTML = `<div class="card empty">Could not load <code>catalog.json</code>. Serve this folder via GitHub Pages or a local web server (<code>python -m http.server -d docs</code>).</div>`;
+        document.getElementById("view-root").innerHTML = `<div class="xz-card" style="text-align:center;">Could not load <code>catalog.json</code>. Serve via GitHub Pages or <code>python -m http.server -d docs</code>.</div>`;
       });
   </script>
 </body>
