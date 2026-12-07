@@ -24,17 +24,17 @@ Installs to `~/.gemini/config/skills/visual-prompt-engine/`. Restart Antigravity
 
 ## Route B — Gemini app (a Gem)
 
-1. Build the portable prompt:
+1. Build the portable prompts:
    ```bash
    python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-portable
    ```
-   Use **`dist/portable-core.md`** (it fits a Gem's instruction box).
+   Use **`dist/portable-mini.md`** (~3,400 characters — sized for a Gem's instruction box).
 2. Go to **gemini.google.com → Gems → New Gem** (or **Gem manager → New**).
 3. **Name:** `Visual Prompt Engine`.
-4. **Instructions:** paste the entire contents of **`dist/portable-core.md`**.
+4. **Instructions:** paste the entire contents of **`dist/portable-mini.md`**.
 5. **Save**. Open the Gem and ask for your prompt.
 
-> Gemini Gems don't accept a separate "knowledge folder" the way a Custom GPT does, so the **core** build (not `portable-full.md`) is the right one here. For maximum depth, use Antigravity (Route A).
+> **Use `portable-mini.md`, not `portable-core.md`.** A Gem's instruction box holds roughly **4,000 characters**, while the core build is ~7,900 — it will be truncated or rejected. The mini build keeps the slot matrix, the conflict rules, the generation-hazard list and the release gate; it drops the mode routing and the worked detail. Gems also have no separate knowledge-file upload, so there is nowhere to put the longer build. For full depth, use Antigravity (Route A).
 
 ---
 

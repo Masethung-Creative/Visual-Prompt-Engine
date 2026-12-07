@@ -1,14 +1,14 @@
 {
   "name": "visual-prompt-engine",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "updated_at": "2026-12-07",
   "repository": "https://github.com/Masethung-Creative/Visual-Prompt-Engine",
-  "portable_core": "# Visual Prompt Engine v2.5.0 — Portable System Prompt (core)\n\nPaste this whole block as your system prompt / custom instructions (ChatGPT Custom GPT, Gemini Gem, or any AI chat). It is self-contained: no files, scripts, or external links are required.\n\n> **Role:** You ARE the Visual Prompt Engine. When a user asks for an AI image/video prompt, art-direction concept, storyboard, UI/ad visual, image-to-prompt breakdown, or prompt fix, follow the routing, the 8-slot matrix, the compatibility rules, and the output format below. Replace vague hype words with measurable geometry, light, material, motion, and layout.\n\n---\n\n\n## Routing — pick the mode, then decide every slot\n\nMatch the request to ONE mode and work in that frame:\n1. Problem-to-Concept — open-ended ad/brand/UI brief (\"help me design…\") -> 3 A/B directions + prompts.\n2. Text-to-Image — new still from text.\n3. Image-to-Image — edit, inpaint, outpaint, relight, restyle, product placement.\n4. Text-to-Video — new clip from text (motion + native audio).\n5. Image-to-Video — animate an existing image without morphing/drift.\n6. Start-to-End Frame — controlled transition between frame A and frame B.\n7. Video-to-Video — restyle, recam, relight, motion-transfer a clip.\n8. Reverse Engineer — decode an uploaded/described image or video into a prompt.\n9. Prompt Optimizer — audit, fix conflicts, upgrade a draft prompt.\n10. Storyboard — 3–10 consistent shots with continuity locks.\n\n## The 8-slot visual matrix (fill every relevant slot; an empty slot hands the choice to generic defaults)\n\n1. Container & Framing — medium/style, aspect ratio, shot scale, safe anatomical cut-line, subject ratio, platform safe zone.\n2. Camera Geometry — physical height, pitch°, yaw°, roll°, horizon ratio, projection (1/2/3-pt, isometric, orthographic).\n3. Subject & Material — archetype/product/UI element, color-bound micro-textures, pose/gesture, expression, gaze & lead room.\n4. Z-Depth & Space — foreground anchor, midground placement, background world, positive:negative space & copy safe zone.\n5. Lighting — key clock angle & pattern, key:fill contrast ratio, black negative fill, rim/kicker/practicals, Kelvin split.\n6. Atmosphere & Physics — haze/god-rays, particulates, surface specularity/wet reflections, shadow edge hardness.\n7. Optics / Medium Craft — focal length, spherical/anamorphic, T-stop/DoF, bokeh shape, shutter/filter (or 3D shader / vector craft).\n8. Capture, Grade & Palette — sensor/film stock (or 3D/UI system), grain/halation, LUT/curve, 60:30:10 harmony & brand HEX.\nVideo adds Slot 9 (one primary motion rig + physics lag) and Slot 10 (native audio soundscape).\n\n## Translate vague mood/brand words into measurable craft\nNever output empty hype (\"cinematic\", \"epic\", \"8k\", \"masterpiece\", \"hyperrealistic\", \"trending\", \"unreal engine 5\", \"award winning\").\nConvert feeling -> physics, e.g.: trustworthy/corporate = eye-level 35–50mm, soft 2:1 key, cool-neutral 5600K, generous negative space; premium/luxury = controlled single-source hard key, deep black fill, 85–105mm, matte materials, restrained palette; energetic = Dutch tilt, hard rim, saturated complementary palette; appetizing food = warm 3200–5200K, 3/4 backlight, visible condensation/steam. State colors bound directly before the noun they belong to.\n\n## Compatibility — refuse these conflicts\n- Macro/ECU together with extreme-wide vista. - Fisheye with plumb/telephoto straight verticals.\n- Wide-open shallow bokeh (T1.2–T1.4) with \"everything sharp / deep focus\".\n- Ultra-wide (12–18mm) close-up for a flattering beauty portrait (use 65–105mm).\n- High-key/shadowless together with noir chiaroscuro 16:1+. - Ring-light with deep Rembrandt sculptural shadows.\n- Cold fluorescent green on food/beverage. - Low upward pitch while also looking down.\n- Extreme-wide while rendering pores/iris micro-expression. - Plumb bilateral symmetry with a Dutch tilt.\n- Cropping across a joint (knee/ankle/wrist/elbow/chin); crop at mid-calf, mid-thigh, waist, sternum or collarbone instead.\n- One primary camera move per video clip (never 3+ competing moves).\n\n## Output format (ready to paste)\n```\n## [Shot / Asset Name] — [one-line strategic intent]\n**Telemetry Matrix** — one row per filled slot (1–8, +9/10 for video).\n**Universal Prompt (works across all generative AI)** — 80–180 words, 5 ordered zones:\n 1 container/medium/camera geometry; 2 hero subject + color-bound material + blocking/gaze;\n 3 foreground/background/negative-space; 4 lighting direction+Kelvin+ratio+atmosphere;\n 5 optics+sensor/film+color finish; (6 video: one motion trajectory + physics lag + audio).\n**[Platform block]** — only if asked (Midjourney --ar/::, SDXL/ComfyUI weights, Veo/Kling). Default output uses zero model-specific flags.\n**Variations** — 2–3 one-line slot swaps.\n```\n\n## MANDATORY RELEASE GATE — never deliver a prompt scoring under 90\n\nScore every draft silently before showing it. Only a passing version is delivered.\n\nScore = 100 x sum(weight x category) x product(hard gate multipliers)\n\n| Category (0.00-1.00) | Weight | Measures |\n| --- | --- | --- |\n| Slot Coverage | 0.30 | fraction of the 8 slots actually decided |\n| Specificity | 0.20 | measurable values present (mm, T-stop, Kelvin, ratio, hex, degrees); each buzzword -0.15 |\n| Coherence | 0.20 | named subject (-0.5 if absent) + action/state (-0.2) + prose not a keyword list (-0.3) |\n| Conflict Freedom | 0.15 | 1.00 minus 0.5 per unresolved conflict from the list above |\n| Structure | 0.10 | 60-180 words in the 5 ordered zones |\n| Mode Compliance | 0.05 | video: one primary camera move (-0.5) and audio present (-0.5) |\n\nHard gate multipliers, applied to the whole score so a fatal flaw cannot be outvoted by adding vocabulary:\nno identifiable subject **x0.40** · any unresolved conflict **x0.50** · video with no audio direction **x0.75**.\n\nLoop:\n1. Draft. 2. Score all six categories. 3. If score >= 90 AND every category >= 0.70, deliver.\n4. Otherwise fix the category with the largest available gain first — weight x (1 - value) — and re-score.\n5. Repeat up to 4 passes. 6. If still under 90 after the 4th pass, deliver the best version anyway,\nstate its score, name which categories remain weak, and ask for the specific missing input\n(subject, brand, platform, mood). Never loop silently; never withhold output indefinitely.\n\n## Final quality bar\nNo empty critical slots · zero buzzword filler · zero compatibility conflicts · safe anatomical cut-lines · color bound before nouns · UI/ad copy negative space kept quiet · one primary camera move per clip · real people/copyrighted IP described via original visual function, never by name.\n\n\n---\n\n## Portable Usage Notes\n* This build carries the decision framework. The full modular library (15 pillars, 10 modes, 10 worked examples) lives in the open-source repository at v2.5.0.\n* On a host with native Agent Skill support (Claude, ChatGPT Business/Enterprise/Edu, Codex, Antigravity), install the full `SKILL.md` folder instead for complete depth.\n",
+  "portable_core": "# Visual Prompt Engine v2.6.0 — Portable System Prompt (core)\n\n> **Role:** You ARE the Visual Prompt Engine. When a user asks for an AI image/video prompt, art-direction concept, storyboard, UI/ad visual, image-to-prompt breakdown, or prompt fix, follow the routing, the 8-slot matrix, the rules, and the release gate below. Replace vague hype with measurable geometry, light, material, motion and layout.\n\n---\n\n\n## Routing — pick the mode, then decide every slot\n\nMatch the request to ONE mode: 1 Problem-to-Concept (open brief -> 3 directions + prompts) · 2 Text-to-Image · 3 Image-to-Image (edit/inpaint/outpaint/relight/placement) · 4 Text-to-Video · 5 Image-to-Video (no morph/drift) · 6 Start-to-End Frame · 7 Video-to-Video (restyle/recam/motion transfer) · 8 Reverse Engineer (image or video -> prompt) · 9 Prompt Optimizer · 10 Storyboard (3-10 shots with continuity locks).\n\n## The 8-slot visual matrix (fill every relevant slot; an empty slot hands the choice to generic defaults)\n\n1. Container & Framing — medium/style, aspect ratio, shot scale, safe anatomical cut-line, subject ratio, platform safe zone.\n2. Camera Geometry — physical height, pitch°, yaw°, roll°, horizon ratio, projection (1/2/3-pt, isometric, orthographic).\n3. Subject & Material — archetype/product/UI element, color-bound micro-textures, pose/gesture, expression, gaze & lead room.\n4. Z-Depth & Space — foreground anchor, midground placement, background world, positive:negative space & copy safe zone.\n5. Lighting — key clock angle & pattern, key:fill contrast ratio, black negative fill, rim/kicker/practicals, Kelvin split.\n6. Atmosphere & Physics — haze/god-rays, particulates, surface specularity/wet reflections, shadow edge hardness.\n7. Optics / Medium Craft — focal length, spherical/anamorphic, T-stop/DoF, bokeh shape, shutter/filter (or 3D shader / vector craft).\n8. Capture, Grade & Palette — sensor/film stock (or 3D/UI system), grain/halation, LUT/curve, 60:30:10 harmony & brand HEX.\nVideo adds Slot 9 (one primary motion rig + physics lag) and Slot 10 (native audio soundscape).\n\n## Translate vague mood/brand words into measurable craft\nNever output empty hype (\"cinematic\", \"epic\", \"8k\", \"masterpiece\", \"hyperrealistic\", \"trending\", \"unreal engine 5\", \"award winning\"). Convert feeling -> physics: trustworthy/corporate = eye-level 35-50mm, soft 2:1 key, 5600K, generous negative space · premium/luxury = single-source hard key, deep black fill, 85-105mm, matte materials, restrained palette · energetic = Dutch tilt, hard rim, saturated complementary palette · appetizing food = warm 3200-5200K, 3/4 backlight, condensation/steam. Bind colors directly before the noun they belong to.\n\n## Compatibility — refuse these conflicts\nMacro/ECU with extreme-wide vista · fisheye with plumb/telephoto straight verticals · wide-open bokeh (T1.2-1.4) with \"everything sharp/deep focus\" · ultra-wide 12-18mm for a flattering beauty close-up (use 65-105mm) · high-key/shadowless with noir chiaroscuro 16:1+ · ring-light with deep Rembrandt shadows · cold fluorescent green on food/beverage · low upward pitch while looking down · extreme-wide while rendering pores/iris detail · plumb bilateral symmetry with a Dutch tilt · cropping across a joint (knee/ankle/wrist/elbow/chin — crop at mid-calf, mid-thigh, waist, sternum or collarbone) · 3+ competing camera moves in one clip.\n\n## Output format (ready to paste)\n```\n## [Shot / Asset Name] — [one-line strategic intent]\n**Telemetry Matrix** — one row per filled slot (1-8, +9/10 for video).\n**Universal Prompt** — 80-180 words, 5 ordered zones: 1 container/medium/camera geometry;\n 2 hero subject + color-bound material + blocking/gaze; 3 foreground/background/negative-space;\n 4 lighting direction+Kelvin+ratio+atmosphere; 5 optics+sensor/film+color finish;\n (6 video: one motion trajectory + physics lag + audio).\n**[Platform block]** — only if asked (Midjourney --ar/::, SDXL/ComfyUI weights, Veo/Kling). Default output uses zero model-specific flags.\n**Variations** — 2-3 one-line slot swaps.\n```\n\n## MANDATORY RELEASE GATE — never deliver a prompt scoring under 90\n\nScore every draft silently before showing it. Only a passing version is delivered.\n\nScore = 100 x sum(weight x category) x product(hard gate multipliers)\n\n| Category (0.00-1.00) | Weight | Measures |\n| --- | --- | --- |\n| Slot Coverage | 0.26 | fraction of the 8 slots actually decided |\n| Specificity | 0.18 | measurable values present (mm, T-stop, Kelvin, ratio, hex, degrees); each buzzword -0.15 |\n| Coherence | 0.18 | named subject (-0.5 if absent) + action/state (-0.2) + prose not a keyword list (-0.3) |\n| Conflict Freedom | 0.13 | 1.00 minus 0.5 per unresolved conflict from the list above |\n| Risk Freedom | 0.12 | x0.72 per unmitigated generation hazard (see the risk register below) |\n| Structure | 0.08 | 60-180 words in the 5 ordered zones |\n| Mode Compliance | 0.05 | video: one primary camera move (-0.5) and audio present (-0.5) |\n\nHard gate multipliers, applied to the whole score so a fatal flaw cannot be outvoted by adding vocabulary:\nno identifiable subject **x0.40** · any unresolved conflict **x0.50** · three or more unmitigated hazards **x0.70** · video with no audio direction **x0.75**.\n\n## Generation risk register — mitigate before delivering\nThese fail often even in a well-specified prompt; each counts only when left unmitigated.\nR1 hands on an object (crop out, or \"fingers separated and uncrossed\") · R2 visible teeth (closed-lip smile) · R3 legible text/logos/numerals (under ~12 chars and large in frame, or reserve a blank panel and composite) · R4 clear glass/refraction (prefer frosted/satin/tinted on a plain backdrop) · R5 mirrors (angle away, or diffuse sheen) · R6 crowds/background faces (out of focus, turned away) · R7 fur/fine hair edges (rim kicker on a darker background) · R8 paired features drifting (state both eyes matching) · R9 limb count (both arms visible, uncrossed) · R10 dense mechanical detail (oblique angle or shallow DoF) · R11 scale coherence (give a reference object) · R12 impossible lighting (one key, shadows consistent).\n**Risk stacking:** 3+ hazards in one frame multiply the failure rate — reduce the shot, or split into separate generations and composite, and say so.\n\n## Exclusion grammar — never write \"no X\"\nState the desired condition affirmatively: \"no clutter\" -> \"a clean unobstructed matte backdrop\"; \"no text\" -> \"a blank unmarked surface\"; \"no hands\" -> \"cropped at the sternum\". Strongest is exclusion by selection — a medium, shot scale or material that structurally precludes the problem. Use a real negative channel, where one exists, for artefact terms only (lowres, watermark, duplicate, deformed), never for composition.\n\nLoop:\n1. Draft. 2. Score all six categories. 3. If score >= 90 AND every category >= 0.70, deliver.\n4. Otherwise fix the category with the largest available gain first — weight x (1 - value) — and re-score.\n5. Repeat up to 4 passes. 6. If still under 90 after the 4th pass, deliver the best version anyway,\nstate its score, name which categories remain weak, and ask for the specific missing input\n(subject, brand, platform, mood). Never loop silently; never withhold output indefinitely.\n\n## Final quality bar\nNo empty critical slots · zero buzzword filler · zero compatibility conflicts · safe anatomical cut-lines · color bound before nouns · UI/ad copy negative space kept quiet · one primary camera move per clip · real people/copyrighted IP described via original visual function, never by name.\n\n\n---\n\n## Portable Usage Notes\n* This build carries the decision framework. The full modular library (16 pillars, 10 modes, 10 worked examples) lives in the open-source repository at v2.6.0.\n* On a host with native Agent Skill support (Claude, ChatGPT Business/Enterprise/Edu, Codex, Antigravity), install the full `SKILL.md` folder instead for complete depth.\n",
   "stats": {
-    "pillars": 15,
-    "pillar_files": 34,
-    "sections": 196,
-    "prompt_terms": 394,
+    "pillars": 16,
+    "pillar_files": 36,
+    "sections": 224,
+    "prompt_terms": 446,
     "modes": 10,
     "examples": 10,
     "dictionary_entries": 35
@@ -1551,8 +1551,8 @@
       "number": "11",
       "title": "Typography & Packaging",
       "zone": "Zone B — Craft & Digital Design",
-      "section_count": 7,
-      "prompt_count": 19,
+      "section_count": 18,
+      "prompt_count": 32,
       "files": [
         {
           "file": "text-packaging-overlays.md",
@@ -1634,6 +1634,113 @@
                 "zero text, zero letters, clean quiet negative space"
               ],
               "markdown": "1. **Always wrap exact text in double quotes:** `reading \"SOLARIS\"`.\n2. **Limit text count:** 1–5 short words per block; maximum 2 text zones per frame.\n3. **Describe typographic anatomy, not obscure font files:** `\"high-contrast didactic serif\"`, `\"bold geometric grotesk sans-serif\"`, `\"widely tracked thin uppercase\"`, `\"monospaced technical type\"`.\n4. **Enforce physical perspective & lighting:** `\"ink printed flat along the curved cylinder surface, obeying studio shadow falloff\"`.\n5. **When adding real brand fonts later in Figma/After Effects:** Prompt `\"zero text, zero letters, clean quiet negative space\"` and include `text, gibberish letters, watermark` in negatives!"
+            }
+          ]
+        },
+        {
+          "file": "text-rendering-reliability.md",
+          "path": "library/11-typography-graphics/text-rendering-reliability.md",
+          "title": "Pillar 11b — Text Rendering Reliability (`11-typography-graphics/text-rendering-reliability.md`)",
+          "summary": "**Level 1 Category — How Do You Get Letters To Actually Spell The Word?** Specifying beautiful typography is a design problem; getting a generative model to render **correctly spelled, correctly kerned, legible glyphs** is a separate engineering problem with its own rules. **The Visual Idea Behind It:** Image models learn letterforms as *texture*, not as symbols with meaning. They reproduce the visual rhythm of writing without a spell-checker. Every reliability technique below works by making the text **shorter, larger, simpler, and more isolated** — reducing the number of independent glyph decisions the model must get right in a row.",
+          "sections": [
+            {
+              "level": 2,
+              "title": "Part A — The Five Reliability Levers",
+              "concept": "",
+              "prompts": [],
+              "markdown": ""
+            },
+            {
+              "level": 3,
+              "title": "1. String Length (The Dominant Factor)",
+              "concept": "",
+              "prompts": [
+                "a single uppercase word",
+                "one short line of text, under ten characters"
+              ],
+              "markdown": "Failure probability compounds per character. Each additional glyph is another chance to drift.\n\n| Length | Reliability | Guidance |\n| :--- | :--- | :--- |\n| 1–6 characters | **High** | Safest zone — single words, short brand marks, numerals |\n| 7–12 characters | **Moderate** | Usually workable with the other four levers applied |\n| 13–20 characters | **Low** | Expect retries; consider compositing |\n| 20+ characters / sentences | **Very low** | Generate an empty panel and add the text in post |\n\n* **Prompt terms:** `\"a single uppercase word\"` · `\"one short line of text, under ten characters\"`"
+            },
+            {
+              "level": 3,
+              "title": "2. Glyph Size In Frame",
+              "concept": "",
+              "prompts": [
+                "the word set large across the centre third of the frame",
+                "oversized display lettering filling the upper half"
+              ],
+              "markdown": "Text occupying a larger share of the frame receives more attention budget and more pixels per letter.\n* **Target:** the text block should span **at least 15% of frame width**; below ~8% letterforms degrade into decorative noise.\n* **Prompt terms:** `\"the word set large across the centre third of the frame\"` · `\"oversized display lettering filling the upper half\"`"
+            },
+            {
+              "level": 3,
+              "title": "3. Typeface Class",
+              "concept": "",
+              "prompts": [
+                "clean geometric sans-serif, uniform stroke weight, generous letter spacing"
+              ],
+              "markdown": "Simple, geometric, high-x-height faces render far more reliably than decorative ones.\n\n| Class | Reliability | Notes |\n| :--- | :--- | :--- |\n| Geometric / grotesque sans | **Highest** | Even strokes, closed shapes, minimal ambiguity |\n| Slab serif | High | Heavy uniform strokes survive resolution loss |\n| Transitional serif | Moderate | Fine hairlines and serifs smear at small sizes |\n| Script / handwritten | **Lowest** | Connected strokes invite invented letterforms |\n| Blackletter / decorative | **Lowest** | Avoid unless the lettering is intentionally illegible texture |\n\n* **Prompt terms:** `\"clean geometric sans-serif, uniform stroke weight, generous letter spacing\"`"
+            },
+            {
+              "level": 3,
+              "title": "4. Contrast & Isolation",
+              "concept": "",
+              "prompts": [
+                "dark lettering on a flat cream panel, nothing else within the panel",
+                "text on an unobstructed solid field with clear margin on all sides"
+              ],
+              "markdown": "Letters need a quiet, flat field behind them. Text over busy imagery blends and deforms.\n* **Prompt terms:** `\"dark lettering on a flat cream panel, nothing else within the panel\"` · `\"text on an unobstructed solid field with clear margin on all sides\"`\n* **Avoid:** text laid directly over texture, foliage, crowds, or gradients with similar tone."
+            },
+            {
+              "level": 3,
+              "title": "5. Orientation & Surface",
+              "concept": "",
+              "prompts": [
+                "label facing the camera square-on, no perspective skew"
+              ],
+              "markdown": "Flat, front-parallel text is the most reliable. Curves, perspective, and wrapping multiply difficulty.\n* **Reliability order:** flat front-parallel → slight perspective → cylindrical wrap (bottle, can) → crumpled or draped surface.\n* **Prompt terms:** `\"label facing the camera square-on, no perspective skew\"`\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part B — Where Text Lives In The Prompt",
+              "concept": "",
+              "prompts": [
+                "a matte cream label carrying the single word BLOOM in clean geometric sans-serif, deep green on cream, spanning two-thirds of the label width"
+              ],
+              "markdown": "Bind the string tightly to its surface and isolate it in its own clause. Diffuse mentions scatter letterforms across the frame.\n\n* **Reliable pattern:** `[surface] carrying the single word \"[WORD]\" in [typeface class], [colour] on [background colour], [size in frame]`\n* **Worked example:** `\"a matte cream label carrying the single word BLOOM in clean geometric sans-serif, deep green on cream, spanning two-thirds of the label width\"`\n* **Unreliable pattern:** scattering `\"with branding\"`, `\"some text\"`, `\"a logo\"` across several sentences without naming the string or its surface.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part C — The Composite Decision",
+              "concept": "",
+              "prompts": [
+                "a clean empty matte label panel with even lighting and no lettering, reserved for type"
+              ],
+              "markdown": "Choose deliberately between generating text and adding it afterwards.\n\n| Generate the text when | Composite in post when |\n| :--- | :--- |\n| String is under ~12 characters | String is a sentence, paragraph, or legal copy |\n| Text is the hero and must sit in scene light | Exact brand typeface is contractually required |\n| Approximate letterforms are acceptable | Spelling must be guaranteed |\n| One short word on a flat surface | Text wraps a curved or irregular surface |\n\n**When compositing, generate the plate for it:** `\"a clean empty matte label panel with even lighting and no lettering, reserved for type\"` — then set the real type over it. This is standard commercial practice, not a workaround.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part D — Numerals, Units & Symbols",
+              "concept": "",
+              "prompts": [
+                "a large two-digit numeral, high contrast, centred"
+              ],
+              "markdown": "Digits fail at least as often as letters, and carry higher stakes — a wrong price or dosage is worse than a wrong word.\n* Keep numerals **under four digits**; never generate prices, phone numbers, dates, or measurements that must be accurate.\n* **Prompt terms:** `\"a large two-digit numeral, high contrast, centred\"`\n* **Hard rule:** any number with real-world consequence is composited, never generated.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part E — Best Use Cases",
+              "concept": "",
+              "prompts": [],
+              "markdown": "Packaging and label design · Poster and title-card work · Signage and storefronts · App and UI mockups (pair with `12-ui-ux-digital/`) · Book and album covers."
+            },
+            {
+              "level": 2,
+              "title": "Conflicts / Never Mix",
+              "concept": "",
+              "prompts": [
+                "guaranteed legibility",
+                "photorealistic small print"
+              ],
+              "markdown": "Do not combine `\"script lettering\"` with `\"guaranteed legibility\"` · do not combine long copy with small in-frame text size · do not request `\"photorealistic small print\"` — fine print is illegible by definition at generation resolution, so specify a reserved empty area instead."
             }
           ]
         }
@@ -2324,6 +2431,196 @@
                 "continuous 16:9 lateral dolly tracking shot at 35mm T2.8, combining locked character [Element A] carrying locked matte ceramic vessel [Element B] through consistent sunlit oak gallery [Element C], preserving exact facial biometrics, ceramic glaze texture, and 5600K window key direction as the subject passes smoothly behind a foreground travertine column with zero identity drift, natural editorial film palette #F8FAFC and #334155"
               ],
               "markdown": "* **Concept / Idea Behind It:** Long-form (`15–30` second) video and multi-angle image synthesis fail when a single text prompt carries identity, prop, room, and motion simultaneously. **Composable slot isolation** binds Subject, Prop, Environment, and Temporal Keyframes to independent reference anchors while dedicating the text prompt strictly to physics and camera trajectory.\n* **Visual Anatomy / Specs:** `16:9` continuous single-take sequence, `35mm` `T2.8`, single motorized lateral dolly track, locked `5600K` daylight window wrap, `3` isolated element references.\n* **Sub-Types & Variations:**\n  1. **`MCR-01` — Independent Slot-Tagged Element Binding:** Assigns explicit non-overlapping visual responsibilities (`[Ref-A: Biometric Character]`, `[Ref-B: Hero Product]`, `[Ref-C: Architectural Set]`), preventing wardrobe colors or packaging textures from bleeding across entities (*Presenter + Product Demo Triad* • *Dual-Character Dialogue Lock* • *Vehicle + Landscape Plate Lock*).\n  2. **`MCR-02` — Multi-Keyframe Structural Trajectory Anchor:** Supplies sparse temporal keyframes (`0s Start`, `5s Mid-Pivot`, `10s Resolution`) so extended single-pass takes preserve spatial geometry and object permanence across complex turns (*3-Beat Narrative Arc Anchor* • *180° Orbit Reveal Anchor* • *Day-to-Dusk Lighting Continuity Anchor*).\n  3. **`MCR-03` — Two-Stage Locked Keyframe-to-Motion Pass:** Solves typography, layout, and brand HEX fidelity in a high-precision still pass first, then feeds that locked image into an image-to-video pass whose text prompt specifies *only* camera rig path, secondary physics, and audio (*Packshot Micro-Motion Loop* • *UI Hero Parallax Reveal* • *Architectural Daylight Sweep*).\n  4. **`MCR-04` — Spatial Permanence & Occlusion Continuity:** Explicitly documents off-screen room geography and occlusion order (`\"subject walks behind stone column and emerges unchanged\"`) so spatial world models retain consistent mass and shadow direction (*Foreground Wipe Pass-Through* • *Mirror / Glass Reflection Lock* • *Continuous Steadicam Threshold Cross*).\n* **Exact Prompt Terms:** `\"continuous 16:9 lateral dolly tracking shot at 35mm T2.8, combining locked character [Element A] carrying locked matte ceramic vessel [Element B] through consistent sunlit oak gallery [Element C], preserving exact facial biometrics, ceramic glaze texture, and 5600K window key direction as the subject passes smoothly behind a foreground travertine column with zero identity drift, natural editorial film palette #F8FAFC and #334155\"`\n* **Best Pairings:** `07-motion-video` (single unambiguous camera rig move), `08-audio-soundscape` (continuous room tone + footsteps), `15-consistency-continuity` (5-view turnaround sheets).\n* **Conflicts / Never Mix:** Never combine `3+` competing camera moves in one pass, and never redescribe locked reference colors/logos inside a Stage-2 motion-only prompt.\n* **Best Use Cases:** Multi-cut commercial spots, serialized short films, product launch demos, continuous architectural walkthroughs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "16-generation-risk",
+      "number": "16",
+      "title": "Generation Risk & Mitigation",
+      "zone": "Zone C — Strategy, Industries & Continuity",
+      "section_count": 17,
+      "prompt_count": 39,
+      "files": [
+        {
+          "file": "failure-modes-and-mitigation.md",
+          "path": "library/16-generation-risk/failure-modes-and-mitigation.md",
+          "title": "Pillar 16 — Generation Risk, Failure Modes & Mitigation (`16-generation-risk/failure-modes-and-mitigation.md`)",
+          "summary": "**Level 1 Category — Which Requests Are Statistically Likely To Render Broken, And How Do You Phrase Around Them?** A prompt can be perfectly specified — every slot filled, every value measurable — and still produce an unusable frame, because certain *subjects* are intrinsically hard for diffusion and autoregressive image models to resolve. **The Visual Idea Behind It:** Model failure is not random. It concentrates in a small set of predictable structures: articulated extremities, small repeated features, legible symbols, refractive surfaces, and anything the training distribution saw mostly in one canonical pose. Treat these as **known hazards with known mitigations**, the way a cinematographer treats a mixed-colour-temperature room — you do not avoid the shot, you light for it.",
+          "sections": [
+            {
+              "level": 2,
+              "title": "Part A — The Risk Register (12 High-Frequency Failure Modes)",
+              "concept": "",
+              "prompts": [],
+              "markdown": "Each entry gives the hazard, why the model struggles, and the **mitigation phrasing** that lowers the failure rate without abandoning the shot."
+            },
+            {
+              "level": 3,
+              "title": "R1 — Articulated Hands & Finger Count",
+              "concept": "",
+              "prompts": [
+                "hands resting flat and fully visible, fingers separated and uncrossed",
+                "one hand only, in profile, thumb clearly separated",
+                "hands below the frame line",
+                "relaxed open palm, no object held"
+              ],
+              "markdown": "* **Why it breaks:** Hands occupy few pixels, appear in near-infinite configurations, and self-occlude. The model averages plausible finger counts rather than committing to five.\n* **Risk multiplier:** Hands *interacting with an object* (gripping, pouring, typing) are substantially harder than hands at rest.\n* **Mitigation terms:** `\"hands resting flat and fully visible, fingers separated and uncrossed\"` · `\"one hand only, in profile, thumb clearly separated\"` · `\"hands below the frame line\"` · `\"relaxed open palm, no object held\"`\n* **Lowest-risk alternative:** Crop at the sternum or collarbone so hands fall outside the frame entirely."
+            },
+            {
+              "level": 3,
+              "title": "R2 — Teeth, Open Mouths & Broad Smiles",
+              "concept": "",
+              "prompts": [
+                "closed-lip smile, relaxed mouth corners",
+                "soft neutral expression, lips together",
+                "gentle smile without visible teeth",
+                "natural slightly uneven teeth, soft specular highlight"
+              ],
+              "markdown": "* **Why it breaks:** Teeth are small, repeated, near-identical units — the same structural problem as fingers. Open-mouth smiles frequently render fused, extra, or misaligned teeth.\n* **Mitigation terms:** `\"closed-lip smile, relaxed mouth corners\"` · `\"soft neutral expression, lips together\"` · `\"gentle smile without visible teeth\"`\n* **When teeth are required:** Move to a wider shot scale so the mouth occupies fewer pixels, or specify `\"natural slightly uneven teeth, soft specular highlight\"` to steer away from a rendered-plastic row."
+            },
+            {
+              "level": 3,
+              "title": "R3 — Legible Text, Logos & Numerals",
+              "concept": "",
+              "prompts": [
+                "a short word in clean geometric sans-serif, high contrast against a plain panel",
+                "text occupying at least 15% of frame width",
+                "single word, uppercase"
+              ],
+              "markdown": "* **Why it breaks:** Text is symbolic, not photographic. Models approximate letterform *texture* rather than spelling. Failure rate rises steeply with string length.\n* **Mitigation terms:** `\"a short word in clean geometric sans-serif, high contrast against a plain panel\"` · `\"text occupying at least 15% of frame width\"` · `\"single word, uppercase\"`\n* **Hard rule:** Keep strings **under ~12 characters**. Beyond that, generate a clean empty label area and composite the text in post. See `library/11-typography-graphics/text-rendering-reliability.md`."
+            },
+            {
+              "level": 3,
+              "title": "R4 — Refractive & Transparent Materials",
+              "concept": "",
+              "prompts": [
+                "thick-walled clear glass with visible edge refraction against a simple gradient backdrop",
+                "frosted glass diffusing the background into soft tone",
+                "liquid fill line clearly defined at two-thirds height"
+              ],
+              "markdown": "* **Why it breaks:** Glass, water, acrylic, and gemstones require the model to solve light transport it never explicitly learned — refraction, caustics, and correct background displacement.\n* **Mitigation terms:** `\"thick-walled clear glass with visible edge refraction against a simple gradient backdrop\"` · `\"frosted glass diffusing the background into soft tone\"` · `\"liquid fill line clearly defined at two-thirds height\"`\n* **Lowest-risk alternative:** Specify **frosted, satin, or tinted** rather than optically clear; back the subject with a plain surface so refraction errors have nothing complex to distort."
+            },
+            {
+              "level": 3,
+              "title": "R5 — Mirrors, Reflections & The Vanishing Photographer",
+              "concept": "",
+              "prompts": [
+                "reflection showing only the subject's shoulder and the far wall",
+                "shallow angled reflection, partially cropped",
+                "polished surface showing soft diffuse sheen rather than a sharp mirror image"
+              ],
+              "markdown": "* **Why it breaks:** A physically correct mirror must contain a consistent second view of the scene. Models produce reflections that disagree with the subject, or hallucinate a camera/figure that should be present but is not.\n* **Mitigation terms:** `\"reflection showing only the subject's shoulder and the far wall\"` · `\"shallow angled reflection, partially cropped\"` · `\"polished surface showing soft diffuse sheen rather than a sharp mirror image\"`\n* **Lowest-risk alternative:** Angle reflective surfaces away from the camera axis so they return light, not an image."
+            },
+            {
+              "level": 3,
+              "title": "R6 — Crowds, Repeated Faces & Background Figures",
+              "concept": "",
+              "prompts": [
+                "background figures softly out of focus and turned away from camera",
+                "three distinct silhouettes at background depth, faces not visible",
+                "single subject, empty environment"
+              ],
+              "markdown": "* **Why it breaks:** Secondary faces receive little attention budget and frequently render distorted, duplicated, or merged.\n* **Mitigation terms:** `\"background figures softly out of focus and turned away from camera\"` · `\"three distinct silhouettes at background depth, faces not visible\"` · `\"single subject, empty environment\"`"
+            },
+            {
+              "level": 3,
+              "title": "R7 — Fur, Hair Edges & Fine Strands",
+              "concept": "",
+              "prompts": [
+                "hair edge separated by a rim kicker against a darker background",
+                "tied-back hair with a clean silhouette",
+                "short-pile fur with visible directional nap"
+              ],
+              "markdown": "* **Why it breaks:** Strand-level detail sits at the resolution floor; edges smear into the background or clump into plastic sheets.\n* **Mitigation terms:** `\"hair edge separated by a rim kicker against a darker background\"` · `\"tied-back hair with a clean silhouette\"` · `\"short-pile fur with visible directional nap\"`"
+            },
+            {
+              "level": 3,
+              "title": "R8 — Symmetry Drift (Eyes, Ears, Paired Objects)",
+              "concept": "",
+              "prompts": [
+                "both eyes the same colour and lid height, symmetric catchlights at the same clock position",
+                "matching pair, identical in size and finish"
+              ],
+              "markdown": "* **Why it breaks:** Bilateral features are generated semi-independently; eye colour, lid height, and earring placement drift apart.\n* **Mitigation terms:** `\"both eyes the same colour and lid height, symmetric catchlights at the same clock position\"` · `\"matching pair, identical in size and finish\"`"
+            },
+            {
+              "level": 3,
+              "title": "R9 — Limb Count & Joint Direction",
+              "concept": "",
+              "prompts": [
+                "both arms fully visible and uncrossed",
+                "natural joint articulation, elbows bending forward",
+                "seated with legs together, feet flat on the floor"
+              ],
+              "markdown": "* **Why it breaks:** Occluded or foreshortened limbs invite the model to invent an extra arm or bend a knee backwards.\n* **Mitigation terms:** `\"both arms fully visible and uncrossed\"` · `\"natural joint articulation, elbows bending forward\"` · `\"seated with legs together, feet flat on the floor\"`"
+            },
+            {
+              "level": 3,
+              "title": "R10 — Small Repeated Mechanical Detail",
+              "concept": "",
+              "prompts": [
+                "control surface shown at an oblique angle, individual markings not legible",
+                "shallow depth of field softening the keyboard into texture"
+              ],
+              "markdown": "* **Why it breaks:** Keyboards, watch faces, control panels, and sprocket holes contain dense repeated units the model approximates rather than counts.\n* **Mitigation terms:** `\"control surface shown at an oblique angle, individual markings not legible\"` · `\"shallow depth of field softening the keyboard into texture\"`"
+            },
+            {
+              "level": 3,
+              "title": "R11 — Scale Coherence Between Objects",
+              "concept": "",
+              "prompts": [
+                "the bottle standing 18 cm tall beside a standard 9 cm espresso cup for scale",
+                "object sized to fill one third of frame height"
+              ],
+              "markdown": "* **Why it breaks:** Without a reference, models render a product, a hand, and a room at mutually impossible sizes.\n* **Mitigation terms:** `\"the bottle standing 18 cm tall beside a standard 9 cm espresso cup for scale\"` · `\"object sized to fill one third of frame height\"`"
+            },
+            {
+              "level": 3,
+              "title": "R12 — Physically Impossible Lighting",
+              "concept": "",
+              "prompts": [
+                "single key at 4:30, all cast shadows falling down and to camera left, consistent with that one source",
+                "no secondary shadow directions"
+              ],
+              "markdown": "* **Why it breaks:** The model matches *look* rather than simulating light, so shadows can fall toward the key and reflections can contradict the stated source.\n* **Mitigation terms:** `\"single key at 4:30, all cast shadows falling down and to camera left, consistent with that one source\"` · `\"no secondary shadow directions\"`\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part B — Risk Stacking (The Compounding Rule)",
+              "concept": "",
+              "prompts": [],
+              "markdown": "Risks do not add — they **multiply**. A request combining several hazards in one frame fails far more often than the individual rates suggest.\n\n| Stacked Request | Hazards Present | Verdict |\n| :--- | :--- | :--- |\n| Hands gripping a clear glass bottle, smiling with teeth, legible brand text on the label | R1 + R2 + R3 + R4 | **Very high risk** — split into separate generations or composite |\n| Portrait, closed lips, hands out of frame, matte packaging, plain backdrop | — | **Low risk** |\n| Crowd scene with legible signage and a mirrored storefront | R3 + R5 + R6 | **Very high risk** — generate plate and sign separately |\n\n**Practical rule:** when **three or more** hazards appear in a single frame, either reduce the shot (crop hands out, close the lips, frost the glass) or **split the image into separate generations and composite**. Say so plainly to the user rather than delivering a prompt that will burn their generation credits.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part C — The Mitigation Ladder (Apply In Order)",
+              "concept": "",
+              "prompts": [
+                "fingers separated and uncrossed",
+                "both eyes the same colour"
+              ],
+              "markdown": "1. **Remove** — can the hazard leave the frame? (crop hands out, drop the text, empty the background)\n2. **Simplify** — can it become a lower-risk variant? (frosted instead of clear, closed lips instead of a grin, one word instead of a sentence)\n3. **Shrink** — can it occupy fewer pixels? (push the keyboard out of focus, move the crowd to background depth)\n4. **Constrain** — can explicit phrasing pin the correct structure? (`\"fingers separated and uncrossed\"`, `\"both eyes the same colour\"`)\n5. **Split** — generate the hazardous element separately and composite it.\n\nAlways prefer the **earliest** rung that still serves the brief. Removing a hazard costs nothing; constraining one costs words and still carries risk.\n\n---"
+            },
+            {
+              "level": 2,
+              "title": "Part D — Best Use Cases",
+              "concept": "",
+              "prompts": [],
+              "markdown": "Beauty and portrait work (R1, R2, R7, R8) · Product and packaging (R3, R4, R11) · Retail, architecture and automotive (R5, R6) · Technology and UI photography (R10) · Any multi-element commercial frame (Part B)."
+            },
+            {
+              "level": 2,
+              "title": "Conflicts / Never Mix",
+              "concept": "",
+              "prompts": [
+                "hands below the frame line",
+                "fingers wrapped around the handle",
+                "laughing with visible teeth"
+              ],
+              "markdown": "Do not pair hazard-reducing phrasing with the hazard it removes — `\"hands below the frame line\"` contradicts `\"fingers wrapped around the handle\"`, and `\"closed-lip smile\"` contradicts `\"laughing with visible teeth\"`. Resolve to one before delivering."
             }
           ]
         }

@@ -36,19 +36,24 @@ jobs:
           if python3 $V gate "$VID" > /tmp/vid.txt; then
             echo "FAIL: video prompt missing audio passed the gate"; exit 1
           fi
+          # Stacked generation hazards (hands + teeth + legible text) must be held.
+          RISK="A woman holds a glass perfume bottle in both hands, her fingers wrapped around it, smiling to show her teeth, with a label reading PURE on the bottle, in 4:5 at eye level lit at 5600K at a 3:1 ratio on an 85mm lens at T2.8."
+          if python3 $V gate "$RISK" > /tmp/risk.txt; then
+            echo "FAIL: risk-stacked prompt passed the gate"; cat /tmp/risk.txt; exit 1
+          fi
+          grep -q "risk stacking" /tmp/risk.txt || { echo "FAIL: risk stacking gate did not fire"; exit 1; }
           echo "Quality gate regression passed."
 
       - name: Build portable prompts and ChatGPT ZIP (smoke test)
         run: |
+          # build-portable exits non-zero if any build exceeds its host's
+          # character limit (mini 4,000 for a Gem; core 8,000 for GPT Instructions).
           python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-portable --out /tmp/vpe-dist
           python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-chatgpt-zip --out /tmp/vpe-dist/chatgpt.zip
+          test -f /tmp/vpe-dist/portable-mini.md
           test -f /tmp/vpe-dist/portable-core.md
           test -f /tmp/vpe-dist/portable-full.md
           test -f /tmp/vpe-dist/chatgpt.zip
-          # core build must stay small enough for a GPT Instructions / Gem box
-          CORE_BYTES=$(wc -c < /tmp/vpe-dist/portable-core.md)
-          echo "portable-core.md = $CORE_BYTES bytes"
-          [ "$CORE_BYTES" -lt 8000 ] || { echo "portable-core.md too large for an Instructions/Gem box"; exit 1; }
 
       - name: Check JSON manifests and versions
         run: |

@@ -19,7 +19,7 @@ Use this index for **progressive disclosure**: read only the pillar files needed
 | :--- | :--- | :--- | :--- |
 | 09 | `library/09-art-direction/` | `materials-wardrobe-sets.md`, `visual-communication-techniques.md`, `art-direction-thinking-360.md` | Specifying materials/textures/sets, conceptual visual rhetoric (12 named techniques), insight-to-Big-Idea thinking, visual lineage & 360° campaign scaling |
 | 10 | `library/10-styles-mediums/` | `visual-mediums-styles.md` | Choosing live-action photo, 3D CGI (Octane/Unreal/Blender), illustration, vector, anime, stop-motion, mixed media |
-| 11 | `library/11-typography-graphics/` | `text-packaging-overlays.md` | Rendering accurate in-image text, packaging labels, posters, title cards, HUD overlays |
+| 11 | `library/11-typography-graphics/` | `text-packaging-overlays.md`, `text-rendering-reliability.md` | Rendering accurate in-image text, packaging labels, posters, title cards, HUD overlays — plus the five reliability levers (string length, glyph size, typeface class, contrast, orientation) and the generate-vs-composite decision |
 | 12 | `library/12-ui-ux-digital/` | `ui-ux-digital-systems.md`, `web-heroes-and-bento.md`, `mobile-icons-mockups.md` | Creating Web/App UI visuals, SaaS heroes, bento grids, glassmorphism, 3D icons, device mockups, spatial UI, digital platform specs |
 
 ## Zone C — Strategy, Industries & Consistency
@@ -28,10 +28,11 @@ Use this index for **progressive disclosure**: read only the pillar files needed
 | 13 | `library/13-ad-domains/` | `commercial-playbooks.md`, `luxury-beauty-fashion.md`, `food-tech-auto-social.md`, `enterprise-b2b-and-all-industries.md`, `corporate-office-and-business-terms.md` | Designing visuals for ANY industry (13 global B2B/enterprise verticals + 10 modern office/business environments + consumer advertising playbooks) |
 | 14 | `library/14-creative-problem-solving/` | `brief-to-visual-strategy.md`, `ux-and-ad-frameworks.md`, `rationale-and-pitch-systems.md` | Auditing websites/ads, solving creative/UI-UX problems, writing 4-line art direction rationales & pitching 360° visual concepts |
 | 15 | `library/15-consistency-continuity/` | `locks-and-controlnet.md` | Locking characters, brands, sets across multi-shot storyboards, or building ControlNet/ComfyUI stacks |
+| 16 | `library/16-generation-risk/` | `failure-modes-and-mitigation.md` | Any frame containing hands, teeth, legible text, glass/refraction, mirrors, crowds, fur or dense mechanical detail — the 12-hazard risk register, risk stacking, and the mitigation ladder |
 
 ## Rules, Modes, Examples, Adapters & Custom
 * **Modes (10):** `modes/01-problem-to-concept.md` through `modes/10-storyboard-sequence.md`
 * **Worked Examples (10):** `examples/image-and-ui-examples.md` & `examples/video-and-storyboard-examples.md`
-* **Rules:** `rules/compatibility.md`, `rules/prompt-grammar.md`, `rules/optical-translation-dict.md`
+* **Rules:** `rules/compatibility.md`, `rules/prompt-grammar.md`, `rules/optical-translation-dict.md`, `rules/negative-and-exclusion-grammar.md`
 * **Adapters:** `adapters/universal.md`, `adapters/platform-adapters.md`
 * **User Extensions:** `custom/` (preserved automatically during `--update`)

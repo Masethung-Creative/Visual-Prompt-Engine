@@ -30,13 +30,15 @@ Never load the whole library at once. Follow this 3-step routing sequence:
 ### Step B — Load Only Matching Library Pillars (`library/INDEX.md`)
 * **Zone A (Cinema & Motion Core):** `01-shots` • `02-angles` • `03-camera-lens` • `04-composition` • `05-lighting` • `06-color-grading` • `07-motion-video` • `08-audio-soundscape`
 * **Zone B (Craft & Digital Design):** `09-art-direction` • `10-styles-mediums` • `11-typography-graphics` • `12-ui-ux-digital`
-* **Zone C (Strategy, Ads & Continuity):** `13-ad-domains` • `14-creative-problem-solving` • `15-consistency-continuity`
+* **Zone C (Strategy, Ads & Continuity):** `13-ad-domains` • `14-creative-problem-solving` • `15-consistency-continuity` • `16-generation-risk`
+* **Always check `16-generation-risk`** when the frame contains hands, teeth, legible text, glass/refraction, mirrors, crowds, fur, or dense mechanical detail.
 * **Worked Examples (10 Benchmarks):** `examples/image-and-ui-examples.md` & `examples/video-and-storyboard-examples.md`
 * **User Extensions:** Check `custom/` if the user mentions their own brand/custom terms.
 * **Fast CLI Lookup, Audit & Linting:** Run `python scripts/vpe.py search "<term>"` to locate exact terms, `python scripts/vpe.py audit` to inspect pillar depth/term counts, or `python scripts/vpe.py lint "<prompt>"` to score prompts and catch conflicts automatically.
 
 ### Step C — Apply Rules & Output Adapter
 * Always validate against `rules/compatibility.md` and `rules/prompt-grammar.md`.
+* Phrase every exclusion affirmatively via `rules/negative-and-exclusion-grammar.md` — never write `"no X"` in a positive prompt.
 * Translate vague mood/brand words via `rules/optical-translation-dict.md`.
 * Default output uses `adapters/universal.md` (zero-custom natural language that works on **all** generative AI tools). Only add tool-specific blocks from `adapters/platform-adapters.md` when requested (or when the user asks for Midjourney/SDXL/ComfyUI/Veo/Kling syntax).
 
@@ -112,12 +114,13 @@ Score = 100 × Σ(wᵢ × Cᵢ) × Π(hard gate multipliers)
 
 | # | Category `Cᵢ` (0.00–1.00) | Weight `wᵢ` | Measures |
 | :--- | :--- | :--- | :--- |
-| 1 | **Slot Coverage** | 0.30 | Fraction of the 8 slots actually decided |
-| 2 | **Specificity** | 0.20 | Measurable values (mm, T-stop, Kelvin, ratio, hex, degrees) present; buzzwords subtract 0.15 each |
-| 3 | **Coherence** | 0.20 | A named subject (−0.5 if absent) + an action/state (−0.2) + prose, not a keyword list (−0.3) |
-| 4 | **Conflict Freedom** | 0.15 | 1.00 minus 0.5 per unresolved `rules/compatibility.md` conflict |
-| 5 | **Structure** | 0.10 | 60–180 words in 5 ordered attention zones |
-| 6 | **Mode Compliance** | 0.05 | Video: one primary camera move (−0.5) and Slot 10 audio present (−0.5) |
+| 1 | **Slot Coverage** | 0.26 | Fraction of the 8 slots actually decided |
+| 2 | **Specificity** | 0.18 | Measurable values (mm, T-stop, Kelvin, ratio, hex, degrees) present; buzzwords subtract 0.15 each |
+| 3 | **Coherence** | 0.18 | A named subject (−0.5 if absent) + an action/state (−0.2) + prose, not a keyword list (−0.3) |
+| 4 | **Conflict Freedom** | 0.13 | 1.00 minus 0.5 per unresolved `rules/compatibility.md` conflict |
+| 5 | **Risk Freedom** | 0.12 | × 0.72 per unmitigated hazard from `library/16-generation-risk/` (hands, teeth, legible text, refraction, mirrors, crowds, fur, dense detail) |
+| 6 | **Structure** | 0.08 | 60–180 words in 5 ordered attention zones |
+| 7 | **Mode Compliance** | 0.05 | Video: one primary camera move (−0.5) and Slot 10 audio present (−0.5) |
 
 **Hard gate multipliers** (applied to the whole score, so a fatal flaw can never be outvoted by adding more vocabulary):
 
@@ -125,6 +128,7 @@ Score = 100 × Σ(wᵢ × Cᵢ) × Π(hard gate multipliers)
 | :--- | :--- |
 | No identifiable subject | **× 0.40** |
 | Any unresolved compatibility conflict | **× 0.50** |
+| Three or more unmitigated generation hazards in one frame | **× 0.70** |
 | Video prompt with no audio direction | **× 0.75** |
 
 ### 5.2 The Optimisation Loop

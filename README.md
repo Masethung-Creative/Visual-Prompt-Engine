@@ -6,7 +6,7 @@
 
 Install it as a native Agent Skill, a ChatGPT Custom GPT, a Gemini Gem, or paste it into any AI chat.
 
-![Version](https://img.shields.io/badge/version-2.5.0-brightgreen.svg)
+![Version](https://img.shields.io/badge/version-2.6.0-brightgreen.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
 ![Format](https://img.shields.io/badge/format-SKILL.md-orange)
@@ -65,14 +65,15 @@ python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py b
 
 ## What's Inside
 
-* **15 Concept-First Library Pillars (`library/`)** — every technique drills top-to-bottom (*What is it → Visual Idea Behind It → Sub-Types → Exact Prompt Terms, Pairings & Conflicts*) across **3 Zones**:
+* **16 Concept-First Library Pillars (`library/`)** — every technique drills top-to-bottom (*What is it → Visual Idea Behind It → Sub-Types → Exact Prompt Terms, Pairings & Conflicts*) across **3 Zones**:
   * **Zone A — Cinema & Motion Core:** `01-shots` · `02-angles` · `03-camera-lens` · `04-composition` · `05-lighting` · `06-color-grading` · `07-motion-video` · `08-audio-soundscape`
   * **Zone B — Craft, Mediums & Digital Design:** `09-art-direction` · `10-styles-mediums` · `11-typography-graphics` · `12-ui-ux-digital`
-  * **Zone C — Strategy, Industries & Continuity:** `13-ad-domains` · `14-creative-problem-solving` · `15-consistency-continuity`
+  * **Zone C — Strategy, Industries & Continuity:** `13-ad-domains` · `14-creative-problem-solving` · `15-consistency-continuity` · `16-generation-risk`
 * **10 Dedicated Mode Playbooks (`modes/`):** Problem-to-Concept · Text-to-Image · Image-to-Image (edit/inpaint/outpaint/relight/placement) · Text-to-Video · Image-to-Video · Start-to-End Frame · Video-to-Video · Reverse Engineer (image/video → prompt) · Prompt Optimizer · Multi-Shot Storyboard.
 * **35-entry Emotion / Intent / Art-Direction dictionary**, **12 named visual rhetoric techniques**, a **360° art-direction thinking framework**, a **6-group compatibility matrix**, and a **zero-custom universal adapter** (plus optional Midjourney, SDXL/ComfyUI, Flux, Veo, Kling syntax blocks).
 * **All global industries + corporate/office terms (`13-ad-domains/`):** 12 industry verticals, 10 modern office environments, 10 business scenarios, and 8 consumer advertising playbooks.
 * **Mandatory release gate (score ≥ 90):** the engine scores every draft before you see it and will not deliver a prompt below **90/100**, or one where any single category falls under **0.70**. Below the bar it optimises the highest-gain category first and re-scores, up to 4 passes. The score is a weighted model — `100 × Σ(wᵢ × Cᵢ) × Π(hard gates)` over Slot Coverage, Specificity, Coherence, Conflict Freedom, Structure and Mode Compliance — with multiplicative gates so a missing subject (×0.40) or an unresolved conflict (×0.50) can't be outvoted by stuffing in more vocabulary.
+* **Generation risk register (`library/16-generation-risk/`):** the 12 structures that fail even in a well-specified prompt — hands on objects, visible teeth, legible text, glass and refraction, mirrors, crowds, fur, dense mechanical detail — each with mitigation phrasing and a lower-risk alternative. Hazards **multiply** rather than add, so three or more in one frame trip a hard gate and the engine will tell you to split the shot and composite instead of burning your generation credits.
 * **10 gold-standard worked examples (`examples/`):** before → after benchmarks for every mode.
 * **Cross-platform portable builds (`dist/`):** one-paste prompts for ChatGPT, Gemini, and any chat — generated from the same source as the full skill, so they never drift.
 * **Built-in Python CLI (`scripts/vpe.py`):** validation, depth/term-count audit, instant search, automated conflict linter, update checker, catalog build, and the ChatGPT/portable packagers.
@@ -99,7 +100,7 @@ For **ChatGPT**, the **Gemini app**, and **any other chat**, see the per-platfor
 ```bash
 SKILL=plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py
 
-python $SKILL validate                 # Validate 15 pillars, 10 modes, frontmatter & links
+python $SKILL validate                 # Validate all pillars, 10 modes, frontmatter & links
 python $SKILL search "choker"          # Search any visual term across all pillars/modes/rules/custom
 python $SKILL lint "epic 14mm flattering beauty portrait, T1.4 bokeh everything sharp, 8k"
 python $SKILL lint --breakdown --mode video "<prompt>"   # full category maths, video rules
@@ -117,7 +118,7 @@ python $SKILL info                     # Show installed version & stats
 
 ## Interactive Explorer
 
-A zero-backend web app under [`docs/`](docs/) — enable **GitHub Pages** from `/docs` on `main`. It visualises all 15 pillars as a 4-tier node graph and radial map, composes prompts live, lints them in the browser, and — on the **Install Anywhere** tab — hands you the portable prompt and per-platform commands with one-click copy.
+A zero-backend web app under [`docs/`](docs/) — enable **GitHub Pages** from `/docs` on `main`. It visualises all pillars as a 4-tier node graph and radial map, composes prompts live, lints them in the browser, and — on the **Install Anywhere** tab — hands you the portable prompt and per-platform commands with one-click copy.
 
 ---
 
@@ -136,9 +137,9 @@ Visual-Prompt-Engine/
 │       ├── SKILL.md                     Progressive-disclosure router
 │       ├── version.json                 Version metadata for the updater
 │       ├── TERM_SCHEMA.md               4-Level Concept-First Term Card schema
-│       ├── library/                     15 modular taxonomy pillars + INDEX.md
+│       ├── library/                     16 modular taxonomy pillars + INDEX.md
 │       ├── modes/                       10 dedicated prompt & strategy modes
-│       ├── rules/                       Compatibility matrix, grammar & 35-entry dictionary
+│       ├── rules/                       Compatibility, grammar, exclusion grammar & dictionary
 │       ├── adapters/                    Universal core + platform syntax adapters
 │       ├── scripts/vpe.py               CLI: validate, lint, search, catalog, packagers
 │       └── custom/                      User-owned Term Cards (preserved on update)

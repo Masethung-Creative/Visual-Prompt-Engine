@@ -3,6 +3,20 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic Versioning](https://semver.org)
 
+## [2.6.0] — 2026-12-07
+
+### Added
+- **Pillar 16 — Generation Risk, Failure Modes & Mitigation (`library/16-generation-risk/`):** a 12-entry risk register covering the structures that fail even in a well-specified prompt — hands interacting with objects, visible teeth, legible text and numerals, refractive and transparent materials, mirrors and reflections, crowds and background faces, fur and fine hair edges, symmetry drift, limb count, dense mechanical detail, scale coherence, and impossible lighting. Each entry explains why the structure breaks, gives mitigation phrasing, and names a lower-risk alternative. Includes the **risk-stacking rule** (hazards multiply rather than add) and a five-rung **mitigation ladder** (remove → simplify → shrink → constrain → split).
+- **Risk Freedom — a seventh scoring category (weight 0.12):** every unmitigated hazard multiplies the category by 0.72, and **three or more hazards in one frame trigger a ×0.70 hard gate**. A prompt stacking hands, teeth and legible text previously scored 96 and was released; it now scores 62 and is held, with each hazard named and its fix given.
+- **Text Rendering Reliability (`library/11-typography-graphics/text-rendering-reliability.md`):** the five levers that decide whether glyphs render correctly — string length, glyph size in frame, typeface class, contrast and isolation, and orientation — with a reliability table per lever, the generate-versus-composite decision, and a hard rule that any number with real-world consequence is composited rather than generated.
+- **Negative & Exclusion Grammar (`rules/negative-and-exclusion-grammar.md`):** the affirmative-rewrite rule with a translation table, guidance on which stacks have a real negative channel and what belongs in it, **exclusion by selection** (choosing a medium, scale or material that structurally precludes the problem), and a four-rung exclusion ladder.
+- **`portable-mini.md` — a third portable build (~3,400 characters)** for instruction boxes that cannot hold the core build.
+
+### Fixed
+- **Portable builds were measured in bytes against character limits.** Host limits are counted in characters, and the files contain multi-byte punctuation, so the check was wrong in the stricter direction. All limits are now character-based and enforced per variant, and `build-portable` exits non-zero if any build exceeds its host's limit.
+- **The Gemini guide pointed Gem users at a build that does not fit.** A Gem instruction box holds roughly 4,000 characters while the core build is ~7,900, so it would have been truncated — silently dropping the release gate at the end of the file. The guide now specifies `portable-mini.md`, and the any-tool guide maps every host to the correct build by character limit.
+- Pillar counts in `vpe.py` help text, the audit footer and the `list` output are now derived from the pillar list rather than hardcoded to 15.
+
 ## [2.5.0] — 2026-12-07
 
 ### Added

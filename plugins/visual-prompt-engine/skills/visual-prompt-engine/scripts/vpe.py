@@ -31,6 +31,7 @@ EXPECTED_PILLARS = [
     "13-ad-domains",
     "14-creative-problem-solving",
     "15-consistency-continuity",
+    "16-generation-risk",
 ]
 EXPECTED_MODES = [
     "01-problem-to-concept.md",
@@ -75,6 +76,7 @@ PILLAR_META = {
     "13-ad-domains": ("Industries, Ads & Corporate", "Zone C — Strategy, Industries & Continuity"),
     "14-creative-problem-solving": ("Creative Problem Solving", "Zone C — Strategy, Industries & Continuity"),
     "15-consistency-continuity": ("Consistency & ControlNet", "Zone C — Strategy, Industries & Continuity"),
+    "16-generation-risk": ("Generation Risk & Mitigation", "Zone C — Strategy, Industries & Continuity"),
 }
 
 BUZZWORDS = [
@@ -176,13 +178,55 @@ GATE_CATEGORY_FLOOR = 0.70    # no single category may fall below this
 GATE_MAX_PASSES = 4           # optimisation attempts before graceful exit
 
 CATEGORY_WEIGHTS = {
-    "slot_coverage": 0.30,
-    "specificity": 0.20,
-    "coherence": 0.20,
-    "conflict_freedom": 0.15,
-    "structure": 0.10,
+    "slot_coverage": 0.26,
+    "specificity": 0.18,
+    "coherence": 0.18,
+    "conflict_freedom": 0.13,
+    "risk_freedom": 0.12,
+    "structure": 0.08,
     "mode_compliance": 0.05,
 }
+
+# Generation hazards: structures that fail often even in a well-specified
+# prompt (library/16-generation-risk/). Each entry is
+# (code, label, hazard pattern, mitigation pattern, advice). A hazard counts
+# against the score only when no mitigating phrasing is present.
+RISK_RULES = [
+    ("R1", "hands interacting with an object",
+     r"\b(hands?|fingers?|palm|grip|gripping|holding|holds|clutching|typing|pouring)\b",
+     r"\b(below the frame|out of frame|cropped at|fingers separated|uncrossed|resting flat|open palm|hands not visible|one hand only)\b",
+     "Crop hands out, or specify 'fingers separated and uncrossed, fully visible'."),
+    ("R2", "visible teeth / open-mouth smile",
+     r"\b(teeth|grin|grinning|laughing|open[- ]mouth|broad smile|smiling widely|toothy)\b",
+     r"\b(closed[- ]lip|lips together|without visible teeth|neutral expression|soft smile)\b",
+     "Use a closed-lip smile, or widen the shot so the mouth occupies fewer pixels."),
+    ("R3", "legible text, logo or numerals",
+     # Only the rendering of glyphs is a hazard. Reserving empty space *for*
+     # copy ("negative space for a headline") is the mitigation, not the risk.
+     r"\b(lettering|wordmark|label reading|sign reading|text reading|spelling out|legible text|visible text|logo reading|numerals?)\b",
+     r"\b(blank|unmarked|empty label|reserved for type|space for|single word|one short word|under ten characters|uppercase word|illegible|composite)\b",
+     "Keep strings under ~12 characters and large in frame, or reserve an empty panel and composite the type."),
+    ("R4", "refractive / transparent material",
+     r"\b(clear glass|transparent|crystal|refract\w*|acrylic|gemstone|diamond|water[- ]filled|glass bottle)\b",
+     r"\b(frosted|satin|tinted|opaque|matte|simple gradient backdrop|plain backdrop|unobstructed backdrop)\b",
+     "Prefer frosted/satin/tinted, and back the subject with a plain surface."),
+    ("R5", "mirror or reflective image",
+     r"\b(mirror|mirrored|reflection of|reflective storefront|polished chrome|specular mirror)\b",
+     r"\b(soft diffuse sheen|angled away|partially cropped|shallow angled reflection|no visible reflection)\b",
+     "Angle reflective surfaces away from the camera, or specify a diffuse sheen instead of a sharp image."),
+    ("R6", "crowd or background faces",
+     r"\b(crowd|crowded|bystanders|onlookers|background (?:people|figures|faces)|many people|group of people)\b",
+     r"\b(out of focus|turned away|faces not visible|silhouett\w+|soft(?:ly)? blurred|background depth)\b",
+     "Push background figures out of focus and turn them away from camera."),
+    ("R7", "fur or fine hair edges",
+     r"\b(fur|furry|fluffy|whiskers|flyaway hair|loose strands|feathered edge)\b",
+     r"\b(rim kicker|tied[- ]back|clean silhouette|short[- ]pile|directional nap|separated by a rim)\b",
+     "Separate hair/fur edges with a rim kicker against a darker background."),
+    ("R10", "dense repeated mechanical detail",
+     r"\b(keyboard|keypad|watch face|dial|control panel|circuit|dashboard gauges|dense buttons)\b",
+     r"\b(oblique angle|not legible|shallow depth of field|softened into texture|out of focus)\b",
+     "Shoot dense detail obliquely or soften it with shallow depth of field."),
+]
 
 # Measurable, checkable values — the opposite of hype adjectives.
 SPECIFICITY_PATTERNS = [
@@ -384,7 +428,30 @@ def score_prompt(prompt: str, mode: str = "auto") -> dict:
             issues.append(("ERROR", f"Conflict — {name}", fix))
     conflict_freedom = max(0.0, 1.0 - 0.5 * len(conflicts))
 
-    # --- C5 Structure (0-1): length band and real prose -------------------
+    # --- C5 Risk freedom (0-1): unmitigated generation hazards ------------
+    unmitigated: list[tuple[str, str, str]] = []
+    for code, label, hazard, mitigation, advice in RISK_RULES:
+        if re.search(hazard, low) and not re.search(mitigation, low):
+            unmitigated.append((code, label, advice))
+    # Risks compound rather than add: each unmitigated hazard removes a
+    # growing share of what remains.
+    risk_freedom = 1.0
+    for _ in unmitigated:
+        risk_freedom *= 0.72
+    for code, label, advice in unmitigated:
+        issues.append((
+            "WARN" if len(unmitigated) < 3 else "ERROR",
+            f"Generation risk {code} — {label}",
+            advice,
+        ))
+    if len(unmitigated) >= 3:
+        issues.append((
+            "ERROR",
+            f"Risk stacking — {len(unmitigated)} unmitigated hazards in one frame",
+            "Three or more hazards multiply the failure rate. Reduce the shot or split into separate generations and composite.",
+        ))
+
+    # --- C6 Structure (0-1): length band and real prose -------------------
     if 60 <= n_words <= 180:
         structure = 1.0
     elif 40 <= n_words < 60 or 180 < n_words <= 220:
@@ -436,6 +503,7 @@ def score_prompt(prompt: str, mode: str = "auto") -> dict:
         "specificity": specificity,
         "coherence": coherence,
         "conflict_freedom": conflict_freedom,
+        "risk_freedom": risk_freedom,
         "structure": structure,
         "mode_compliance": mode_compliance,
     }
@@ -450,6 +518,8 @@ def score_prompt(prompt: str, mode: str = "auto") -> dict:
         gates.append(("unresolved conflict", 0.50))
     if is_video and not re.search(AUDIO_MARKERS, low):
         gates.append(("video missing audio", 0.75))
+    if len(unmitigated) >= 3:
+        gates.append((f"risk stacking ({len(unmitigated)} hazards)", 0.70))
     multiplier = 1.0
     for _, m in gates:
         multiplier *= m
@@ -524,6 +594,7 @@ CATEGORY_REMEDIES = {
     "specificity": "Replace adjectives with measurable values: focal length in mm, T-stop, Kelvin, contrast ratio, hex colour, angle in degrees.",
     "coherence": "Name the subject and what it is doing, then bind every technical term to it in flowing sentences.",
     "conflict_freedom": "Resolve the flagged optical/tonal contradiction — commit to one side of it.",
+    "risk_freedom": "Mitigate the flagged generation hazards (library/16-generation-risk/): remove them from frame, simplify the material, shrink them in frame, or constrain the structure explicitly.",
     "structure": "Rewrite as 5 ordered sentences (container & camera, subject & material, depth & space, light & atmosphere, optics & grade) within 60-180 words.",
     "mode_compliance": "For video: keep ONE primary camera move and add Slot 10 audio (room tone, foley, dialogue or an explicit no-music lock).",
 }
@@ -634,7 +705,7 @@ def cmd_audit(_args: argparse.Namespace) -> int:
         status = "DEEP" if (kb >= 8.0 and prompts >= 10) else "SOLID" if (kb >= 3.0 and secs >= 4) else "THIN"
         print(f"{pillar_id:28s} | {len(files):5d} | {kb:5.1f} | {secs:4d} | {terms:5d} | {prompts:7d} | {status}")
     print("-" * 80)
-    print(f"{'TOTAL (15 Pillars)':28s} | {tot_files:5d} | {tot_kb:5.1f} | {tot_secs:4d} | {tot_terms:5d} | {tot_prompts:7d} | OK")
+    print(f"{f'TOTAL ({len(EXPECTED_PILLARS)} Pillars)':28s} | {tot_files:5d} | {tot_kb:5.1f} | {tot_secs:4d} | {tot_terms:5d} | {tot_prompts:7d} | OK")
     return 0
 
 
@@ -798,17 +869,7 @@ PORTABLE_FULL_FILES = [
 # rather than concatenated so it stays inside tight host limits.
 PORTABLE_CORE_BODY = """## Routing — pick the mode, then decide every slot
 
-Match the request to ONE mode and work in that frame:
-1. Problem-to-Concept — open-ended ad/brand/UI brief ("help me design…") -> 3 A/B directions + prompts.
-2. Text-to-Image — new still from text.
-3. Image-to-Image — edit, inpaint, outpaint, relight, restyle, product placement.
-4. Text-to-Video — new clip from text (motion + native audio).
-5. Image-to-Video — animate an existing image without morphing/drift.
-6. Start-to-End Frame — controlled transition between frame A and frame B.
-7. Video-to-Video — restyle, recam, relight, motion-transfer a clip.
-8. Reverse Engineer — decode an uploaded/described image or video into a prompt.
-9. Prompt Optimizer — audit, fix conflicts, upgrade a draft prompt.
-10. Storyboard — 3–10 consistent shots with continuity locks.
+Match the request to ONE mode: 1 Problem-to-Concept (open brief -> 3 directions + prompts) · 2 Text-to-Image · 3 Image-to-Image (edit/inpaint/outpaint/relight/placement) · 4 Text-to-Video · 5 Image-to-Video (no morph/drift) · 6 Start-to-End Frame · 7 Video-to-Video (restyle/recam/motion transfer) · 8 Reverse Engineer (image or video -> prompt) · 9 Prompt Optimizer · 10 Storyboard (3-10 shots with continuity locks).
 
 ## The 8-slot visual matrix (fill every relevant slot; an empty slot hands the choice to generic defaults)
 
@@ -823,29 +884,21 @@ Match the request to ONE mode and work in that frame:
 Video adds Slot 9 (one primary motion rig + physics lag) and Slot 10 (native audio soundscape).
 
 ## Translate vague mood/brand words into measurable craft
-Never output empty hype ("cinematic", "epic", "8k", "masterpiece", "hyperrealistic", "trending", "unreal engine 5", "award winning").
-Convert feeling -> physics, e.g.: trustworthy/corporate = eye-level 35–50mm, soft 2:1 key, cool-neutral 5600K, generous negative space; premium/luxury = controlled single-source hard key, deep black fill, 85–105mm, matte materials, restrained palette; energetic = Dutch tilt, hard rim, saturated complementary palette; appetizing food = warm 3200–5200K, 3/4 backlight, visible condensation/steam. State colors bound directly before the noun they belong to.
+Never output empty hype ("cinematic", "epic", "8k", "masterpiece", "hyperrealistic", "trending", "unreal engine 5", "award winning"). Convert feeling -> physics: trustworthy/corporate = eye-level 35-50mm, soft 2:1 key, 5600K, generous negative space · premium/luxury = single-source hard key, deep black fill, 85-105mm, matte materials, restrained palette · energetic = Dutch tilt, hard rim, saturated complementary palette · appetizing food = warm 3200-5200K, 3/4 backlight, condensation/steam. Bind colors directly before the noun they belong to.
 
 ## Compatibility — refuse these conflicts
-- Macro/ECU together with extreme-wide vista. - Fisheye with plumb/telephoto straight verticals.
-- Wide-open shallow bokeh (T1.2–T1.4) with "everything sharp / deep focus".
-- Ultra-wide (12–18mm) close-up for a flattering beauty portrait (use 65–105mm).
-- High-key/shadowless together with noir chiaroscuro 16:1+. - Ring-light with deep Rembrandt sculptural shadows.
-- Cold fluorescent green on food/beverage. - Low upward pitch while also looking down.
-- Extreme-wide while rendering pores/iris micro-expression. - Plumb bilateral symmetry with a Dutch tilt.
-- Cropping across a joint (knee/ankle/wrist/elbow/chin); crop at mid-calf, mid-thigh, waist, sternum or collarbone instead.
-- One primary camera move per video clip (never 3+ competing moves).
+Macro/ECU with extreme-wide vista · fisheye with plumb/telephoto straight verticals · wide-open bokeh (T1.2-1.4) with "everything sharp/deep focus" · ultra-wide 12-18mm for a flattering beauty close-up (use 65-105mm) · high-key/shadowless with noir chiaroscuro 16:1+ · ring-light with deep Rembrandt shadows · cold fluorescent green on food/beverage · low upward pitch while looking down · extreme-wide while rendering pores/iris detail · plumb bilateral symmetry with a Dutch tilt · cropping across a joint (knee/ankle/wrist/elbow/chin — crop at mid-calf, mid-thigh, waist, sternum or collarbone) · 3+ competing camera moves in one clip.
 
 ## Output format (ready to paste)
 ```
 ## [Shot / Asset Name] — [one-line strategic intent]
-**Telemetry Matrix** — one row per filled slot (1–8, +9/10 for video).
-**Universal Prompt (works across all generative AI)** — 80–180 words, 5 ordered zones:
- 1 container/medium/camera geometry; 2 hero subject + color-bound material + blocking/gaze;
- 3 foreground/background/negative-space; 4 lighting direction+Kelvin+ratio+atmosphere;
- 5 optics+sensor/film+color finish; (6 video: one motion trajectory + physics lag + audio).
+**Telemetry Matrix** — one row per filled slot (1-8, +9/10 for video).
+**Universal Prompt** — 80-180 words, 5 ordered zones: 1 container/medium/camera geometry;
+ 2 hero subject + color-bound material + blocking/gaze; 3 foreground/background/negative-space;
+ 4 lighting direction+Kelvin+ratio+atmosphere; 5 optics+sensor/film+color finish;
+ (6 video: one motion trajectory + physics lag + audio).
 **[Platform block]** — only if asked (Midjourney --ar/::, SDXL/ComfyUI weights, Veo/Kling). Default output uses zero model-specific flags.
-**Variations** — 2–3 one-line slot swaps.
+**Variations** — 2-3 one-line slot swaps.
 ```
 
 ## MANDATORY RELEASE GATE — never deliver a prompt scoring under 90
@@ -856,15 +909,24 @@ Score = 100 x sum(weight x category) x product(hard gate multipliers)
 
 | Category (0.00-1.00) | Weight | Measures |
 | --- | --- | --- |
-| Slot Coverage | 0.30 | fraction of the 8 slots actually decided |
-| Specificity | 0.20 | measurable values present (mm, T-stop, Kelvin, ratio, hex, degrees); each buzzword -0.15 |
-| Coherence | 0.20 | named subject (-0.5 if absent) + action/state (-0.2) + prose not a keyword list (-0.3) |
-| Conflict Freedom | 0.15 | 1.00 minus 0.5 per unresolved conflict from the list above |
-| Structure | 0.10 | 60-180 words in the 5 ordered zones |
+| Slot Coverage | 0.26 | fraction of the 8 slots actually decided |
+| Specificity | 0.18 | measurable values present (mm, T-stop, Kelvin, ratio, hex, degrees); each buzzword -0.15 |
+| Coherence | 0.18 | named subject (-0.5 if absent) + action/state (-0.2) + prose not a keyword list (-0.3) |
+| Conflict Freedom | 0.13 | 1.00 minus 0.5 per unresolved conflict from the list above |
+| Risk Freedom | 0.12 | x0.72 per unmitigated generation hazard (see the risk register below) |
+| Structure | 0.08 | 60-180 words in the 5 ordered zones |
 | Mode Compliance | 0.05 | video: one primary camera move (-0.5) and audio present (-0.5) |
 
 Hard gate multipliers, applied to the whole score so a fatal flaw cannot be outvoted by adding vocabulary:
-no identifiable subject **x0.40** · any unresolved conflict **x0.50** · video with no audio direction **x0.75**.
+no identifiable subject **x0.40** · any unresolved conflict **x0.50** · three or more unmitigated hazards **x0.70** · video with no audio direction **x0.75**.
+
+## Generation risk register — mitigate before delivering
+These fail often even in a well-specified prompt; each counts only when left unmitigated.
+R1 hands on an object (crop out, or "fingers separated and uncrossed") · R2 visible teeth (closed-lip smile) · R3 legible text/logos/numerals (under ~12 chars and large in frame, or reserve a blank panel and composite) · R4 clear glass/refraction (prefer frosted/satin/tinted on a plain backdrop) · R5 mirrors (angle away, or diffuse sheen) · R6 crowds/background faces (out of focus, turned away) · R7 fur/fine hair edges (rim kicker on a darker background) · R8 paired features drifting (state both eyes matching) · R9 limb count (both arms visible, uncrossed) · R10 dense mechanical detail (oblique angle or shallow DoF) · R11 scale coherence (give a reference object) · R12 impossible lighting (one key, shadows consistent).
+**Risk stacking:** 3+ hazards in one frame multiply the failure rate — reduce the shot, or split into separate generations and composite, and say so.
+
+## Exclusion grammar — never write "no X"
+State the desired condition affirmatively: "no clutter" -> "a clean unobstructed matte backdrop"; "no text" -> "a blank unmarked surface"; "no hands" -> "cropped at the sternum". Strongest is exclusion by selection — a medium, shot scale or material that structurally precludes the problem. Use a real negative channel, where one exists, for artefact terms only (lowres, watermark, duplicate, deformed), never for composition.
 
 Loop:
 1. Draft. 2. Score all six categories. 3. If score >= 90 AND every category >= 0.70, deliver.
@@ -898,27 +960,67 @@ def _skill_description() -> str:
     return m.group(1).strip() if m else ""
 
 
+# The smallest useful build: fits a ~4,000-character Gem instruction box.
+# Keeps the slot matrix, the gate, the top hazards and the output shape.
+PORTABLE_MINI_BODY = """## Decide every slot before writing
+1 Container & Framing — medium, aspect ratio, shot scale, safe cut-line. 2 Camera Geometry — height, pitch, yaw, roll, projection.
+3 Subject & Material — who/what, color-bound textures, pose, expression, gaze. 4 Z-Depth & Space — foreground, background, negative space for copy.
+5 Lighting — key clock angle, Kelvin, key:fill ratio, negative fill, rim. 6 Atmosphere — haze, particulates, specularity, shadow edge.
+7 Optics — focal length, T-stop, DoF, bokeh, shutter (or 3D/vector craft). 8 Capture & Grade — sensor/film, grain, LUT, palette & brand hex.
+Video adds: one primary camera move with physics lag, and a native audio line.
+
+## Write it as 5 ordered sentences, 80-180 words
+1 container/medium/camera geometry · 2 subject + material + blocking/gaze · 3 foreground/background/negative space · 4 light direction + Kelvin + ratio + atmosphere · 5 optics + sensor/film + grade. Video adds motion + audio.
+
+## Never
+Empty hype ("cinematic", "epic", "8k", "masterpiece", "hyperrealistic", "trending"). Write measurable values instead: mm, T-stop, Kelvin, ratios, degrees, hex.
+Never write "no X" — state the desired condition: "no clutter" -> "a clean unobstructed matte backdrop"; "no hands" -> "cropped at the sternum".
+Never combine: macro with extreme-wide · fisheye with straight verticals · T1.4 bokeh with "everything sharp" · 12-18mm with a flattering beauty close-up · high-key with noir 16:1 · low upward pitch with looking down · symmetry with a Dutch tilt · a crop across a joint · 3+ camera moves in one clip.
+
+## Generation hazards — mitigate or the image fails
+Hands on an object (crop out, or "fingers separated and uncrossed") · visible teeth (closed-lip smile) · legible text (under ~12 characters and large in frame, or reserve a blank panel and composite) · clear glass (prefer frosted/tinted on a plain backdrop) · mirrors (angle away) · background faces (out of focus, turned away) · fur/hair edges (rim kicker) · dense mechanical detail (oblique or shallow DoF). Three or more in one frame: reduce the shot or split into separate generations, and say so.
+
+## Release gate — do not deliver below 90
+Score each draft: slot coverage 0.26 · specificity 0.18 · coherence 0.18 (a named subject, an action, real prose — not a keyword list) · conflict freedom 0.13 · risk freedom 0.12 · structure 0.08 · video compliance 0.05. Multiply the total by 0.40 if there is no subject, 0.50 if a conflict is unresolved, 0.70 if three or more hazards stack, 0.75 if a video prompt has no audio.
+Deliver only at >= 90 with every category >= 0.70. Otherwise fix the weakest category and re-score, up to 4 passes; if it still falls short, deliver the best version, give its score, say what is weak, and ask for the missing input.
+
+## Output
+Shot name + one-line intent · the slot table · the universal prompt (no model-specific flags unless asked) · 2-3 one-line variations.
+"""
+
+
 def _portable_header(ver: str, variant: str) -> str:
+    if variant == "mini":
+        return (
+            f"# Visual Prompt Engine v{ver} — Portable System Prompt (mini)\n\n"
+            "> **Role:** You ARE the Visual Prompt Engine. Turn any visual request into a "
+            "measurable, model-agnostic image or video prompt using the slots, rules and "
+            "release gate below. Replace vague hype with geometry, light, material and optics.\n\n"
+            "---\n\n"
+        )
     return (
         f"# Visual Prompt Engine v{ver} — Portable System Prompt ({variant})\n\n"
-        "Paste this whole block as your system prompt / custom instructions "
-        "(ChatGPT Custom GPT, Gemini Gem, or any AI chat). It is self-contained: "
-        "no files, scripts, or external links are required.\n\n"
         "> **Role:** You ARE the Visual Prompt Engine. When a user asks for an AI "
         "image/video prompt, art-direction concept, storyboard, UI/ad visual, "
         "image-to-prompt breakdown, or prompt fix, follow the routing, the 8-slot "
-        "matrix, the compatibility rules, and the output format below. Replace vague "
-        "hype words with measurable geometry, light, material, motion, and layout.\n\n"
+        "matrix, the rules, and the release gate below. Replace vague hype with "
+        "measurable geometry, light, material, motion and layout.\n\n"
         "---\n\n"
     )
 
 
-def _portable_footer(ver: str) -> str:
+def _portable_footer(ver: str, variant: str = "core") -> str:
+    if variant == "mini":
+        return (
+            f"\n---\nCondensed build v{ver}. The full library (16 pillars, 10 modes, "
+            "worked examples) is open source; a host with native Agent Skill support can "
+            "install the complete skill folder instead.\n"
+        )
     return (
         "\n---\n\n"
         "## Portable Usage Notes\n"
         "* This build carries the decision framework. The full modular library "
-        "(15 pillars, 10 modes, 10 worked examples) lives in the open-source "
+        "(16 pillars, 10 modes, 10 worked examples) lives in the open-source "
         f"repository at v{ver}.\n"
         "* On a host with native Agent Skill support (Claude, ChatGPT Business/"
         "Enterprise/Edu, Codex, Antigravity), install the full `SKILL.md` folder "
@@ -931,7 +1033,9 @@ def _build_portable_text(variant: str) -> str:
     ver = vdata.get("version", "0.0.0")
     parts = [_portable_header(ver, variant)]
 
-    if variant == "core":
+    if variant == "mini":
+        parts.append(PORTABLE_MINI_BODY.strip() + "\n")
+    elif variant == "core":
         parts.append(PORTABLE_CORE_BODY.strip() + "\n")
     else:
         for rel in PORTABLE_FULL_FILES:
@@ -941,27 +1045,43 @@ def _build_portable_text(variant: str) -> str:
             body = _strip_frontmatter(path.read_text(encoding="utf-8")).strip()
             parts.append(f"<!-- source: {rel} -->\n\n{body}\n")
 
-    parts.append(_portable_footer(ver))
+    parts.append(_portable_footer(ver, variant))
     return "\n".join(parts)
+
+
+#  Host instruction-box limits are counted in CHARACTERS, not bytes, and the
+#  file contains multi-byte punctuation, so every check below uses len(str).
+PORTABLE_LIMITS = {
+    "mini": (4000, "fits a Gemini Gem box (~4,000 chars)"),
+    "core": (8000, "fits a ChatGPT Custom GPT / Project Instructions box (8,000 chars)"),
+    "full": (None, "use as a Knowledge file / API system prompt"),
+}
 
 
 def cmd_build_portable(args: argparse.Namespace) -> int:
     out_dir = Path(args.out) if args.out else (REPO_ROOT / "dist")
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    variants = ["core", "full"]
     written = []
-    for variant in variants:
+    for variant in ("mini", "core", "full"):
         text = _build_portable_text(variant)
         out_path = out_dir / f"portable-{variant}.md"
         out_path.write_text(text, encoding="utf-8")
-        written.append((out_path, len(text)))
+        written.append((out_path, text, variant))
 
-    for path, size in written:
-        kb = size / 1024.0
-        label = "fits GPT Instructions / Gem box" if "core" in path.name else "use as a Knowledge file"
-        print(f"PORTABLE BUILT: {path} ({size} chars, {kb:.1f} KB) — {label}")
-    return 0
+    failed = False
+    for path, text, variant in written:
+        chars = len(text)
+        limit, label = PORTABLE_LIMITS[variant]
+        status = ""
+        if limit is not None:
+            if chars > limit:
+                status = f"  !! OVER the {limit}-char limit by {chars - limit}"
+                failed = True
+            else:
+                status = f"  ({limit - chars} chars headroom)"
+        print(f"PORTABLE BUILT: {path} ({chars} chars) — {label}{status}")
+    return 1 if failed else 0
 
 
 def cmd_build_chatgpt_zip(args: argparse.Namespace) -> int:
@@ -1019,7 +1139,7 @@ def cmd_search(args: argparse.Namespace) -> int:
 
 def cmd_list(_args: argparse.Namespace) -> int:
     print(f"Visual Prompt Engine v{load_version().get('version')} — Taxonomy & Modes\n")
-    print("Library Pillars (15):")
+    print(f"Library Pillars ({len(EXPECTED_PILLARS)}):")
     for pillar in EXPECTED_PILLARS:
         pdir = SKILL_ROOT / "library" / pillar
         files = sorted(f.name for f in pdir.glob("*.md")) if pdir.is_dir() else []
@@ -1051,7 +1171,7 @@ def main() -> int:
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("validate", help="Validate skill structure, manifests, pillars, modes, examples, and links")
-    sub.add_parser("audit", help="Audit all 15 pillars for recursive depth, ordering, and term/prompt counts")
+    sub.add_parser("audit", help="Audit every pillar for recursive depth, ordering, and term/prompt counts")
 
     p_lint = sub.add_parser("lint", help="Score a prompt 0-100 across six weighted categories and apply the release gate")
     p_lint.add_argument("prompt", nargs="?", help="Prompt text to lint")
@@ -1077,11 +1197,11 @@ def main() -> int:
     p_zip = sub.add_parser("build-chatgpt-zip", help="Build an uploadable ChatGPT skill ZIP into dist/")
     p_zip.add_argument("--out", help="Custom output path for the .zip")
 
-    p_search = sub.add_parser("search", help="Search visual terms across all 15 pillars, modes, examples, rules, and custom/")
+    p_search = sub.add_parser("search", help="Search visual terms across all pillars, modes, examples, rules, and custom/")
     p_search.add_argument("query", help="Keyword or visual concept to search (e.g. 'choker', 'bento', 'dolly')")
     p_search.add_argument("--limit", type=int, default=25, help="Max results to display (default: 25)")
 
-    sub.add_parser("list", help="List all 15 pillars, 10 modes, and custom user files")
+    sub.add_parser("list", help="List all pillars, 10 modes, and custom user files")
     sub.add_parser("info", help="Show installed version, stats, and update command")
 
     args = parser.parse_args()
