@@ -18,6 +18,26 @@ jobs:
           python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py info
           python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-catalog --out /tmp/catalog-check.json
 
+      - name: Quality gate regression (scoring model must discriminate)
+        run: |
+          V=plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py
+          # A keyword list with no subject or action must be held, not released.
+          SALAD="16:9 35mm eye-level rembrandt 5600K 4:1 matte linen foreground background bokeh T2.0 kodak portra grain lut"
+          if python3 $V gate "$SALAD" > /tmp/salad.txt; then
+            echo "FAIL: keyword salad passed the release gate"; cat /tmp/salad.txt; exit 1
+          fi
+          grep -q "HOLD" /tmp/salad.txt || { echo "FAIL: salad not held"; exit 1; }
+          # A fully specified, coherent prompt must be released.
+          GOOD="Editorial photograph in 4:5, medium close-up from eye level with a slight 15 degree yaw. A woman in a charcoal wool coat, matte skin with visible pores, gazes to camera left with generous lead room. In the foreground a blurred brass railing cuts the frame; behind her a rain-streaked glass facade recedes, leaving quiet negative space in the upper right for a headline. Lit by a 4:30 Rembrandt key at 5600K at a 4:1 ratio with black negative fill camera right and a hard rim kicker separating her shoulder. Captured on an 85mm spherical lens at T2.0 with shallow bokeh, on Kodak Portra 400 with fine grain and warm halation."
+          python3 $V gate "$GOOD" > /tmp/good.txt || { echo "FAIL: good prompt was held"; cat /tmp/good.txt; exit 1; }
+          grep -q "PASS" /tmp/good.txt || { echo "FAIL: good prompt not passed"; exit 1; }
+          # A video prompt with no audio direction must be held (Slot 10).
+          VID="Wide shot in 16:9 from eye level on a 35mm lens, a man in a grey jacket walks across a wet concrete plaza, lit by overcast daylight at 5600K. Motion: a slow dolly in over 5 seconds."
+          if python3 $V gate "$VID" > /tmp/vid.txt; then
+            echo "FAIL: video prompt missing audio passed the gate"; exit 1
+          fi
+          echo "Quality gate regression passed."
+
       - name: Build portable prompts and ChatGPT ZIP (smoke test)
         run: |
           python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-portable --out /tmp/vpe-dist

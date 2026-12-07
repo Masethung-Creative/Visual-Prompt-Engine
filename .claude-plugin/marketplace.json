@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Universal taxonomy-driven Visual Prompt Engine for cinema, commercial advertising, UI/UX digital design, 3D/CGI, and AI video — installable on Claude, ChatGPT, Gemini, and any AI tool",
-    "version": "2.4.0"
+    "version": "2.5.0"
   },
   "plugins": [
     {
       "name": "visual-prompt-engine",
       "source": "./plugins/visual-prompt-engine",
       "description": "15 Concept-First visual pillars + 10 modes (Problem-to-Concept, T2I, I2I, T2V, I2V, Start-End Frame, V2V, Reverse Engineer, Optimizer, Storyboard) for all generative AI tools.",
-      "version": "2.4.0",
+      "version": "2.5.0",
       "category": "creative",
       "keywords": ["prompt-engineering", "cinematography", "advertising", "ui-ux", "ai-video", "midjourney", "flux", "veo", "sora", "kling"]
     }

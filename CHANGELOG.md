@@ -3,6 +3,21 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic Versioning](https://semver.org)
 
+## [2.5.0] — 2026-12-07
+
+### Added
+- **Mandatory Release Gate (score ≥ 90 before delivery):** The engine no longer hands a prompt to the user until it scores at least 90/100 **and** no single category falls below 0.70. Below that it optimises and re-scores, fixing the highest-gain category first, for up to 4 passes. If it still cannot clear the bar it delivers the best version with its score, names the categories that remain weak, and asks for the specific missing input — it never loops silently and never withholds output indefinitely. Enforced in `SKILL.md` §5 (all agent hosts), in both portable builds (hosts without Python), and in `vpe.py`.
+- **Weighted six-category scoring model** replacing the flat penalty count:
+  `Score = 100 × Σ(wᵢ × Cᵢ) × Π(hard gate multipliers)` over Slot Coverage (0.30), Specificity (0.20), Coherence (0.20), Conflict Freedom (0.15), Structure (0.10) and Mode Compliance (0.05).
+- **Hard gate multipliers** so a fatal flaw cannot be outvoted by adding vocabulary: no identifiable subject ×0.40, unresolved compatibility conflict ×0.50, video prompt with no audio direction ×0.75.
+- **Coherence detection:** a prompt must name a subject, describe an action or state, and read as prose rather than a parameter list. This closes a scoring hole in which a keyword list carrying no subject, action or intent scored a perfect 100 — it now scores 27 and is held.
+- **Mode-aware scoring:** video prompts are auto-detected and additionally required to carry one primary camera move and Slot 10 audio. A video prompt with no audio previously passed at 88; it now scores 57 and is held.
+- **`vpe.py gate`:** applies the release gate to a prompt and prints the verdict, the per-category breakdown, the optimisation order ranked by available score gain `wᵢ × (1 − Cᵢ)`, and the active hard gates. Exit code 0 on PASS, 1 on HOLD, for scripting.
+- **`vpe.py lint --mode {auto,image,video}` and `--breakdown`** for explicit mode selection and the full category maths.
+
+### Changed
+- **Browser linter in the Explorer** ported to the same weighted model, so the web tool, the CLI, and the agent instructions agree on every score. The Linter tab now shows the gate verdict and flags any category below the floor.
+
 ## [2.4.0] — 2026-12-07
 
 ### Added

@@ -100,5 +100,43 @@ Keep explanations concise—deliver ready-to-paste results in this clean structu
 
 ---
 
-## 5. Final Quality Bar
-Before sending any prompt, verify: **no empty critical slots • zero buzzword filler • zero conflicts from `rules/compatibility.md` • safe anatomical cut-lines • color bound directly before nouns • UI/ad copy negative space explicitly quiet • single primary camera move per video clip • real people/copyrighted IP described via original visual function.**
+## 5. Mandatory Release Gate (Score ≥ 90 Before Delivery)
+
+**Never hand a prompt to the user until it scores ≥ 90/100 and no single category falls below 0.70.** Score every draft silently, optimise, and re-score. Only the final passing version is shown.
+
+### 5.1 The Scoring Formula
+
+```
+Score = 100 × Σ(wᵢ × Cᵢ) × Π(hard gate multipliers)
+```
+
+| # | Category `Cᵢ` (0.00–1.00) | Weight `wᵢ` | Measures |
+| :--- | :--- | :--- | :--- |
+| 1 | **Slot Coverage** | 0.30 | Fraction of the 8 slots actually decided |
+| 2 | **Specificity** | 0.20 | Measurable values (mm, T-stop, Kelvin, ratio, hex, degrees) present; buzzwords subtract 0.15 each |
+| 3 | **Coherence** | 0.20 | A named subject (−0.5 if absent) + an action/state (−0.2) + prose, not a keyword list (−0.3) |
+| 4 | **Conflict Freedom** | 0.15 | 1.00 minus 0.5 per unresolved `rules/compatibility.md` conflict |
+| 5 | **Structure** | 0.10 | 60–180 words in 5 ordered attention zones |
+| 6 | **Mode Compliance** | 0.05 | Video: one primary camera move (−0.5) and Slot 10 audio present (−0.5) |
+
+**Hard gate multipliers** (applied to the whole score, so a fatal flaw can never be outvoted by adding more vocabulary):
+
+| Condition | Multiplier |
+| :--- | :--- |
+| No identifiable subject | **× 0.40** |
+| Any unresolved compatibility conflict | **× 0.50** |
+| Video prompt with no audio direction | **× 0.75** |
+
+### 5.2 The Optimisation Loop
+
+1. Draft the prompt.
+2. Score it against all six categories.
+3. **If score ≥ 90 AND every category ≥ 0.70 → deliver.**
+4. Otherwise, fix the category with the largest available gain first — `wᵢ × (1 − Cᵢ)` — then re-score.
+5. Repeat to a maximum of **4 passes**.
+6. **If still below 90 after the 4th pass:** deliver the best version anyway, state its score, name exactly which categories remain weak, and ask the user for the specific missing input (subject, brand, platform, mood). Never loop silently and never withhold output indefinitely.
+
+*CLI equivalent (when a shell is available):* `python scripts/vpe.py gate "<prompt>"` prints the verdict, the per-category breakdown, and the optimisation order. `vpe.py lint --breakdown` shows the same maths.
+
+### 5.3 Non-Negotiable Checks (any failure forces another pass)
+**No empty critical slots • zero buzzword filler • zero conflicts from `rules/compatibility.md` • safe anatomical cut-lines • color bound directly before nouns • UI/ad copy negative space explicitly quiet • single primary camera move per video clip • real people/copyrighted IP described via original visual function.**

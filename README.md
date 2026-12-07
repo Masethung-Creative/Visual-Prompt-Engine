@@ -6,7 +6,7 @@
 
 Install it as a native Agent Skill, a ChatGPT Custom GPT, a Gemini Gem, or paste it into any AI chat.
 
-![Version](https://img.shields.io/badge/version-2.4.0-brightgreen.svg)
+![Version](https://img.shields.io/badge/version-2.5.0-brightgreen.svg)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platforms](https://img.shields.io/badge/platforms-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
 ![Format](https://img.shields.io/badge/format-SKILL.md-orange)
@@ -72,6 +72,7 @@ python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py b
 * **10 Dedicated Mode Playbooks (`modes/`):** Problem-to-Concept · Text-to-Image · Image-to-Image (edit/inpaint/outpaint/relight/placement) · Text-to-Video · Image-to-Video · Start-to-End Frame · Video-to-Video · Reverse Engineer (image/video → prompt) · Prompt Optimizer · Multi-Shot Storyboard.
 * **35-entry Emotion / Intent / Art-Direction dictionary**, **12 named visual rhetoric techniques**, a **360° art-direction thinking framework**, a **6-group compatibility matrix**, and a **zero-custom universal adapter** (plus optional Midjourney, SDXL/ComfyUI, Flux, Veo, Kling syntax blocks).
 * **All global industries + corporate/office terms (`13-ad-domains/`):** 12 industry verticals, 10 modern office environments, 10 business scenarios, and 8 consumer advertising playbooks.
+* **Mandatory release gate (score ≥ 90):** the engine scores every draft before you see it and will not deliver a prompt below **90/100**, or one where any single category falls under **0.70**. Below the bar it optimises the highest-gain category first and re-scores, up to 4 passes. The score is a weighted model — `100 × Σ(wᵢ × Cᵢ) × Π(hard gates)` over Slot Coverage, Specificity, Coherence, Conflict Freedom, Structure and Mode Compliance — with multiplicative gates so a missing subject (×0.40) or an unresolved conflict (×0.50) can't be outvoted by stuffing in more vocabulary.
 * **10 gold-standard worked examples (`examples/`):** before → after benchmarks for every mode.
 * **Cross-platform portable builds (`dist/`):** one-paste prompts for ChatGPT, Gemini, and any chat — generated from the same source as the full skill, so they never drift.
 * **Built-in Python CLI (`scripts/vpe.py`):** validation, depth/term-count audit, instant search, automated conflict linter, update checker, catalog build, and the ChatGPT/portable packagers.
@@ -101,6 +102,8 @@ SKILL=plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py
 python $SKILL validate                 # Validate 15 pillars, 10 modes, frontmatter & links
 python $SKILL search "choker"          # Search any visual term across all pillars/modes/rules/custom
 python $SKILL lint "epic 14mm flattering beauty portrait, T1.4 bokeh everything sharp, 8k"
+python $SKILL lint --breakdown --mode video "<prompt>"   # full category maths, video rules
+python $SKILL gate "<prompt>"          # release gate: PASS/HOLD + what to optimise first
 python $SKILL audit                    # Depth, ordering & term/prompt counts per pillar
 python $SKILL check-update             # Compare installed vs latest release on GitHub
 python $SKILL build-catalog            # Rebuild docs/catalog.json for the Explorer

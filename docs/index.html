@@ -543,7 +543,6 @@
       const buzz = ["8k","masterpiece","trending on artstation","ultra detailed","hyperrealistic","photorealistic","award winning","unreal engine 5","epic","cinematic lighting","aesthetic"];
       const foundBuzz = buzz.filter(b => new RegExp("\\b" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(low));
       if (foundBuzz.length) {
-        score -= Math.min(25, foundBuzz.length * 6);
         issues.push({ sev:"WARN", msg:`Empty buzzwords: ${foundBuzz.join(", ")}`, fix:"Replace hype adjectives with measurable lens mm, lighting ratio, and material micro-textures." });
       }
       const conflicts = [
@@ -555,8 +554,9 @@
         ["Low Angle + Looking Down", /\b(low[- ]angle|upward pitch|ankle[- ]height)\b/, /\b(looking down|high[- ]angle|top[- ]down|overhead)\b/, "Pick one vertical pitch vector."],
         ["Banned Joint Cut-Line", /\b(cropped at (the )?(knees?|ankles?|wrists?|elbows?|chin))\b/, /.*/, "Move crop to mid-calf, mid-thigh, waist, sternum, or collarbone."]
       ];
+      let conflictCount = 0;
       conflicts.forEach(([name, a, b, fix]) => {
-        if (a.test(low) && b.test(low)) { score -= 18; issues.push({ sev:"ERROR", msg:`Conflict — ${name}`, fix }); }
+        if (a.test(low) && b.test(low)) { conflictCount++; issues.push({ sev:"ERROR", msg:`Conflict — ${name}`, fix }); }
       });
       const slots = [
         ["Container/Framing", /\b(16:9|9:16|4:5|2\.39:1|wide|medium|close[- ]?up|macro|choker|hero|isometric)\b/],
@@ -567,11 +567,67 @@
       ];
       const missing = slots.filter(([, re]) => !re.test(low)).map(([n]) => n);
       if (missing.length) {
-        score -= Math.min(30, missing.length * 6);
-        issues.push({ sev:"INFO", msg:`Missing slots: ${missing.join(", ")}`, fix:"Add nodes from missing pillars for director-grade completeness." });
+        issues.push({ sev: missing.length <= 2 ? "INFO" : "WARN", msg:`Missing slots: ${missing.join(", ")}`, fix:"Add nodes from missing pillars for director-grade completeness." });
       }
-      if (words < 18) { score -= 12; issues.push({ sev:"INFO", msg:`Short prompt (${words} words)`, fix:"Combine 3-5 connected nodes across framing, light, material, and optics." }); }
-      return { score: Math.max(0, score), words, issues };
+      if (words < 18) { issues.push({ sev:"WARN", msg:`Short prompt (${words} words)`, fix:"Combine 3-5 connected nodes across framing, light, material, and optics." }); }
+
+      /* Weighted 6-category model — mirrors scripts/vpe.py score_prompt() */
+      const W = { slot_coverage:0.30, specificity:0.20, coherence:0.20, conflict_freedom:0.15, structure:0.10, mode_compliance:0.05 };
+      const isVideo = /\b(video|clip|motion|animate|animated|dolly|pan|tilt|orbit|crane|truck|zoom|seconds?|fps|footage)\b/.test(low);
+
+      const slotCoverage = (slots.length - missing.length) / slots.length;
+
+      const specPats = [/\b\d+\s?mm\b/, /\b[tf]\/?\d+(\.\d+)?\b/, /\b\d{3,5}\s?k\b/, /\b\d+(\.\d+)?:\d+(\.\d+)?\b/, /#[0-9a-f]{6}\b/, /\b\d+\s?(degree|°)\b/, /\b\d+\s?(second|sec|s)\b/, /\b\d+\s?fps\b/];
+      let specificity = Math.min(1, specPats.filter(p => p.test(low)).length / 5);
+      specificity = Math.max(0, specificity - 0.15 * foundBuzz.length);
+
+      const hasSubject = /\b(a|an|the|one|two|three|his|her|their|its)\s+[a-z]{3,}/.test(low) ||
+        /\b(woman|man|person|child|figure|subject|product|bottle|phone|device|car|building|interior|landscape|logo|packshot|dashboard|screen|hand|face)\b/.test(low);
+      const hasAction = /\b\w+(ing|ed)\b/.test(low) || /\b(is|are|sits|stands|walks|holds|rests|leans|faces|looks|moves|floats|glows|reflects)\b/.test(low);
+      const techTokens = (low.match(/\b\d+\s?(mm|k|fps|s)\b|\b[tf]\/?\d|\b\d+:\d+\b/g) || []).length;
+      const connectives = (low.match(/\b(with|in|on|at|from|against|beside|behind|while|as|and|of|to)\b/g) || []).length;
+      const density = techTokens / Math.max(1, words);
+      const connRatio = connectives / Math.max(1, words);
+      let coherence = 1;
+      if (!hasSubject) { coherence -= 0.5; issues.push({ sev:"ERROR", msg:"No identifiable subject", fix:"Name what the image is of — a person, product, place or UI element — not just parameters." }); }
+      if (!hasAction) { coherence -= 0.2; issues.push({ sev:"WARN", msg:"No action or state described", fix:"Say what the subject is doing or how it sits in the frame." }); }
+      if (density > 0.35 || connRatio < 0.08) { coherence -= 0.3; issues.push({ sev:"ERROR", msg:"Reads as a keyword list, not a described image", fix:"Write flowing sentences binding terms to the subject and scene." }); }
+      coherence = Math.max(0, coherence);
+
+      const conflictFreedom = Math.max(0, 1 - 0.5 * conflictCount);
+
+      const sentences = prompt.split(/[.!?]+/).filter(s => s.trim()).length;
+      let structure;
+      if (words >= 60 && words <= 180) structure = 1;
+      else if ((words >= 40 && words < 60) || (words > 180 && words <= 220)) structure = 0.75;
+      else if (words >= 18 && words < 40) structure = 0.45;
+      else structure = 0.2;
+      if (sentences < 3 && words > 30) structure = Math.min(structure, 0.6);
+
+      let modeCompliance = 1;
+      let videoNoAudio = false;
+      if (isVideo) {
+        const moves = (low.match(/\b(dolly[- ]?(in|out|push|pull)|whip[- ]?pan|crane[- ]?(up|down|boom)|orbit|fpv drone|truck[- ]?(left|right))\b/g) || []);
+        const uniq = new Set(moves.map(m => m.replace(/[^a-z]/g, "")));
+        if (uniq.size >= 3) { modeCompliance -= 0.5; issues.push({ sev:"ERROR", msg:`Too many competing camera moves (${uniq.size})`, fix:"Use ONE primary camera trajectory per clip." }); }
+        if (!/\b(audio|sound|foley|ambience|ambient|room tone|dialogue|voice|music|score|silence|no music|sfx)\b/.test(low)) {
+          modeCompliance -= 0.5; videoNoAudio = true;
+          issues.push({ sev:"ERROR", msg:"Video prompt has no audio direction (Slot 10)", fix:"Add room tone, tactile foley, and dialogue or an explicit no-music lock." });
+        }
+        modeCompliance = Math.max(0, modeCompliance);
+      }
+
+      const cats = { slot_coverage:slotCoverage, specificity, coherence, conflict_freedom:conflictFreedom, structure, mode_compliance:modeCompliance };
+      let base = 0;
+      for (const k in W) base += W[k] * cats[k];
+      let mult = 1;
+      if (!hasSubject) mult *= 0.40;
+      if (conflictCount) mult *= 0.50;
+      if (videoNoAudio) mult *= 0.75;
+
+      score = Math.max(0, Math.min(100, Math.round(100 * base * mult)));
+      const passes = score >= 90 && Object.values(cats).every(v => v >= 0.70);
+      return { score, words, issues, cats, passes, isVideo };
     }
 
     function addToComposer(term) {
@@ -1039,8 +1095,16 @@
       const update = () => {
         if (!input.value.trim()) { out.innerHTML = ""; return; }
         const res = runBrowserLint(input.value);
-        const col = res.score >= 85 ? "var(--xz-ok)" : res.score >= 60 ? "var(--xz-warn)" : "var(--xz-err)";
-        out.innerHTML = `<div style="font-size:1.4rem;font-weight:700;font-family:var(--xz-font-mono);margin:14px 0 6px;color:${col};">${res.score}/100 <span style="font-size:0.82rem;color:var(--xz-text-muted);">(${res.words} words)</span></div>` +
+        const col = res.score >= 90 ? "var(--xz-ok)" : res.score >= 60 ? "var(--xz-warn)" : "var(--xz-err)";
+        const gateCol = res.passes ? "var(--xz-ok)" : "var(--xz-err)";
+        const gateTxt = res.passes ? "PASS — cleared for delivery" : "HOLD — optimise before delivering";
+        const catRows = res.cats ? Object.entries(res.cats).map(([k, v]) => {
+          const low70 = v < 0.70;
+          return `<div style="display:flex;justify-content:space-between;gap:10px;font-family:var(--xz-font-mono);font-size:0.72rem;padding:2px 0;color:${low70 ? "var(--xz-err)" : "var(--xz-text-muted)"};"><span>${esc(k)}</span><span>${v.toFixed(2)}${low70 ? " ▼ below floor" : ""}</span></div>`;
+        }).join("") : "";
+        out.innerHTML = `<div style="font-size:1.4rem;font-weight:700;font-family:var(--xz-font-mono);margin:14px 0 2px;color:${col};">${res.score}/100 <span style="font-size:0.82rem;color:var(--xz-text-muted);">(${res.words} words, ${res.isVideo ? "video" : "image"})</span></div>` +
+          `<div style="font-size:0.8rem;font-weight:600;margin:0 0 10px;color:${gateCol};">Release gate (≥90, every category ≥0.70): ${gateTxt}</div>` +
+          `<div style="background:rgba(0,0,0,0.18);border-radius:8px;padding:8px 10px;margin-bottom:10px;">${catRows}</div>` +
           (res.issues.length ? res.issues.map(i => `<div class="lint-issue ${i.sev}"><strong>[${i.sev}] ${esc(i.msg)}</strong><div style="color:var(--xz-text-muted);margin-top:3px;">Fix: ${esc(i.fix)}</div></div>`).join("")
           : `<div class="lint-issue OK"><strong>Director-Grade!</strong> Zero conflicts, zero buzzwords, strong multi-slot coverage.</div>`);
       };

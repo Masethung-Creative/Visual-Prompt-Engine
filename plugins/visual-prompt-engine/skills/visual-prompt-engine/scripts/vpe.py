@@ -162,6 +162,56 @@ CONFLICT_RULES = [
     ),
 ]
 
+# ---------------------------------------------------------------------------
+# Quality gate model
+#
+# Score = 100 * sum(weight_i * category_i) * product(hard_gate_multipliers)
+#
+# Weighted categories keep one dimension from being drowned out by the others,
+# and the multiplicative hard gates make a fatal flaw (a conflict, or no real
+# subject) impossible to outvote by stuffing more vocabulary into the prompt.
+# ---------------------------------------------------------------------------
+GATE_PASS_SCORE = 90          # overall score required to release a prompt
+GATE_CATEGORY_FLOOR = 0.70    # no single category may fall below this
+GATE_MAX_PASSES = 4           # optimisation attempts before graceful exit
+
+CATEGORY_WEIGHTS = {
+    "slot_coverage": 0.30,
+    "specificity": 0.20,
+    "coherence": 0.20,
+    "conflict_freedom": 0.15,
+    "structure": 0.10,
+    "mode_compliance": 0.05,
+}
+
+# Measurable, checkable values — the opposite of hype adjectives.
+SPECIFICITY_PATTERNS = [
+    r"\b\d+\s?mm\b",                      # focal length
+    r"\b[tf]/?\d+(\.\d+)?\b",             # T-stop / f-number
+    r"\b\d{3,5}\s?k\b",                   # Kelvin
+    r"\b\d+(\.\d+)?:\d+(\.\d+)?\b",       # ratios / aspect
+    r"#[0-9a-f]{6}\b",                    # hex colour
+    r"\b\d+\s?(?:degree|°)\b",            # angles
+    r"\b\d+\s?(?:second|sec|s)\b",        # duration
+    r"\b\d+\s?fps\b",                     # frame rate
+]
+
+# A real subject: an article/determiner or possessive followed by a noun-ish
+# word, which keyword salad ("16:9 35mm rembrandt bokeh") never produces.
+SUBJECT_PATTERNS = [
+    r"\b(?:a|an|the|one|two|three|his|her|their|its)\s+[a-z]{3,}",
+    r"\b(?:woman|man|person|child|figure|subject|product|bottle|phone|device|car|building|interior|landscape|logo|packshot|dashboard|screen|hand|face)\b",
+]
+
+# Evidence the prompt describes something happening or being, not a word list.
+ACTION_PATTERNS = [
+    r"\b\w+(?:ing|ed)\b",
+    r"\b(?:is|are|sits|stands|walks|holds|rests|leans|faces|looks|moves|floats|glows|reflects)\b",
+]
+
+VIDEO_MARKERS = r"\b(video|clip|motion|animate|animated|dolly|pan|tilt|orbit|crane|truck|zoom|seconds?|fps|footage|shot moves|camera moves)\b"
+AUDIO_MARKERS = r"\b(audio|sound|foley|ambience|ambient|room tone|dialogue|voice|music|score|silence|no music|sfx)\b"
+
 SLOT_CHECKS = [
     ("Container / Framing", r"\b(16:9|9:16|4:5|2\.39:1|21:9|3:2|1:1|2:3|wide shot|medium|close[- ]?up|macro|choker|cowboy|full shot|hero|isometric|flat[- ]lay)\b"),
     ("Camera / Geometry", r"\b(\d+mm|eye[- ]level|low[- ]angle|high[- ]angle|overhead|isometric|pitch|elevation|yaw|three[- ]quarter|profile|dolly|orbit|tripod|perspective)\b"),
@@ -253,6 +303,178 @@ def cmd_validate(_args: argparse.Namespace) -> int:
     return 0
 
 
+def score_prompt(prompt: str, mode: str = "auto") -> dict:
+    """Score a prompt 0-100 across six weighted categories.
+
+    Returns a dict with the final score, every category value (0-1), the hard
+    gate multipliers applied, the issue list, and whether the prompt passes the
+    release gate. Pure function: no printing, so the gate loop and the CLI can
+    both use it.
+    """
+    low = prompt.lower()
+    words = prompt.split()
+    n_words = len(words)
+    sentences = [s for s in re.split(r"[.!?]+", prompt) if s.strip()]
+    issues: list[tuple[str, str, str]] = []
+
+    is_video = mode == "video" or (mode == "auto" and re.search(VIDEO_MARKERS, low) is not None)
+
+    # --- C1 Slot coverage (0-1) -------------------------------------------
+    present = [label for label, pat in SLOT_CHECKS if re.search(pat, low)]
+    missing_slots = [label for label, pat in SLOT_CHECKS if not re.search(pat, low)]
+    slot_coverage = len(present) / len(SLOT_CHECKS)
+    if missing_slots:
+        issues.append((
+            "INFO" if len(missing_slots) <= 2 else "WARN",
+            f"Missing visual slots ({', '.join(missing_slots)})",
+            "Fill empty slots so the model does not fall back to flat, generic defaults.",
+        ))
+
+    # --- C2 Specificity (0-1): measurable values, penalised by buzzwords ---
+    hits = sum(1 for pat in SPECIFICITY_PATTERNS if re.search(pat, low))
+    specificity = min(1.0, hits / 5.0)
+    found_buzz = [b for b in BUZZWORDS if re.search(r"\b" + re.escape(b) + r"\b", low)]
+    if found_buzz:
+        specificity = max(0.0, specificity - 0.15 * len(found_buzz))
+        issues.append((
+            "WARN",
+            f"Empty buzzwords detected ({', '.join(found_buzz)})",
+            "Replace hype adjectives with measurable lens, light, ratio and material values.",
+        ))
+
+    # --- C3 Coherence (0-1): does this describe an actual image? ----------
+    has_subject = any(re.search(p, low) for p in SUBJECT_PATTERNS)
+    has_action = any(re.search(p, low) for p in ACTION_PATTERNS)
+    # Term density: a word list carries technical tokens with almost no
+    # connective prose. Real sentences dilute that ratio.
+    tech_tokens = len(re.findall(r"\b\d+\s?(?:mm|k|fps|s)\b|\b[tf]/?\d|\b\d+:\d+\b", low))
+    density = tech_tokens / max(1, n_words)
+    connectives = len(re.findall(r"\b(?:with|in|on|at|from|against|beside|behind|while|as|and|of|to)\b", low))
+    connective_ratio = connectives / max(1, n_words)
+
+    coherence = 1.0
+    if not has_subject:
+        coherence -= 0.5
+        issues.append((
+            "ERROR",
+            "No identifiable subject",
+            "Name what the image is of — a person, product, place or UI element — not just technical parameters.",
+        ))
+    if not has_action:
+        coherence -= 0.2
+        issues.append((
+            "WARN",
+            "No action or state described",
+            "Say what the subject is doing or how it sits in the frame.",
+        ))
+    if density > 0.35 or connective_ratio < 0.08:
+        coherence -= 0.3
+        issues.append((
+            "ERROR",
+            "Reads as a keyword list, not a described image",
+            "Write flowing sentences that bind terms to the subject and scene, rather than stacking parameters.",
+        ))
+    coherence = max(0.0, coherence)
+
+    # --- C4 Conflict freedom (0-1) ----------------------------------------
+    conflicts = []
+    for name, pat_a, pat_b, fix in CONFLICT_RULES:
+        if re.search(pat_a, low) and re.search(pat_b, low):
+            conflicts.append(name)
+            issues.append(("ERROR", f"Conflict — {name}", fix))
+    conflict_freedom = max(0.0, 1.0 - 0.5 * len(conflicts))
+
+    # --- C5 Structure (0-1): length band and real prose -------------------
+    if 60 <= n_words <= 180:
+        structure = 1.0
+    elif 40 <= n_words < 60 or 180 < n_words <= 220:
+        structure = 0.75
+    elif 18 <= n_words < 40:
+        structure = 0.45
+    else:
+        structure = 0.2
+    if n_words < 18:
+        issues.append((
+            "WARN",
+            f"Prompt is very short ({n_words} words)",
+            "Aim for 60-180 words of concrete geometry, light, material and optics.",
+        ))
+    if len(sentences) < 3 and n_words > 30:
+        structure = min(structure, 0.6)
+        issues.append((
+            "INFO",
+            "Few sentence breaks for this length",
+            "Order the prompt in the 5 attention zones as separate sentences.",
+        ))
+
+    # --- C6 Mode compliance (0-1) -----------------------------------------
+    mode_compliance = 1.0
+    if is_video:
+        cam_moves = re.findall(
+            r"\b(dolly[- ]?(?:in|out|push|pull)|whip[- ]?pan|crane[- ]?(?:up|down|boom)|orbit|fpv drone|truck[- ]?(?:left|right))\b",
+            low,
+        )
+        unique_moves = {re.sub(r"[^a-z]", "", m) for m in cam_moves}
+        if len(unique_moves) >= 3:
+            mode_compliance -= 0.5
+            issues.append((
+                "ERROR",
+                f"Too many competing camera moves ({len(unique_moves)} detected)",
+                "Use ONE primary camera trajectory per clip to avoid spatial drift.",
+            ))
+        if not re.search(AUDIO_MARKERS, low):
+            mode_compliance -= 0.5
+            issues.append((
+                "ERROR",
+                "Video prompt has no audio direction (Slot 10)",
+                "Add room tone, tactile foley, and either a short dialogue line or an explicit no-music lock.",
+            ))
+        mode_compliance = max(0.0, mode_compliance)
+
+    categories = {
+        "slot_coverage": slot_coverage,
+        "specificity": specificity,
+        "coherence": coherence,
+        "conflict_freedom": conflict_freedom,
+        "structure": structure,
+        "mode_compliance": mode_compliance,
+    }
+
+    base = sum(CATEGORY_WEIGHTS[k] * v for k, v in categories.items())
+
+    # Hard multiplicative gates: a fatal flaw cannot be outvoted by volume.
+    gates: list[tuple[str, float]] = []
+    if not has_subject:
+        gates.append(("no subject", 0.40))
+    if conflicts:
+        gates.append(("unresolved conflict", 0.50))
+    if is_video and not re.search(AUDIO_MARKERS, low):
+        gates.append(("video missing audio", 0.75))
+    multiplier = 1.0
+    for _, m in gates:
+        multiplier *= m
+
+    score = int(round(100 * base * multiplier))
+    score = max(0, min(100, score))
+
+    weakest = min(categories.items(), key=lambda kv: kv[1])
+    passes = (
+        score >= GATE_PASS_SCORE
+        and all(v >= GATE_CATEGORY_FLOOR for v in categories.values())
+    )
+
+    return {
+        "score": score,
+        "categories": categories,
+        "gates": gates,
+        "issues": issues,
+        "words": n_words,
+        "is_video": is_video,
+        "weakest": weakest,
+        "passes": passes,
+    }
+
+
 def cmd_lint(args: argparse.Namespace) -> int:
     if args.file:
         prompt = Path(args.file).read_text(encoding="utf-8").strip()
@@ -262,70 +484,104 @@ def cmd_lint(args: argparse.Namespace) -> int:
         print("Provide a prompt string or --file <path>.", file=sys.stderr)
         return 2
 
-    low = prompt.lower()
-    words = len(prompt.split())
-    score = 100
-    issues: list[tuple[str, str, str]] = []
+    res = score_prompt(prompt, mode=getattr(args, "mode", "auto"))
+    score = res["score"]
+    grade = (
+        "A (Director-Grade)" if score >= 90
+        else "B (Strong)" if score >= 75
+        else "C (Needs Refinement)" if score >= 55
+        else "D (Broken / Generic)"
+    )
+    kind = "video" if res["is_video"] else "image"
+    verdict = "RELEASE" if res["passes"] else "HOLD — optimise before delivering"
 
-    # 1. Buzzword audit
-    found_buzz = [b for b in BUZZWORDS if re.search(r"\b" + re.escape(b) + r"\b", low)]
-    if found_buzz:
-        penalty = min(25, len(found_buzz) * 6)
-        score -= penalty
-        issues.append((
-            "WARN",
-            f"Empty buzzwords detected ({', '.join(found_buzz)})",
-            "Replace vague hype adjectives with measurable lens, light, contrast ratio, and material terms (rules/prompt-grammar.md).",
-        ))
+    print(f"Prompt Score: {score}/100 — {grade} ({res['words']} words, {kind})")
+    print(f"Gate (>= {GATE_PASS_SCORE} and every category >= {GATE_CATEGORY_FLOOR:.2f}): {verdict}")
 
-    # 2. Conflict rules
-    for name, pat_a, pat_b, fix in CONFLICT_RULES:
-        if re.search(pat_a, low) and re.search(pat_b, low):
-            score -= 18
-            issues.append(("ERROR", f"Conflict — {name}", fix))
+    if getattr(args, "breakdown", False) or not res["passes"]:
+        print("\n  Category breakdown (weight x value):")
+        for key, val in res["categories"].items():
+            w = CATEGORY_WEIGHTS[key]
+            flag = "  <- below floor" if val < GATE_CATEGORY_FLOOR else ""
+            print(f"    {key:17s} w={w:.2f}  {val:.2f}  (+{100 * w * val:5.1f}){flag}")
+        if res["gates"]:
+            for name, mult in res["gates"]:
+                print(f"    hard gate: {name} (x{mult})")
 
-    # 3. Video competing camera moves check
-    cam_moves = re.findall(r"\b(dolly[- ]?(?:in|out|push|pull)|whip[- ]?pan|crane[- ]?(?:up|down|boom)|orbit|fpv drone)\b", low)
-    unique_moves = {re.sub(r"[^a-z]", "", m) for m in cam_moves}
-    if len(unique_moves) >= 3:
-        score -= 15
-        issues.append((
-            "ERROR",
-            f"Too many competing camera moves ({len(unique_moves)} detected)",
-            "Use ONE primary camera rig trajectory per video clip to avoid spatial drift (library/07-motion-video/).",
-        ))
-
-    # 4. Slot coverage audit
-    missing_slots = [label for label, pat in SLOT_CHECKS if not re.search(pat, low)]
-    if missing_slots:
-        score -= min(30, len(missing_slots) * 6)
-        issues.append((
-            "INFO",
-            f"Missing visual slots ({', '.join(missing_slots)})",
-            "Fill empty slots so the AI model doesn't fall back to flat, generic defaults.",
-        ))
-
-    # 5. Length sanity
-    if words < 18:
-        score -= 12
-        issues.append((
-            "INFO",
-            f"Prompt is very short ({words} words)",
-            "Aim for 60-180 words of concrete physical geometry, lighting, material, and optics.",
-        ))
-
-    score = max(0, score)
-    grade = "A (Director-Grade)" if score >= 90 else "B (Strong)" if score >= 75 else "C (Needs Refinement)" if score >= 55 else "D (Broken / Generic)"
-
-    print(f"Prompt Lint Score: {score}/100 — {grade} ({words} words)")
-    if not issues:
-        print("  OK  Zero conflicts, zero buzzword spam, strong multi-slot coverage!")
+    if not res["issues"]:
+        print("\n  OK  Zero conflicts, zero buzzword spam, coherent and fully specified.")
         return 0
 
-    for sev, title, fix in issues:
+    print("")
+    for sev, title, fix in res["issues"]:
         print(f"  [{sev}] {title}")
         print(f"         Fix: {fix}")
-    return 1 if any(sev == "ERROR" for sev, _, _ in issues) else 0
+    return 0 if res["passes"] else 1
+
+
+CATEGORY_REMEDIES = {
+    "slot_coverage": "Fill the empty slots from the 8-slot matrix — each missing slot is a decision handed to generic defaults.",
+    "specificity": "Replace adjectives with measurable values: focal length in mm, T-stop, Kelvin, contrast ratio, hex colour, angle in degrees.",
+    "coherence": "Name the subject and what it is doing, then bind every technical term to it in flowing sentences.",
+    "conflict_freedom": "Resolve the flagged optical/tonal contradiction — commit to one side of it.",
+    "structure": "Rewrite as 5 ordered sentences (container & camera, subject & material, depth & space, light & atmosphere, optics & grade) within 60-180 words.",
+    "mode_compliance": "For video: keep ONE primary camera move and add Slot 10 audio (room tone, foley, dialogue or an explicit no-music lock).",
+}
+
+
+def cmd_gate(args: argparse.Namespace) -> int:
+    """Apply the release gate to a prompt and report the optimisation plan.
+
+    This is the machine-checkable half of the quality gate. It does not rewrite
+    the prompt itself (the agent does that, following SKILL.md section 5); it
+    decides whether a prompt may be released, and if not, which category to fix
+    first and how.
+    """
+    if args.file:
+        prompt = Path(args.file).read_text(encoding="utf-8").strip()
+    elif args.prompt:
+        prompt = args.prompt.strip()
+    else:
+        print("Provide a prompt string or --file <path>.", file=sys.stderr)
+        return 2
+
+    res = score_prompt(prompt, mode=args.mode)
+    score = res["score"]
+    cats = res["categories"]
+    below = {k: v for k, v in cats.items() if v < GATE_CATEGORY_FLOOR}
+
+    print(f"RELEASE GATE — threshold {GATE_PASS_SCORE}/100, category floor {GATE_CATEGORY_FLOOR:.2f}")
+    print(f"Score: {score}/100 ({res['words']} words, {'video' if res['is_video'] else 'image'})")
+
+    if res["passes"]:
+        print("Verdict: PASS — cleared for delivery to the user.")
+        return 0
+
+    print("Verdict: HOLD — do not deliver; optimise and re-score.\n")
+    if score < GATE_PASS_SCORE:
+        print(f"  Reason: score {score} is below the {GATE_PASS_SCORE} threshold.")
+    for key, val in sorted(below.items(), key=lambda kv: kv[1]):
+        gain = 100 * CATEGORY_WEIGHTS[key] * (1.0 - val)
+        print(f"  Reason: {key} = {val:.2f} is below the {GATE_CATEGORY_FLOOR:.2f} floor (up to +{gain:.1f} available).")
+
+    order = sorted(cats.items(), key=lambda kv: CATEGORY_WEIGHTS[kv[0]] * (1.0 - kv[1]), reverse=True)
+    print("\n  Optimisation order (largest score gain first):")
+    for rank, (key, val) in enumerate(order, start=1):
+        gain = 100 * CATEGORY_WEIGHTS[key] * (1.0 - val)
+        if gain < 0.5:
+            continue
+        print(f"   {rank}. {key} ({val:.2f}, +{gain:.1f} available)")
+        print(f"      {CATEGORY_REMEDIES[key]}")
+
+    if res["gates"]:
+        print("\n  Hard gates currently multiplying the score:")
+        for name, mult in res["gates"]:
+            print(f"   - {name} (x{mult}) — clearing this alone raises the score by {int((1/mult - 1) * 100)}%.")
+
+    print(f"\n  Loop policy: optimise and re-score, up to {GATE_MAX_PASSES} passes.")
+    print("  If still below threshold after the final pass, deliver the best version")
+    print("  with its score and state plainly what remains unresolved and what input is missing.")
+    return 1
 
 
 def cmd_check_update(_args: argparse.Namespace) -> int:
@@ -592,6 +848,31 @@ Convert feeling -> physics, e.g.: trustworthy/corporate = eye-level 35–50mm, s
 **Variations** — 2–3 one-line slot swaps.
 ```
 
+## MANDATORY RELEASE GATE — never deliver a prompt scoring under 90
+
+Score every draft silently before showing it. Only a passing version is delivered.
+
+Score = 100 x sum(weight x category) x product(hard gate multipliers)
+
+| Category (0.00-1.00) | Weight | Measures |
+| --- | --- | --- |
+| Slot Coverage | 0.30 | fraction of the 8 slots actually decided |
+| Specificity | 0.20 | measurable values present (mm, T-stop, Kelvin, ratio, hex, degrees); each buzzword -0.15 |
+| Coherence | 0.20 | named subject (-0.5 if absent) + action/state (-0.2) + prose not a keyword list (-0.3) |
+| Conflict Freedom | 0.15 | 1.00 minus 0.5 per unresolved conflict from the list above |
+| Structure | 0.10 | 60-180 words in the 5 ordered zones |
+| Mode Compliance | 0.05 | video: one primary camera move (-0.5) and audio present (-0.5) |
+
+Hard gate multipliers, applied to the whole score so a fatal flaw cannot be outvoted by adding vocabulary:
+no identifiable subject **x0.40** · any unresolved conflict **x0.50** · video with no audio direction **x0.75**.
+
+Loop:
+1. Draft. 2. Score all six categories. 3. If score >= 90 AND every category >= 0.70, deliver.
+4. Otherwise fix the category with the largest available gain first — weight x (1 - value) — and re-score.
+5. Repeat up to 4 passes. 6. If still under 90 after the 4th pass, deliver the best version anyway,
+state its score, name which categories remain weak, and ask for the specific missing input
+(subject, brand, platform, mood). Never loop silently; never withhold output indefinitely.
+
 ## Final quality bar
 No empty critical slots · zero buzzword filler · zero compatibility conflicts · safe anatomical cut-lines · color bound before nouns · UI/ad copy negative space kept quiet · one primary camera move per clip · real people/copyrighted IP described via original visual function, never by name.
 """
@@ -772,9 +1053,18 @@ def main() -> int:
     sub.add_parser("validate", help="Validate skill structure, manifests, pillars, modes, examples, and links")
     sub.add_parser("audit", help="Audit all 15 pillars for recursive depth, ordering, and term/prompt counts")
 
-    p_lint = sub.add_parser("lint", help="Score a prompt and detect buzzwords, optical/lighting conflicts, and missing slots")
+    p_lint = sub.add_parser("lint", help="Score a prompt 0-100 across six weighted categories and apply the release gate")
     p_lint.add_argument("prompt", nargs="?", help="Prompt text to lint")
     p_lint.add_argument("--file", help="Path to a text file containing the prompt to lint")
+    p_lint.add_argument("--mode", choices=["auto", "image", "video"], default="auto",
+                        help="Scoring mode; video additionally enforces Slots 9/10 (default: auto-detect)")
+    p_lint.add_argument("--breakdown", action="store_true", help="Always show the per-category score breakdown")
+
+    p_gate = sub.add_parser("gate", help="Apply the release gate: decide whether a prompt may be delivered, or what to optimise first")
+    p_gate.add_argument("prompt", nargs="?", help="Prompt text to gate")
+    p_gate.add_argument("--file", help="Path to a text file containing the prompt")
+    p_gate.add_argument("--mode", choices=["auto", "image", "video"], default="auto",
+                        help="Scoring mode (default: auto-detect)")
 
     sub.add_parser("check-update", help="Check GitHub for a newer Visual Prompt Engine release")
 
@@ -799,6 +1089,7 @@ def main() -> int:
         "validate": cmd_validate,
         "audit": cmd_audit,
         "lint": cmd_lint,
+        "gate": cmd_gate,
         "check-update": cmd_check_update,
         "build-catalog": cmd_build_catalog,
         "build-portable": cmd_build_portable,
