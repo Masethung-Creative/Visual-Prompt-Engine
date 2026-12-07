@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Visual Prompt Engine (v2.1) — Zero-dependency CLI for validation, linting, search, updates, and catalog generation."""
+"""Visual Prompt Engine — Zero-dependency CLI: validate, audit, lint, search, update checks, catalog, and portable/ChatGPT packaging."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import re
 import sys
 import urllib.error
 import urllib.request
+import zipfile
 from pathlib import Path
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
@@ -492,6 +493,7 @@ def cmd_build_catalog(args: argparse.Namespace) -> int:
         "version": vdata.get("version", "2.1.0"),
         "updated_at": vdata.get("updated_at", ""),
         "repository": f"https://github.com/{vdata.get('repository', 'Masethung-Creative/Visual-Prompt-Engine')}",
+        "portable_core": _build_portable_text("core"),
         "stats": {
             "pillars": len(pillars_data),
             "pillar_files": sum(len(p["files"]) for p in pillars_data),
@@ -513,6 +515,200 @@ def cmd_build_catalog(args: argparse.Namespace) -> int:
         f"{catalog['stats']['pillars']} pillars ({catalog['stats']['pillar_files']} files) | "
         f"{catalog['stats']['modes']} modes | {catalog['stats']['examples']} examples | "
         f"{catalog['stats']['dictionary_entries']} dictionary entries."
+    )
+    return 0
+
+
+# ---------------------------------------------------------------------------
+# Portable prompt + ChatGPT ZIP builders (for ChatGPT, Gemini Gems & any chat)
+# ---------------------------------------------------------------------------
+
+# Files concatenated, in order, into the Knowledge-file sized "full" portable
+# prompt. These are the decision backbone the engine needs on any host that
+# cannot read the multi-file skill folder (ChatGPT Knowledge, Gemini, etc.).
+PORTABLE_FULL_FILES = [
+    "SKILL.md",
+    "rules/prompt-grammar.md",
+    "rules/compatibility.md",
+    "rules/optical-translation-dict.md",
+    "adapters/universal.md",
+    "TERM_SCHEMA.md",
+    "library/INDEX.md",
+    "adapters/platform-adapters.md",
+]
+
+# The "core" build is a purpose-written condensed system prompt that fits in a
+# small Instructions / Gem box (target < 8000 characters). It is authored here
+# rather than concatenated so it stays inside tight host limits.
+PORTABLE_CORE_BODY = """## Routing — pick the mode, then decide every slot
+
+Match the request to ONE mode and work in that frame:
+1. Problem-to-Concept — open-ended ad/brand/UI brief ("help me design…") -> 3 A/B directions + prompts.
+2. Text-to-Image — new still from text.
+3. Image-to-Image — edit, inpaint, outpaint, relight, restyle, product placement.
+4. Text-to-Video — new clip from text (motion + native audio).
+5. Image-to-Video — animate an existing image without morphing/drift.
+6. Start-to-End Frame — controlled transition between frame A and frame B.
+7. Video-to-Video — restyle, recam, relight, motion-transfer a clip.
+8. Reverse Engineer — decode an uploaded/described image or video into a prompt.
+9. Prompt Optimizer — audit, fix conflicts, upgrade a draft prompt.
+10. Storyboard — 3–10 consistent shots with continuity locks.
+
+## The 8-slot visual matrix (fill every relevant slot; an empty slot hands the choice to generic defaults)
+
+1. Container & Framing — medium/style, aspect ratio, shot scale, safe anatomical cut-line, subject ratio, platform safe zone.
+2. Camera Geometry — physical height, pitch°, yaw°, roll°, horizon ratio, projection (1/2/3-pt, isometric, orthographic).
+3. Subject & Material — archetype/product/UI element, color-bound micro-textures, pose/gesture, expression, gaze & lead room.
+4. Z-Depth & Space — foreground anchor, midground placement, background world, positive:negative space & copy safe zone.
+5. Lighting — key clock angle & pattern, key:fill contrast ratio, black negative fill, rim/kicker/practicals, Kelvin split.
+6. Atmosphere & Physics — haze/god-rays, particulates, surface specularity/wet reflections, shadow edge hardness.
+7. Optics / Medium Craft — focal length, spherical/anamorphic, T-stop/DoF, bokeh shape, shutter/filter (or 3D shader / vector craft).
+8. Capture, Grade & Palette — sensor/film stock (or 3D/UI system), grain/halation, LUT/curve, 60:30:10 harmony & brand HEX.
+Video adds Slot 9 (one primary motion rig + physics lag) and Slot 10 (native audio soundscape).
+
+## Translate vague mood/brand words into measurable craft
+Never output empty hype ("cinematic", "epic", "8k", "masterpiece", "hyperrealistic", "trending", "unreal engine 5", "award winning").
+Convert feeling -> physics, e.g.: trustworthy/corporate = eye-level 35–50mm, soft 2:1 key, cool-neutral 5600K, generous negative space; premium/luxury = controlled single-source hard key, deep black fill, 85–105mm, matte materials, restrained palette; energetic = Dutch tilt, hard rim, saturated complementary palette; appetizing food = warm 3200–5200K, 3/4 backlight, visible condensation/steam. State colors bound directly before the noun they belong to.
+
+## Compatibility — refuse these conflicts
+- Macro/ECU together with extreme-wide vista. - Fisheye with plumb/telephoto straight verticals.
+- Wide-open shallow bokeh (T1.2–T1.4) with "everything sharp / deep focus".
+- Ultra-wide (12–18mm) close-up for a flattering beauty portrait (use 65–105mm).
+- High-key/shadowless together with noir chiaroscuro 16:1+. - Ring-light with deep Rembrandt sculptural shadows.
+- Cold fluorescent green on food/beverage. - Low upward pitch while also looking down.
+- Extreme-wide while rendering pores/iris micro-expression. - Plumb bilateral symmetry with a Dutch tilt.
+- Cropping across a joint (knee/ankle/wrist/elbow/chin); crop at mid-calf, mid-thigh, waist, sternum or collarbone instead.
+- One primary camera move per video clip (never 3+ competing moves).
+
+## Output format (ready to paste)
+```
+## [Shot / Asset Name] — [one-line strategic intent]
+**Telemetry Matrix** — one row per filled slot (1–8, +9/10 for video).
+**Universal Prompt (works across all generative AI)** — 80–180 words, 5 ordered zones:
+ 1 container/medium/camera geometry; 2 hero subject + color-bound material + blocking/gaze;
+ 3 foreground/background/negative-space; 4 lighting direction+Kelvin+ratio+atmosphere;
+ 5 optics+sensor/film+color finish; (6 video: one motion trajectory + physics lag + audio).
+**[Platform block]** — only if asked (Midjourney --ar/::, SDXL/ComfyUI weights, Veo/Kling). Default output uses zero model-specific flags.
+**Variations** — 2–3 one-line slot swaps.
+```
+
+## Final quality bar
+No empty critical slots · zero buzzword filler · zero compatibility conflicts · safe anatomical cut-lines · color bound before nouns · UI/ad copy negative space kept quiet · one primary camera move per clip · real people/copyrighted IP described via original visual function, never by name.
+"""
+# Dev-only paths excluded from the ChatGPT skill ZIP (the host runs no Python).
+ZIP_SKIP_DIRS = {"__pycache__"}
+ZIP_SKIP_NAMES = {".DS_Store"}
+
+
+def _strip_frontmatter(text: str) -> str:
+    """Remove a leading YAML frontmatter block so it is not duplicated mid-file."""
+    if text.startswith("---"):
+        parts = text.split("\n", 1)
+        rest = parts[1] if len(parts) > 1 else ""
+        end = re.search(r"^---\s*$", rest, re.MULTILINE)
+        if end:
+            return rest[end.end():].lstrip("\n")
+    return text
+
+
+def _skill_description() -> str:
+    skill_md = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
+    m = re.search(r"^description:\s*(.+)$", skill_md, re.MULTILINE)
+    return m.group(1).strip() if m else ""
+
+
+def _portable_header(ver: str, variant: str) -> str:
+    return (
+        f"# Visual Prompt Engine v{ver} — Portable System Prompt ({variant})\n\n"
+        "Paste this whole block as your system prompt / custom instructions "
+        "(ChatGPT Custom GPT, Gemini Gem, or any AI chat). It is self-contained: "
+        "no files, scripts, or external links are required.\n\n"
+        "> **Role:** You ARE the Visual Prompt Engine. When a user asks for an AI "
+        "image/video prompt, art-direction concept, storyboard, UI/ad visual, "
+        "image-to-prompt breakdown, or prompt fix, follow the routing, the 8-slot "
+        "matrix, the compatibility rules, and the output format below. Replace vague "
+        "hype words with measurable geometry, light, material, motion, and layout.\n\n"
+        "---\n\n"
+    )
+
+
+def _portable_footer(ver: str) -> str:
+    return (
+        "\n---\n\n"
+        "## Portable Usage Notes\n"
+        "* This build carries the decision framework. The full modular library "
+        "(15 pillars, 10 modes, 10 worked examples) lives in the open-source "
+        f"repository at v{ver}.\n"
+        "* On a host with native Agent Skill support (Claude, ChatGPT Business/"
+        "Enterprise/Edu, Codex, Antigravity), install the full `SKILL.md` folder "
+        "instead for complete depth.\n"
+    )
+
+
+def _build_portable_text(variant: str) -> str:
+    vdata = load_version()
+    ver = vdata.get("version", "0.0.0")
+    parts = [_portable_header(ver, variant)]
+
+    if variant == "core":
+        parts.append(PORTABLE_CORE_BODY.strip() + "\n")
+    else:
+        for rel in PORTABLE_FULL_FILES:
+            path = SKILL_ROOT / rel
+            if not path.is_file():
+                continue
+            body = _strip_frontmatter(path.read_text(encoding="utf-8")).strip()
+            parts.append(f"<!-- source: {rel} -->\n\n{body}\n")
+
+    parts.append(_portable_footer(ver))
+    return "\n".join(parts)
+
+
+def cmd_build_portable(args: argparse.Namespace) -> int:
+    out_dir = Path(args.out) if args.out else (REPO_ROOT / "dist")
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    variants = ["core", "full"]
+    written = []
+    for variant in variants:
+        text = _build_portable_text(variant)
+        out_path = out_dir / f"portable-{variant}.md"
+        out_path.write_text(text, encoding="utf-8")
+        written.append((out_path, len(text)))
+
+    for path, size in written:
+        kb = size / 1024.0
+        label = "fits GPT Instructions / Gem box" if "core" in path.name else "use as a Knowledge file"
+        print(f"PORTABLE BUILT: {path} ({size} chars, {kb:.1f} KB) — {label}")
+    return 0
+
+
+def cmd_build_chatgpt_zip(args: argparse.Namespace) -> int:
+    out_path = Path(args.out) if args.out else (REPO_ROOT / "dist" / "visual-prompt-engine-chatgpt.zip")
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if not (SKILL_ROOT / "SKILL.md").is_file():
+        print("SKILL.md not found; cannot build ChatGPT ZIP.", file=sys.stderr)
+        return 1
+
+    count = 0
+    with zipfile.ZipFile(out_path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for path in sorted(SKILL_ROOT.rglob("*")):
+            if path.is_dir():
+                continue
+            if any(part in ZIP_SKIP_DIRS for part in path.parts):
+                continue
+            if path.name in ZIP_SKIP_NAMES or path.suffix == ".pyc":
+                continue
+            # Arc path: <skill-name>/<relative path> so ChatGPT sees one skill folder.
+            arcname = Path(SKILL_ROOT.name) / path.relative_to(SKILL_ROOT)
+            zf.write(path, arcname.as_posix())
+            count += 1
+
+    size_kb = out_path.stat().st_size / 1024.0
+    print(
+        f"CHATGPT ZIP BUILT: {out_path} ({count} files, {size_kb:.1f} KB)\n"
+        "  Install: ChatGPT -> Plugins -> Skills tab -> Add -> Upload from your computer."
     )
     return 0
 
@@ -570,7 +766,7 @@ def cmd_info(_args: argparse.Namespace) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Visual Prompt Engine CLI (v2.1)")
+    parser = argparse.ArgumentParser(description="Visual Prompt Engine CLI")
     sub = parser.add_subparsers(dest="command", required=True)
 
     sub.add_parser("validate", help="Validate skill structure, manifests, pillars, modes, examples, and links")
@@ -584,6 +780,12 @@ def main() -> int:
 
     p_cat = sub.add_parser("build-catalog", help="Build docs/catalog.json for the Interactive Taxonomy Explorer")
     p_cat.add_argument("--out", help="Custom output path for catalog.json")
+
+    p_port = sub.add_parser("build-portable", help="Build single-file portable prompts (ChatGPT GPT / Gemini Gem / any chat) into dist/")
+    p_port.add_argument("--out", help="Custom output directory for portable-*.md (default: dist/)")
+
+    p_zip = sub.add_parser("build-chatgpt-zip", help="Build an uploadable ChatGPT skill ZIP into dist/")
+    p_zip.add_argument("--out", help="Custom output path for the .zip")
 
     p_search = sub.add_parser("search", help="Search visual terms across all 15 pillars, modes, examples, rules, and custom/")
     p_search.add_argument("query", help="Keyword or visual concept to search (e.g. 'choker', 'bento', 'dolly')")
@@ -599,6 +801,8 @@ def main() -> int:
         "lint": cmd_lint,
         "check-update": cmd_check_update,
         "build-catalog": cmd_build_catalog,
+        "build-portable": cmd_build_portable,
+        "build-chatgpt-zip": cmd_build_chatgpt_zip,
         "search": cmd_search,
         "list": cmd_list,
         "info": cmd_info,

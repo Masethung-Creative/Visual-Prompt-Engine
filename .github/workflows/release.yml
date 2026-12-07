@@ -15,6 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
       - name: Build .skill package
         run: |
           cd plugins/visual-prompt-engine/skills
@@ -22,10 +27,17 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           cp visual-prompt-engine.skill visual-prompt-engine.zip
 
+      - name: Build ChatGPT ZIP and portable prompts
+        run: |
+          python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-chatgpt-zip
+          python plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-portable
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
             visual-prompt-engine.skill visual-prompt-engine.zip \
+            dist/visual-prompt-engine-chatgpt.zip \
+            dist/portable-core.md dist/portable-full.md \
             --title "$GITHUB_REF_NAME" --generate-notes

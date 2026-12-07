@@ -3,6 +3,22 @@
 All notable changes to this project are documented here.
 Format: [Keep a Changelog](https://keepachangelog.com) · Versioning: [Semantic Versioning](https://semver.org)
 
+## [2.4.0] — 2026-12-07
+
+### Added
+- **Cross-Platform Installation for Every AI Tool:** The engine is no longer limited to CLI agents that read a `SKILL.md` folder. New per-platform guides in `install/` cover ChatGPT (`chatgpt.md`), Gemini (`gemini.md`), and every other assistant (`any-tool.md`), including the plan-tier differences that decide which route a user can actually take.
+- **Portable Prompt Builder (`vpe.py build-portable`):** Generates two single-file, self-contained system prompts from the same source as the full skill, so they never drift:
+  - `dist/portable-core.md` (~5 KB) — fits a ChatGPT Custom GPT *Instructions* box, a Gemini *Gem*, or a first chat message.
+  - `dist/portable-full.md` (~31 KB) — for Knowledge-file uploads, large contexts, and API system prompts.
+- **ChatGPT Skill Packager (`vpe.py build-chatgpt-zip`):** Builds `dist/visual-prompt-engine-chatgpt.zip`, the upload package for *ChatGPT → Plugins → Skills → Add → Upload from your computer*, excluding dev-only artifacts.
+- **"Install Anywhere" Explorer Tab (`docs/index.html`):** A new tab in the GitHub Pages Explorer with one-click **Copy portable prompt**, per-platform install cards, and copy buttons for the Windows and macOS/Linux installer commands. The portable prompt is embedded into `docs/catalog.json` (`portable_core`) so the page stays backend-free.
+
+### Changed
+- **README fully redesigned** around a per-platform install matrix (native skill · ChatGPT ZIP · Custom GPT · Gemini Gem · paste-anywhere), with a dedicated Troubleshooting table that answers why pasting a GitHub link into ChatGPT or Gemini never installs anything.
+- **Release workflow** now builds and attaches the ChatGPT ZIP and both portable prompts to every tagged release.
+- **Validate workflow** gained a packaging smoke test that fails the build if `portable-core.md` grows past 8,000 characters (the practical ceiling for an Instructions/Gem box).
+- Normalised stale `v2.0` / `v2.1` / `v2.3.0` labels across the README, plugin manifests, Explorer badge, and `vpe.py` help text.
+
 ## [2.3.0] — 2026-12-05
 
 ### Added

@@ -18,6 +18,18 @@ jobs:
           python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py info
           python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-catalog --out /tmp/catalog-check.json
 
+      - name: Build portable prompts and ChatGPT ZIP (smoke test)
+        run: |
+          python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-portable --out /tmp/vpe-dist
+          python3 plugins/visual-prompt-engine/skills/visual-prompt-engine/scripts/vpe.py build-chatgpt-zip --out /tmp/vpe-dist/chatgpt.zip
+          test -f /tmp/vpe-dist/portable-core.md
+          test -f /tmp/vpe-dist/portable-full.md
+          test -f /tmp/vpe-dist/chatgpt.zip
+          # core build must stay small enough for a GPT Instructions / Gem box
+          CORE_BYTES=$(wc -c < /tmp/vpe-dist/portable-core.md)
+          echo "portable-core.md = $CORE_BYTES bytes"
+          [ "$CORE_BYTES" -lt 8000 ] || { echo "portable-core.md too large for an Instructions/Gem box"; exit 1; }
+
       - name: Check JSON manifests and versions
         run: |
           jq empty .claude-plugin/marketplace.json

@@ -1,9 +1,9 @@
 ---
 name: visual-prompt-engine
-description: Universal, taxonomy-driven Visual Prompt Engine (v2.2) for cinema, conceptual art direction, commercial advertising, UI/UX digital design, 3D/CGI, illustration, and AI video across all generative models (Imagen, Veo, Flux, Sora, Kling, Midjourney, Runway, GPT-Image, Ideogram, SDXL/ComfyUI). Supports 10 dedicated modes (Problem-to-Concept with 360° Art Direction Rationale, Text-to-Image, Image-to-Image/Relight, Text-to-Video, Image-to-Video, Start-to-End Frame, Video-to-Video, Image/Video-to-Prompt Reverse Engineering, Prompt Optimizer, and Multi-Shot Storyboarding) powered by 15 Concept-First library pillars, 12 named visual rhetoric techniques, an 8-slot syntax matrix, a 35-entry Emotion/Intent/Art-Direction dictionary, conflict checks, and continuity locks. Use this whenever a user asks for an AI image/video prompt, art direction concept, 360 campaign system, creative/UI-UX visual concept, product/ad visual, storyboard, image-to-prompt breakdown, prompt optimization, or wants to study visual/cinematographic/art-direction terminology.
+description: Universal, taxonomy-driven Visual Prompt Engine for cinema, conceptual art direction, commercial advertising, UI/UX digital design, 3D/CGI, illustration, and AI video across all generative models (Imagen, Veo, Flux, Sora, Kling, Midjourney, Runway, GPT-Image, Ideogram, SDXL/ComfyUI). Supports 10 dedicated modes (Problem-to-Concept with 360° Art Direction Rationale, Text-to-Image, Image-to-Image/Relight, Text-to-Video, Image-to-Video, Start-to-End Frame, Video-to-Video, Image/Video-to-Prompt Reverse Engineering, Prompt Optimizer, and Multi-Shot Storyboarding) powered by 15 Concept-First library pillars, 12 named visual rhetoric techniques, an 8-slot syntax matrix, a 35-entry Emotion/Intent/Art-Direction dictionary, conflict checks, and continuity locks. Use this whenever a user asks for an AI image/video prompt, art direction concept, 360 campaign system, creative/UI-UX visual concept, product/ad visual, storyboard, image-to-prompt breakdown, prompt optimization, or wants to study visual/cinematographic/art-direction terminology.
 ---
 
-# Visual Prompt Engine (v2.3)
+# Visual Prompt Engine
 
 Transform any visual idea, creative/UI-UX problem, or reference image into **deterministic, zero-custom universal visual prompts** grounded in physical cinematography, commercial craft, and digital design systems—replacing empty buzzwords (`"cinematic"`, `"epic"`, `"8k"`) with measurable geometry, light, material, motion, and layout decisions.
 
@@ -96,6 +96,7 @@ Keep explanations concise—deliver ready-to-paste results in this clean structu
 * **Study / Concept Explanation Mode:** If the user asks *"what is [technique]?"* or *"how many types of [category] exist?"*, teach them using the library's 4-level Concept-First hierarchy (*What is it → Visual Idea Behind It → Sub-Types → Exact Prompt Terms*).
 * **Gap Capture:** If a user requests a brand-new visual style, AI capability, or niche domain not yet in `library/`, solve it cleanly from first principles and offer to save it as a new Term Card in `custom/` (following `TERM_SCHEMA.md`) so it persists across updates.
 * **Check for Updates:** Run `python scripts/vpe.py check-update` or `install.ps1 -Agent antigravity -Update` / `install.sh --update` to pull newer core releases without touching `custom/`.
+* **Use Elsewhere:** If the user asks how to run this engine in ChatGPT, Gemini, or another assistant, run `python scripts/vpe.py build-portable` (single-file prompt for a Custom GPT / Gem / any chat) or `python scripts/vpe.py build-chatgpt-zip` (ChatGPT skill upload package), and point them at the matching guide in `install/`.
 
 ---
 

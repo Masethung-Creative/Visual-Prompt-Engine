@@ -408,7 +408,7 @@
     <div class="xz-brand" id="brand-home">
       <span class="xz-brand-mark">VP</span>
       <span>Visual Prompt Engine</span>
-      <span class="xz-badge xz-badge--orange" id="version-badge">v2.3.0</span>
+      <span class="xz-badge xz-badge--orange" id="version-badge">v2.4.0</span>
     </div>
 
     <nav class="xz-nav-tabs" id="nav-tabs">
@@ -417,6 +417,7 @@
       <button class="xz-tab" data-tab="dictionary">Telemetry Dictionary</button>
       <button class="xz-tab" data-tab="examples">10 Examples</button>
       <button class="xz-tab" data-tab="linter">Prompt Linter</button>
+      <button class="xz-tab" data-tab="install">Install Anywhere</button>
     </nav>
 
     <div class="xz-nav-right">
@@ -1047,6 +1048,61 @@
       if (prefill) update();
     }
 
+    function renderInstall() {
+      const repo = CATALOG.repository || "https://github.com/Masethung-Creative/Visual-Prompt-Engine";
+      const ver = CATALOG.version || "";
+      const portable = CATALOG.portable_core || "";
+      const psInstall = `& ([scriptblock]::Create((irm ${repo.replace("https://github.com/", "https://raw.githubusercontent.com/")}/main/install.ps1))) -Agent all`;
+      const shInstall = `curl -fsSL ${repo.replace("https://github.com/", "https://raw.githubusercontent.com/")}/main/install.sh | bash -s -- --agent all`;
+      document.getElementById("view-root").innerHTML = `
+        <div class="xz-card">
+          <h2 style="margin:0 0 6px;font-size:1.15rem;">Install Anywhere — every AI tool</h2>
+          <p style="font-size:0.84rem;color:var(--xz-text-muted);margin:0 0 14px;">
+            Hosts with native Agent-Skill support read the full <code>SKILL.md</code> folder. ChatGPT, the Gemini app, and any other chat use the one-paste portable prompt below. v${esc(ver)}.
+          </p>
+
+          <div style="background:var(--xz-surface-2,rgba(255,255,255,0.03));border:1px solid var(--xz-border,rgba(255,255,255,0.08));border-radius:10px;padding:14px;margin-bottom:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <strong style="font-size:0.95rem;">Universal portable prompt</strong>
+              <button class="xz-btn xz-btn--orange xz-btn--sm" id="copy-portable-btn">Copy portable prompt</button>
+            </div>
+            <p style="font-size:0.8rem;color:var(--xz-text-muted);margin:8px 0 10px;">
+              Paste into a ChatGPT Custom GPT's <em>Instructions</em>, a Gemini <em>Gem</em>, or as your first message in any chat. ~5&nbsp;KB — fits small instruction boxes.
+            </p>
+            <textarea class="xz-textarea" id="portable-box" readonly style="min-height:150px;font-family:var(--xz-font-mono);font-size:0.72rem;">${esc(portable)}</textarea>
+          </div>
+
+          <div class="install-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;">
+            <div class="xz-card" style="padding:12px;">
+              <strong>Claude · Codex · Antigravity · Copilot</strong>
+              <p style="font-size:0.78rem;color:var(--xz-text-muted);margin:6px 0;">Native skill, full depth. One command:</p>
+              <code style="display:block;white-space:pre-wrap;word-break:break-all;font-size:0.68rem;background:rgba(0,0,0,0.25);padding:8px;border-radius:6px;">${esc(shInstall)}</code>
+              <button class="xz-btn xz-btn--sm" style="margin-top:8px;" data-copy="${esc(shInstall)}">Copy macOS/Linux</button>
+              <button class="xz-btn xz-btn--sm" style="margin-top:8px;" data-copy="${esc(psInstall)}">Copy Windows</button>
+            </div>
+            <div class="xz-card" style="padding:12px;">
+              <strong>ChatGPT</strong>
+              <p style="font-size:0.78rem;color:var(--xz-text-muted);margin:6px 0;">No link-install. Business/Ent/Edu: upload the skill ZIP. Free/Plus/Pro: build a Custom GPT with the prompt above.</p>
+              <a class="xz-btn xz-btn--sm" href="${esc(repo)}/blob/main/install/chatgpt.md" target="_blank" rel="noopener">ChatGPT guide</a>
+            </div>
+            <div class="xz-card" style="padding:12px;">
+              <strong>Gemini</strong>
+              <p style="font-size:0.78rem;color:var(--xz-text-muted);margin:6px 0;">Antigravity installs the native skill. The Gemini app uses a Gem with the prompt above.</p>
+              <a class="xz-btn xz-btn--sm" href="${esc(repo)}/blob/main/install/gemini.md" target="_blank" rel="noopener">Gemini guide</a>
+            </div>
+            <div class="xz-card" style="padding:12px;">
+              <strong>Any other tool</strong>
+              <p style="font-size:0.78rem;color:var(--xz-text-muted);margin:6px 0;">Perplexity, Copilot chat, DeepSeek, Mistral, Grok, local LLMs — paste the portable prompt.</p>
+              <a class="xz-btn xz-btn--sm" href="${esc(repo)}/blob/main/install/any-tool.md" target="_blank" rel="noopener">Any-tool guide</a>
+            </div>
+          </div>
+        </div>
+      `;
+      const copyBtn = document.getElementById("copy-portable-btn");
+      if (copyBtn) copyBtn.addEventListener("click", () => copyText(portable, copyBtn));
+      bindActionButtons();
+    }
+
     function bindActionButtons() {
       document.querySelectorAll("[data-copy]").forEach(btn => {
         btn.addEventListener("click", e => { e.stopPropagation(); copyText(btn.dataset.copy, btn); });
@@ -1081,6 +1137,7 @@
       else if (ACTIVE_TAB === "dictionary") renderDictionary();
       else if (ACTIVE_TAB === "examples") renderExamples();
       else if (ACTIVE_TAB === "linter") renderLinter(prefillLint);
+      else if (ACTIVE_TAB === "install") renderInstall();
     }
 
     /* Theme Toggle (Xsenze Dark / Light persistence) */

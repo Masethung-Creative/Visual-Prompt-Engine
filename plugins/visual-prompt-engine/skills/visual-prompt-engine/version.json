@@ -1,8 +1,8 @@
 {
   "name": "visual-prompt-engine",
-  "version": "2.3.1",
+  "version": "2.4.0",
   "schema_version": 2,
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-07",
   "repository": "Masethung-Creative/Visual-Prompt-Engine",
   "branch": "main"
 }

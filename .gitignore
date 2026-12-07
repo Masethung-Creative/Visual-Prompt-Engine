@@ -3,9 +3,13 @@
 Thumbs.db
 desktop.ini
 
-# Build outputs (Releases are built by GitHub Actions)
+# Build outputs (binary Release packages are built by GitHub Actions)
 *.skill
 *.zip
+
+# dist/ keeps the human-readable portable prompts under version control,
+# but never the generated ChatGPT ZIP (that is a Release artifact).
+dist/*.zip
 
 # Local test workspaces & unreviewed Trend Scout proposals
 *-workspace/
